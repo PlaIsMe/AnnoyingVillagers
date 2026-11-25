@@ -131,15 +131,6 @@ public class DiamondAttractorSwordItem extends SwordItem implements RigCombatPro
     }
 
     private static void knockDownFromPulling(LivingEntity target) {
-//        Add this to AV_EFM
-
-//        LivingEntityPatch<?> targetPatch = EpicFightCapabilities.getEntityPatch(target, LivingEntityPatch.class);
-//        if (targetPatch != null) {
-//            AssetAccessor<? extends StaticAnimation> dynamicAnimation = Objects.requireNonNull(targetPatch.getAnimator().getPlayerFor(null)).getRealAnimation();
-//            if (!EpicfightUtil.isLongHitAnimation(dynamicAnimation, targetPatch)) {
-//                targetPatch.playAnimationSynchronized(AVAnimations.KNOCKDOWN_FORWARD, 0.0F);
-//            }
-//        }
 
         if (!(target instanceof Mob mob)) return;
         if (!RigStunController.supports(mob)) return;

@@ -11,7 +11,7 @@ version = mod_version
 group = mod_group_id
 
 base {
-    archivesName = "AnnoyingLib-1.20.1"
+    archivesName = "AnnoyingLib-1.20.1-beta"
 }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
@@ -82,10 +82,7 @@ dependencies {
 
     compileOnly fg.deobf("curse.maven:smart-npc-1709932:9424489")
 
-    compileOnly fg.deobf("curse.maven:aaa-particles-979809:8082320")
     compileOnly fg.deobf("curse.maven:architectury-api-419699:5137938")
-    compileOnly fg.deobf("curse.maven:photon-871522:7501597")
-    compileOnly fg.deobf("curse.maven:ldlib-626676:7809449")
 
     implementation fg.deobf("curse.maven:cloth-config-348521:5729105")
     implementation fg.deobf("curse.maven:playeranimator-658587:4587214")
@@ -112,7 +109,7 @@ tasks.named('processResources', ProcessResources).configure {
     }
 }
 tasks.named('jar', Jar).configure {
-    destinationDirectory = file("C:/Users/Admin/Desktop/Minecraft/delivery")
+    destinationDirectory = file('C:/Users/Admin/Desktop/Minecraft/delivery/annoyinglib')
     manifest {
         attributes([
                 'Specification-Title'     : mod_id,

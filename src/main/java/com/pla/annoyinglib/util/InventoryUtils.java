@@ -1,5 +1,5 @@
 package com.pla.annoyinglib.util;
-import com.pla.annoyinglib.compat.VillagerKingdom;
+import com.pla.annoyinglib.init.AnnoyingLibModItems;
 import com.pla.annoyinglib.clazz.AVNpc;
 import com.pla.annoyinglib.compat.SmartNpc;
 import net.minecraft.util.RandomSource;
@@ -318,7 +318,7 @@ public class InventoryUtils {
     }
 
     private static boolean isEnchantedArrowStack(ItemStack stack) {
-        return stack.is((ModList.get().isLoaded("villager_kingdom") ? VillagerKingdom.getItems_ENCHANTED_ARROW() : Items.AIR));
+        return stack.is(AnnoyingLibModItems.ENCHANTED_ARROW.get());
     }
 
     private static boolean isPlaceableBlockStack(ItemStack stack) {

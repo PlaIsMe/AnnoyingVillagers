@@ -1,4 +1,6 @@
 {
+  "item.annoyinglib.enchanted_arrow": "Enchanted Arrow",
+  "entity.annoyinglib.enchanted_arrow": "Enchanted Arrow",
   "item.annoyinglib.inventory_viewer": "Inventory Viewer",
   "effect.annoyinglib.captive": "Captive",
   "key.annoyinglib.special_attack": "Special Attack",

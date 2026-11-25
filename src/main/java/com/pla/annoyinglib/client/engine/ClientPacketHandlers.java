@@ -1,17 +1,13 @@
 package com.pla.annoyinglib.client.engine;
 import com.pla.annoyinglib.util.CommonUtil;
-import com.pla.annoyinglib.util.AAAParticlesUtil;
 import static com.pla.annoyinglib.rig.RigColliderPreset.BODY;
 import static com.pla.annoyinglib.rig.RigColliderPreset.*;
 import static com.pla.annoyinglib.rig.RigColliderAnchor.*;
 import net.minecraft.core.particles.ParticleTypes;
 import com.pla.annoyinglib.network.ClientboundDiamondAttractorFx;
-import com.pla.annoyinglib.config.AnnoyingLibClientConfig.VfxEffect;
-import com.pla.annoyinglib.config.AnnoyingLibClientConfig;
 import com.pla.annoyinglib.compat.PlayerNpcFactions;
 import net.minecraftforge.fml.ModList;
 import com.pla.annoyinglib.compat.MobSupremacy;
-import com.pla.annoyinglib.compat.photon.PhotonClientFxUtil;
 import com.pla.annoyinglib.client.animation.RigClientAnimationState;
 import com.pla.annoyinglib.network.*;
 import com.pla.annoyinglib.util.ExplosionFxMute;
@@ -49,20 +45,9 @@ public final class ClientPacketHandlers {
         spawnParticle(level, particle, pos, velocity);
     }
 
-    public static String pulseKey(String prefix, int entityId, int tickCount, String suffix) {
-        return prefix + ":" + entityId + ":" + tickCount + suffix;
-    }
 
-    public static boolean followPhotonEntity(Level level, String effectPath, String key, Entity entity,
-                                              Vec3 offset, int lifetimeTicks) {
-        if (entity == null || entity.isRemoved()) {
-            return false;
-        }
 
-        Vec3 fixedOffset = offset == null ? Vec3.ZERO : offset;
-        return PhotonClientFxUtil.followPosition(key, level, effectPath,
-                () -> entity.isRemoved() ? null : entity.position().add(fixedOffset), lifetimeTicks);
-    }
+
 
     public static void handleMuteExplosionAtPos(ClientboundMuteExplosionAtPos msg) {
         Level level = Minecraft.getInstance().level;
@@ -93,24 +78,11 @@ public final class ClientPacketHandlers {
 
 
 
-public static void handleDiamondAttractor(ClientboundDiamondAttractorFx msg) {
+
+
+    public static void handleDiamondAttractor(ClientboundDiamondAttractorFx msg) {
         Level level = Minecraft.getInstance().level;
-        if (level == null) return;
-        var mode = AnnoyingLibClientConfig.getMode(VfxEffect.DIAMOND_ATTRACTOR);
-        if (mode == AnnoyingLibClientConfig.VfxMode.DEFAULT || mode == AnnoyingLibClientConfig.VfxMode.VANILLA) {
-            DiamondAttractorVfx.start(level, msg.entityId());
-            return;
-        }
-        Entity entity = level.getEntity(msg.entityId());
-        ClientVfxRouter.run(VfxEffect.DIAMOND_ATTRACTOR,
-                () -> entity != null && PhotonClientFxUtil.followPosition("attractor:" + msg.entityId(), level, "av_attractor",
-                        () -> entity.isAlive() && !entity.isRemoved() ? CommonUtil.getVanillaSwordOrBodyPosition(entity) : null, 32),
-                () -> {
-                    if (entity == null) return false;
-                    AAAParticlesUtil.sendDiamondAttractor(level, entity);
-                    return true;
-                },
-                () -> DiamondAttractorVfx.start(level, msg.entityId()));
+        if (level != null) DiamondAttractorVfx.start(level, msg.entityId());
     }
 
     public static void handlePlayerGroundTransitionPosition(ClientboundPlayerGroundTransitionPosition msg) {

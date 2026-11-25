@@ -113,11 +113,6 @@ public class BlockProjectileEntity extends ThrowableProjectile {
     }
 
     private void applyLongStun(Entity entity) {
-//      ADD THIS CODE IN AV_EFM
-//        LivingEntityPatch<?> livingEntityPatch = EpicFightCapabilities.getEntityPatch(entity, LivingEntityPatch.class);
-//        if (livingEntityPatch != null) {
-//            livingEntityPatch.applyStun(StunType.LONG, 20.0F);
-//        }
 
         if (entity instanceof Mob mob && RigStunController.supports(mob) && !RigStunController.isStunned(mob)) {
             RigStunController.applyStun(mob);

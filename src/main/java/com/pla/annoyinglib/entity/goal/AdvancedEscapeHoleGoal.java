@@ -117,7 +117,6 @@ public abstract class AdvancedEscapeHoleGoal<T extends PathfinderMob & LockableR
     }
 
     protected final RigAnimationId prepareRandomExitRoll() {
-//            AV_EFM patch with epicfight animations
         RigAnimationId roll = this.chooseEscapeRollAnimation();
         double dx = this.exitPosition.x - this.mob.getX();
         double dz = this.exitPosition.z - this.mob.getZ();
@@ -141,50 +140,41 @@ public abstract class AdvancedEscapeHoleGoal<T extends PathfinderMob & LockableR
     }
 
     protected boolean isEscapeAttackLocked() {
-//            AV_EFM patch with epicfight animations
         return this.mob.isLocked();
     }
 
     protected boolean hasBlockingEscapeAnimation() {
-//            AV_EFM patch with epicfight animations
         return RigAnimationController.hasActiveAnimation(this.mob)
                 && !RigAnimationController.hasActiveProfileAttack(this.mob);
     }
 
     protected void acquireEscapeAttackLock() {
-//            AV_EFM patch with epicfight animations
         this.mob.lock();
     }
 
     protected void releaseEscapeAttackLock() {
-//            AV_EFM patch with epicfight animations
         this.mob.unlock();
     }
 
     protected void stopEscapeShieldGuard() {
-//            AV_EFM patch with epicfight animations
         RigShieldGuardController.stop(this.mob);
     }
 
     protected void stopActiveEscapeProfileAttack() {
-//            AV_EFM patch with epicfight animations
         if (RigAnimationController.hasActiveProfileAttack(this.mob)) {
             RigAnimationController.stop(this.mob, RigAnimationController.getActiveAnimationId(this.mob));
         }
     }
 
     protected boolean isEscapeRigStunned() {
-//            AV_EFM patch with epicfight animations
         return RigStunController.isStunned(this.mob);
     }
 
     protected RigAnimationId chooseEscapeRollAnimation() {
-//            AV_EFM patch with epicfight animations
         return this.mob.getRandom().nextBoolean() ? RigAnimationId.ROLL_FORWARD : RigAnimationId.ROLL_BACKWARD;
     }
 
     protected boolean isBackwardEscapeRoll(RigAnimationId animation) {
-//            AV_EFM patch with epicfight animations
         return animation == RigAnimationId.ROLL_BACKWARD;
     }
 

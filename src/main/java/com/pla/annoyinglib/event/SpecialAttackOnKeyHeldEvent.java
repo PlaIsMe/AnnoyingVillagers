@@ -11,32 +11,13 @@ import net.minecraft.world.phys.Vec3;
 
 public class SpecialAttackOnKeyHeldEvent {
     private static boolean efmConditionToExecute(Entity entity) {
-//        Add this in AV_EFM
-//        PlayerPatch<?> playerpatch = EpicFightCapabilities.getEntityPatch(entity, PlayerPatch.class);
-//        LivingEntityPatch<?> livingEntityPatch = EpicFightCapabilities.getEntityPatch(entity, LivingEntityPatch.class);
-//        if (livingEntityPatch == null) return false;
-//        AssetAccessor<? extends StaticAnimation> dynamicAnimation = Objects.requireNonNull(livingEntityPatch.getAnimator().getPlayerFor(null)).getRealAnimation();
-//        if (EpicfightUtil.isLongHitAnimation(dynamicAnimation, livingEntityPatch)) {
-//            return false;
-//        }
-//        if (entity.level() instanceof ServerLevel) {
-//            if (dynamicAnimation != Animations.EMPTY_ANIMATION) {
-//                return false;
-//            }
-//        }
         return true;
     }
 
     private static void playPortalSummonAnimation() {
-//        Add this in AV_EFM
-//        livingEntityPatch.playAnimationSynchronized(AVAnimations.PORTAL_SUMMON, 0.0F);
-//        create VANILLA_ANIMATION
     }
 
     private static void playChestplateActivationAnimation() {
-//        Add this in AV_EFM
-//        livingEntityPatch.playAnimationSynchronized(AVAnimations.POINT_LEFT_HAND_MIDDLE, 0.0F);
-//        create VANILLA_ANIMATION
     }
 
     public static void execute(LevelAccessor world, Entity entity) {

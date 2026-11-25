@@ -40,9 +40,8 @@ import com.pla.herobrine_vessels.clazz.NullWeapon;
 import com.pla.herobrine_vessels.client.animation.ObsidianArmorClientAnimationState;
 import com.pla.herobrine_vessels.client.compat.BetterCombatSnakeAttachment;
 import com.pla.herobrine_vessels.client.renderer.ObsidianArmorExtensionRenderer;
-import com.pla.herobrine_vessels.compat.emmiterinfo.DragonBeamParticleEmitterInfo;
-import com.pla.herobrine_vessels.compat.emmiterinfo.TeleportPortalParticleEmitterInfo;
 import com.pla.herobrine_vessels.entity.AegisHerobrineEntity;
+import com.pla.herobrine_vessels.entity.HerobrineEntity;
 import com.pla.herobrine_vessels.entity.ArmoredHerobrineEntity;
 import com.pla.herobrine_vessels.entity.AvWarden;
 import com.pla.herobrine_vessels.entity.BlackHoleEntity;
@@ -146,6 +145,10 @@ public final class HerobrineVessels {
     // Legacy hook: AVNpc.java:725
     public static boolean isHerobrineMob(Entity entity) {
         return entity instanceof HerobrineMob;
+    }
+
+    public static boolean usesEnchantedStuckArrows(Entity entity) {
+        return entity instanceof HerobrineMob || entity instanceof HerobrineEntity;
     }
 
     // Legacy hook: DangerousReaction.java:141
@@ -998,13 +1001,7 @@ public final class HerobrineVessels {
         if (mob instanceof AvWarden warden) warden.fireAvSonicBoom(15.0F);
     }
 
-    // Legacy hook: AAAParticlesUtil.java:18
-    public static void sendDragonBeam(Vec3 from, Vec3 to, Level level, Entity caster, LivingEntity target) {
-        new DragonBeamParticleEmitterInfo(ResourceLocation.fromNamespaceAndPath("herobrine_vessels", "dragon_beam"))
-                .fromTo(from, to, DragonBeamParticleEmitterInfo.ForwardAxis.PLUS_Z, 0f)
-                .follow((HerobrineDragonEntity) caster, target, 120, DragonBeamParticleEmitterInfo.ForwardAxis.PLUS_Z, 0f)
-                .spawnInWorld(level, null);
-    }
+
 
     // Legacy hook: CommonGoals.java:48
     public static boolean supportsRigCombat(Mob mob) {
@@ -1078,17 +1075,11 @@ public final class HerobrineVessels {
 
     /** Client hooks load only from client-side callers. */
     public static final class Client {
-        public static void sendDragonBeamHit(Level level, BlockPos hitBlock) {
-            com.pla.herobrine_vessels.util.AAAParticlesUtil.sendDragonBeamHit(level, hitBlock);
-        }
 
-        public static void sendHerobrinePortal(Level level, double x, double y, double z) {
-            com.pla.herobrine_vessels.util.AAAParticlesUtil.sendHerobrinePortal(level, x, y, z);
-        }
 
-        public static void sendHerobrineAssistance(Level level, double x, double y, double z) {
-            com.pla.herobrine_vessels.util.AAAParticlesUtil.sendHerobrineAssistance(level, x, y, z);
-        }
+
+
+
 
         private Client() {}
 
@@ -1247,41 +1238,14 @@ public final class HerobrineVessels {
             else if (item instanceof NullWeaponItem) VanillaWeaponTooltipEvent.addCombatTooltip(tooltip, "tooltip.annoyinglib.vanilla_combat.null_weapon.offhand", "tooltip.annoyinglib.vanilla_combat.null_weapon.thresholds", "tooltip.annoyinglib.vanilla_combat.null_weapon.hold_special", "tooltip.annoyinglib.vanilla_combat.null_weapon.recovery");
         }
 
-        // Legacy hook: ArrowLayerMixin.java:30
-        public static void renderStuckArrow(PoseStack poseStack, MultiBufferSource buffer, int packedLight, Entity entity, float x, float y, float z, float partialTick, EntityRenderDispatcher dispatcher, int glintMode, CallbackInfo ci) {
-            if (entity instanceof HerobrineMob && ModList.get().isLoaded("villager_kingdom")) {
-                float f = Mth.sqrt(x * x + z * z);
-
-                AbstractArrow arrow = VillagerKingdom.createColoredArrow(entity, glintMode);
-
-                arrow.setPos(entity.getX(), entity.getY(), entity.getZ());
-                arrow.setYRot((float) (Math.atan2((double) x, (double) z) * (180F / Math.PI)));
-                arrow.setXRot((float) (Math.atan2((double) y, (double) f) * (180F / Math.PI)));
-                arrow.yRotO = arrow.getYRot();
-                arrow.xRotO = arrow.getXRot();
-
-                dispatcher.render(
-                        arrow,
-                        0.0D, 0.0D, 0.0D,
-                        0.0F,
-                        partialTick,
-                        poseStack,
-                        buffer,
-                        packedLight
-                );
-
-                ci.cancel();
-            }
-        }
-
         // Legacy hook: ItemRendererMixin.java:24
         public static void setSnakeItemOwner(LivingEntity entity) {
-            if (ModList.get().isLoaded("bettercombat")) BetterCombatSnakeAttachment.setItemOwner(entity);
+            BetterCombatSnakeAttachment.setItemOwner(entity);
         }
 
         // Legacy hook: ItemRendererMixin.java:24
         public static void captureSnakeSocket(ItemStack stack, ItemDisplayContext context, PoseStack pose) {
-            if (ModList.get().isLoaded("bettercombat")) BetterCombatSnakeAttachment.capture(stack, context, pose);
+            BetterCombatSnakeAttachment.capture(stack, context, pose);
         }
 
         // Legacy hook: MinecraftAttackMixin.java:35
@@ -1310,18 +1274,7 @@ public final class HerobrineVessels {
             ObsidianArmorExtensionRenderer.renderFirstPersonRightArm(player, poseStack, buffer, light);
         }
 
-        // Legacy hook: AAAParticlesUtil.java:61
-        public static boolean sendTeleportPortal(Level level, Vec3 pos, Vec3 normal) {
-            if (level == null || pos == null || !level.isClientSide()) {
-                return false;
-            }
 
-            new TeleportPortalParticleEmitterInfo(
-                    ResourceLocation.fromNamespaceAndPath("herobrine_vessels", "teleport_portal"))
-                    .atPortal(pos, normal, TeleportPortalParticleEmitterInfo.ForwardAxis.PLUS_Z, 0.0F)
-                    .spawnInWorld(level, Minecraft.getInstance().player);
-            return true;
-        }
 
         // Legacy hook: AnimationUtil.java:121
         public static AnimationDefinition idleAnimation(Mob mob) {

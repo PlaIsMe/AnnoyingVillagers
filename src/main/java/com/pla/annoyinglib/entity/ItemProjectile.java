@@ -9,6 +9,7 @@ import com.pla.annoyinglib.util.CommonUtil;
 import com.pla.annoyinglib.util.HookUtil;
 
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -101,6 +102,51 @@ public class ItemProjectile extends Projectile implements ItemSupplier {
 
     private final Map<Integer, Integer> recentHits = new HashMap<>();
 
+    private static final EntityDataAccessor<Boolean> ATTRACTED = SynchedEntityData.defineId(ItemProjectile.class, EntityDataSerializers.BOOLEAN);
+    private java.util.UUID attractorId;
+    private CompoundTag attractedItem;
+
+    /** Reuse the spinning projectile and swept weapon hits while retaining the dropped stack and its owner. */
+    public static boolean attract(ServerLevel level, LivingEntity caster, ItemEntity item, Entity attractor) {
+        ItemProjectile projectile = new ItemProjectile(level, caster, item.getItem(), item.position());
+        projectile.setPos(item.position());
+        projectile.entityData.set(ATTRACTED, true);
+        projectile.attractorId = attractor.getUUID();
+        projectile.attractedItem = item.saveWithoutId(new CompoundTag());
+        if (!level.addFreshEntity(projectile)) return false;
+        item.discard();
+        return true;
+    }
+
+    private void tickAttracted() {
+        if (!(level() instanceof ServerLevel level)) return;
+        Entity attractor = attractorId == null ? null : level.getEntity(attractorId);
+        Vec3 delta = attractor == null ? Vec3.ZERO : attractor.position().subtract(position());
+        if (delta.lengthSqr() < .25 || tickCount > 100) {
+            ItemEntity item = new ItemEntity(level, getX(), getY(), getZ(), getWeaponStack().copy());
+            if (attractedItem != null) {
+                // A replacement gets a fresh entity UUID even if the original drop is still being untracked.
+                java.util.UUID newId = item.getUUID();
+                item.load(attractedItem);
+                item.setUUID(newId);
+                item.setPos(position());
+                item.setItem(getWeaponStack().copy());
+            }
+            item.setDeltaMovement(Vec3.ZERO);
+            if (attractorId != null) item.getPersistentData().putUUID("AVLastAttractor", attractorId);
+            if (level.addFreshEntity(item)) discard();
+            return;
+        }
+        Vec3 motion = delta.normalize().scale(Math.min(delta.length(), .35 + tickCount * .055));
+        Vec3 from = position();
+        setDeltaMovement(motion);
+        setPos(from.add(motion));
+        updateRotationFromMotion(motion);
+        Entity owner = getOwner();
+        if (owner != null) damageEntitiesAlongPath(from, position(), owner);
+        clearOldHitCooldowns();
+    }
+
     public ItemProjectile(EntityType<? extends ItemProjectile> type, Level level) {
         super(type, level);
         this.noPhysics = true;
@@ -116,6 +162,7 @@ public class ItemProjectile extends Projectile implements ItemSupplier {
 
     @Override
     protected void defineSynchedData() {
+        this.entityData.define(ATTRACTED, false);
         this.entityData.define(DATA_STACK, ItemStack.EMPTY);
         this.entityData.define(DATA_DISARM_LAUNCH_MODE, false);
         this.entityData.define(DATA_DISARM_DROP_AFTER_TICKS, 18);
@@ -345,6 +392,7 @@ public class ItemProjectile extends Projectile implements ItemSupplier {
             return;
         }
 
+        if (entityData.get(ATTRACTED)) { tickAttracted(); return; }
         if (this.isDisarmLaunchMode()) {
             this.tickDisarmLaunchMode();
             return;
@@ -428,26 +476,6 @@ public class ItemProjectile extends Projectile implements ItemSupplier {
     }
 
     private Vec3 getTargetHandPosition(LivingEntity owner) {
-//      ADD THIS CODE IN AV_EFM
-//        Vec3 jointPos = null;
-//
-//        try {
-//            jointPos = EpicfightUtil.getJointWithTranslation(
-//                    owner,
-//                    new Vec3f(0.0F, 0.0F, 0.0F),
-//                    Armatures.BIPED.get().toolR,
-//                    0.0F,
-//                    0.0D
-//            );
-//        } catch (Exception ignored) {
-//        }
-//
-//        if (jointPos != null) {
-//            return jointPos;
-//        }
-//        return owner.getEyePosition()
-//                .add(owner.getLookAngle().scale(0.45D))
-//                .subtract(0.0D, 0.25D, 0.0D);
 
         return CommonUtil.getVanillaSwordOrBodyPosition(owner);
     }
@@ -483,7 +511,7 @@ public class ItemProjectile extends Projectile implements ItemSupplier {
     }
 
     protected boolean damageEnemyHitByHookedItem(LivingEntity target, Entity owner) {
-        if (this.tryHandleSpecialBoundItemHit(target, owner)) {
+        if (!entityData.get(ATTRACTED) && this.tryHandleSpecialBoundItemHit(target, owner)) {
             return true;
         }
 
@@ -511,11 +539,6 @@ public class ItemProjectile extends Projectile implements ItemSupplier {
     }
 
     private void applyLongStun(Entity target) {
-//      ADD THIS CODE IN AV_EFM
-//        LivingEntityPatch<?> targetPatch = EpicFightCapabilities.getEntityPatch(target, LivingEntityPatch.class);
-//        if (targetPatch != null && !targetPatch.isStunned()) {
-//            targetPatch.applyStun(StunType.LONG, 0.0F);
-//        }
 
         if (target instanceof Mob mob && RigStunController.supports(mob) && !RigStunController.isStunned(mob)) {
             RigStunController.applyStun(mob);
@@ -530,7 +553,7 @@ public class ItemProjectile extends Projectile implements ItemSupplier {
     }
 
     private boolean damageEnemyHitByThrownItem(LivingEntity target, Entity owner) {
-        if (this.tryHandleSpecialBoundItemHit(target, owner)) {
+        if (!entityData.get(ATTRACTED) && this.tryHandleSpecialBoundItemHit(target, owner)) {
             return true;
         }
 
@@ -667,6 +690,8 @@ public class ItemProjectile extends Projectile implements ItemSupplier {
     @Override
     protected void addAdditionalSaveData(@NotNull CompoundTag tag) {
         super.addAdditionalSaveData(tag);
+        if (attractorId != null) tag.putUUID("Attractor", attractorId);
+        if (attractedItem != null) tag.put("AttractedItem", attractedItem.copy());
         tag.put("WeaponStack", this.getWeaponStack().save(new CompoundTag()));
         tag.putBoolean("DisarmLaunchMode", this.entityData.get(DATA_DISARM_LAUNCH_MODE));
         tag.putInt("DisarmDropAfterTicks", this.entityData.get(DATA_DISARM_DROP_AFTER_TICKS));
@@ -681,6 +706,11 @@ public class ItemProjectile extends Projectile implements ItemSupplier {
     protected void readAdditionalSaveData(@NotNull CompoundTag tag) {
         super.readAdditionalSaveData(tag);
 
+        if (tag.hasUUID("Attractor")) {
+            attractorId = tag.getUUID("Attractor");
+            attractedItem = tag.getCompound("AttractedItem");
+            entityData.set(ATTRACTED, true);
+        }
         if (tag.contains("WeaponStack", 10)) {
             this.setWeaponStack(ItemStack.of(tag.getCompound("WeaponStack")));
         }

@@ -115,14 +115,6 @@ public class ThrowableSpearItem extends SwordItem {
     }
 
     private static void playEpicFightShotAnimation(Player player) {
-//        ADD THIS CODE IN AV_EFM
-
-//        LivingEntityPatch<?> playerPatch = EpicFightCapabilities.getEntityPatch(player, LivingEntityPatch.class);
-//        if (playerPatch != null) {
-//            playerPatch.playShootingAnimation();
-//        }
-
-//         Create VANILLA_ANIMATION
     }
 
     private static void launchRiptide(Player player, Level level, int riptide) {

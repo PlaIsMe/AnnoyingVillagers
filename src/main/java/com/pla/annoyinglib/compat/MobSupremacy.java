@@ -91,9 +91,7 @@ public final class MobSupremacy {
 
     public static void handleBlueDemonEffectFx(Object packet) { com.pla.mob_supremacy.client.engine.ClientPacketHandlers.handleBlueDemonEffectFx((ClientboundBlueDemonEffectFx) packet); }
 
-    public static void sendBlueDemonThunderBeam(Level level, Entity beam) {
-        com.pla.mob_supremacy.util.AAAParticlesUtil.sendBlueDemonThunderBeam(level, beam);
-    }
+
     public static void rigAction1(Mob mob) {
         if (!(mob.level() instanceof ServerLevel serverLevel)) return;
 

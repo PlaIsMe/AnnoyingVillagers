@@ -7,8 +7,8 @@ in vec2 texCoord0;
 out vec4 fragColor;
 
 void main() {
-    // Preserve the original flame detail and soften the smoke silhouette.
-    vec4 flame = texture(Sampler0, texCoord0);
+    // Coarser flame detail (64 samples per frame); keep the motion and glow soft.
+    vec4 flame = texture(Sampler0, (floor(texCoord0 * 256.0) + 0.5) / 256.0);
     float alpha = smoothstep(0.025, 0.58, flame.a) * vertexColor.a * ColorModulator.a;
     if (alpha < 0.01) discard;
     float heat = dot(flame.rgb, vec3(0.299, 0.587, 0.114));

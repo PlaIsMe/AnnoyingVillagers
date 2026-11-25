@@ -165,11 +165,23 @@ public final class CinematicCameraController {
                 return;
             }
             // The focus packet may precede entity tracking by a tick. Never follow a reused entity ID.
-            Entity subject = level.getEntity(request.subjectId());
+            Entity subject = resolveSubject();
+            trackedSubject = subject;
             if (subject != null) {
                 if (!request.subjectUuid().equals(subject.getUUID()) || !subject.isAlive()) { cancel(); return; }
                 sawSubject = true;
-            } else if (sawSubject || elapsed() > Math.max(1500L, approach + 1500L)) cancel();
+            } else if (sawSubject || request.subjectId() >= 0 && elapsed() > Math.max(1500L, approach + 1500L)) cancel();
+        }
+
+        private Entity trackedSubject;
+
+        private Entity resolveSubject() {
+            if (request.subjectId() >= 0) return level.getEntity(request.subjectId());
+            if (trackedSubject != null && !trackedSubject.isRemoved()) return trackedSubject;
+            for (Entity candidate : level.entitiesForRendering()) {
+                if (candidate.getUUID().equals(request.subjectUuid())) return candidate;
+            }
+            return null;
         }
 
         private CameraPose cameraPose(Vec3 vanillaPosition, float vanillaYaw, float vanillaPitch) {

@@ -1,8 +1,10 @@
 package com.pla.annoyinglib.client.engine;
-import com.pla.annoyinglib.compat.VillagerKingdom;
-import net.minecraftforge.fml.ModList;
+import com.pla.annoyinglib.client.renderer.SpriteArrowRenderer;
+import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.world.entity.EntityType;
 public final class SpriteArrowsCommonEntrypoint {
     public static void replace() {
-        if (ModList.get().isLoaded("villager_kingdom")) VillagerKingdom.replaceArrowRenderers();
+        EntityRenderers.register(EntityType.ARROW, SpriteArrowRenderer::new);
+        EntityRenderers.register(EntityType.SPECTRAL_ARROW, SpriteArrowRenderer::new);
     }
 }

@@ -188,9 +188,7 @@ public final class PlayerNpcFactions {
         return null;
     }
 
-    public static void sendWoopieWind(Level level, double x, double y, double z) {
-        com.pla.player_npc_factions.util.AAAParticlesUtil.sendWoopieWind(level, x, y, z);
-    }
+
 
 
 
@@ -488,9 +486,7 @@ public final class PlayerNpcFactions {
         return value instanceof BlackFireSwordItem;
     }
 
-    public static void sendBlackFire(Level level, Entity entity) {
-        com.pla.player_npc_factions.util.AAAParticlesUtil.sendBlackFire(level, entity);
-    }
+
 
     public static void rigAction5(Mob mob) {
         if (mob.level() instanceof ServerLevel serverLevel) {

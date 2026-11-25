@@ -2,7 +2,7 @@ package com.pla.annoyinglib.client.engine;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.pla.annoyinglib.AnnoyingLib;
-import com.pla.annoyinglib.client.renderer.AnimatedVfxGeometry;
+import com.pla.annoyinglib.client.renderer.AttractorAuraGeometry;
 import com.pla.annoyinglib.client.renderer.AnimatedVfxRenderTypes;
 import com.pla.annoyinglib.util.CommonUtil;
 import net.minecraft.client.Minecraft;
@@ -10,6 +10,8 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
@@ -22,11 +24,11 @@ import org.joml.Matrix4f;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/** Circular yellow energy rings follow the wielder and sword for the cast, instead of a one-tick dust burst. */
+/** Moving yellow-green crescents follow the wielder and sword throughout the cast. */
 @Mod.EventBusSubscriber(modid = AnnoyingLib.MODID, value = Dist.CLIENT)
 public final class DiamondAttractorVfx {
     private static final ResourceLocation AURA = ResourceLocation.fromNamespaceAndPath(AnnoyingLib.MODID,
-            "effeks/diamond_attractor/aurora01.png");
+            "textures/vfx/attractor_detail.png");
     private static final Map<Integer, Cast> ACTIVE = new LinkedHashMap<>();
     private static ClientLevel currentLevel;
     private static final class Cast {
@@ -77,41 +79,37 @@ public final class DiamondAttractorVfx {
             float strength = Mth.clamp(age / 4, 0, 1) * Mth.clamp((32 - age) / 9, 0, 1);
             Vec3 base = owner.getPosition(event.getPartialTick());
             boolean firstPerson = owner == Minecraft.getInstance().player && Minecraft.getInstance().options.getCameraType().isFirstPerson();
-            // Closed circles; only the texture scrolls and radius pulses. No helical height progression.
-            Vec3 bodySide = new Vec3(camera.z - base.z, 0, base.x - camera.x).normalize();
-            if (bodySide.lengthSqr() < .001) bodySide = new Vec3(1, 0, 0);
+            float yaw = owner instanceof LivingEntity living
+                    ? Mth.rotLerp(event.getPartialTick(), living.yBodyRotO, living.yBodyRot) : owner.getYRot();
+            Vec3 bodySide = new Vec3(Mth.cos(yaw * Mth.DEG_TO_RAD), 0, Mth.sin(yaw * Mth.DEG_TO_RAD));
             if (!firstPerson) {
-                Vec3 center = base.add(0, owner.getBbHeight() * .52, 0);
-                float radius = Math.max(.8F, owner.getBbHeight() * .62F);
-                ring(out, matrix, center, bodySide, new Vec3(0, 1, 0), radius, .13F, age, strength * .9F);
+                Vec3 center = base.add(0, owner.getBbHeight() * .52, 0).add(owner.getForward().scale(.12));
+                float radius = Math.max(.7F, owner.getBbHeight() * .59F);
+                aura(out, matrix, center, bodySide, new Vec3(0, 1, 0), radius, age, strength * .8F, owner.getId());
             }
             Vec3 sword = CommonUtil.getVanillaSwordOrBodyPosition(owner, event.getPartialTick());
-            Vec3 forward = owner.getLookAngle().normalize();
+            Vec3 forward = owner.getViewVector(event.getPartialTick()).normalize();
             Vec3 side = new Vec3(-forward.z, 0, forward.x).normalize();
             if (side.lengthSqr() < .001) side = new Vec3(1, 0, 0);
-            Vec3 up = forward.cross(side).normalize();
-            ring(out, matrix, sword, side, up, .48F, .085F, age, strength);
+            Vec3 up = side.cross(forward).normalize();
+            if (firstPerson && owner instanceof LivingEntity living) {
+                // Keep the local weapon aura in front of the near plane, on the selected main-arm side.
+                int arm = living.getMainArm() == HumanoidArm.RIGHT ? 1 : -1;
+                sword = camera.add(forward.scale(.85)).add(side.scale(.33 * arm)).subtract(up.scale(.27));
+            }
+            aura(out, matrix, sword, side, up, firstPerson ? .32F : .52F, age, strength, owner.getId() + 7);
         }
         buffers.endBatch(type);
         pose.popPose();
     }
 
-    private static void ring(VertexConsumer out, Matrix4f pose, Vec3 center, Vec3 axisX, Vec3 axisY,
-                             float radius, float width, float age, float alpha) {
-        int segments = 64;
-        double pulse = 1 + .025 * Math.sin(age * .18);
-        for (int i = 0; i < segments; i++) {
-            double angle0 = i * Math.PI * 2 / segments;
-            double angle1 = (i + 1) * Math.PI * 2 / segments;
-            Vec3 radial0 = axisX.scale(Math.cos(angle0)).add(axisY.scale(Math.sin(angle0)));
-            Vec3 radial1 = axisX.scale(Math.cos(angle1)).add(axisY.scale(Math.sin(angle1)));
-            Vec3 a = center.add(radial0.scale(radius * pulse));
-            Vec3 b = center.add(radial1.scale(radius * pulse));
-            Vec3 side = radial0.add(radial1).normalize().scale(width);
-            // Each segment spans a quarter texture vertically; sixteen repeats close the texture seam.
-            float v = age * .025F + i * .25F;
-            AnimatedVfxGeometry.ribbon(out, pose, a, b, side.scale(2.2), 0, v, 1, .9F, .08F, alpha * .22F);
-            AnimatedVfxGeometry.ribbon(out, pose, a, b, side, 0, v, 1, .94F, .12F, alpha);
-        }
+    private static void aura(VertexConsumer out, Matrix4f pose, Vec3 center, Vec3 axisX, Vec3 axisY,
+                             float radius, float age, float alpha, int seed) {
+        Vec3 normal = axisX.cross(axisY).normalize();
+        AttractorAuraGeometry.emit((x, y, z, u, v, red, green, blue, opacity) ->
+                out.vertex(pose, (float) (center.x + axisX.x * x + axisY.x * y + normal.x * z),
+                                (float) (center.y + axisX.y * x + axisY.y * y + normal.y * z),
+                                (float) (center.z + axisX.z * x + axisY.z * y + normal.z * z))
+                        .color(red, green, blue, opacity).uv(u, v).endVertex(), radius, age, alpha, seed & 255);
     }
 }

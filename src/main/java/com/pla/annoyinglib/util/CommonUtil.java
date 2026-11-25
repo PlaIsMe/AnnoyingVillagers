@@ -70,9 +70,6 @@ public class CommonUtil {
     }
 
     public static void stunImmunity(Mob mob, int duration, int pAmplifier) {
-//      ADD THIS CODE IN AV_EFM
-//        mob.addEffect(new MobEffectInstance(EpicFightMobEffects.STUN_IMMUNITY.get(), duration, pAmplifier));
-//        mob.addEffect(new MobEffectInstance(CEMobEffects.FULL_STUN_IMMUNITY.get(), duration, pAmplifier));
     }
 
     public static Vec3 getVanillaSwordOrBodyPosition(Entity entity) {

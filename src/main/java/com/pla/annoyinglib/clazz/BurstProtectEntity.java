@@ -12,20 +12,6 @@ public interface BurstProtectEntity {
     }
 
     default boolean shouldIgnoreBurstProtection(LivingEntity self, DamageSource source) {
-//        ADD THIS CODE IN AV_EFM
-
-//        LivingEntityPatch<?> patch = EpicFightCapabilities.getEntityPatch(self, LivingEntityPatch.class);
-//        if (patch == null) {
-//            return false;
-//        }
-//
-//        var player = patch.getAnimator().getPlayerFor(null);
-//        if (player == null) {
-//            return false;
-//        }
-//
-//        AssetAccessor<? extends StaticAnimation> anim = player.getRealAnimation();
-//        return EpicfightUtil.isDamagableHitAnimation(anim, patch);
         // The concrete helper provides a supported injection target for animation backends.
         return BurstProtectionUtil.shouldIgnoreBurstProtection(self, source);
     }

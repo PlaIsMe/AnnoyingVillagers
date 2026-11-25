@@ -16,6 +16,7 @@ public class AnnoyingLibModEntityRenderers {
 
         
         
+        registerrenderers.registerEntityRenderer(AnnoyingLibModEntities.ENCHANTED_ARROW.get(), SpriteArrowRenderer::new);
         registerrenderers.registerEntityRenderer(AnnoyingLibModEntities.BLOCK_PROJECTILE.get(), BlockProjectileRenderer::new);
         registerrenderers.registerBlockEntityRenderer(AnnoyingLibModBlockEntities.FRACTURE_BLOCK.get(), FractureBlockRenderer::new);
 

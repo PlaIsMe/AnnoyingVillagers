@@ -1,4 +1,6 @@
 {
+  "item.annoyinglib.enchanted_arrow": "附魔箭",
+  "entity.annoyinglib.enchanted_arrow": "附魔箭",
   "item.annoyinglib.inventory_viewer": "物品栏查看器",
   "effect.annoyinglib.captive": "俘虏",
   "key.annoyinglib.special_attack": "特殊攻击",

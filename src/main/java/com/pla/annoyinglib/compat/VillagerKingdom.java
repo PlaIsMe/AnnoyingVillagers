@@ -1,14 +1,6 @@
 package com.pla.annoyinglib.compat;
 import com.pla.villager_kingdom.item.AdvancedFishingRod;
-import net.minecraft.client.renderer.entity.EntityRenderers;
-import com.pla.villager_kingdom.client.renderer.SpriteArrowRenderer;
-import java.util.Map;
-import net.minecraft.world.entity.projectile.AbstractArrow;
-import com.pla.villager_kingdom.init.VillagerKingdomModEntities;
-import com.pla.villager_kingdom.entity.EnchantedArrowEntity;
-import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import com.pla.villager_kingdom.network.ServerboundDestructionEyeAttack;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import com.pla.villager_kingdom.init.VillagerKingdomModItems;
 import com.pla.annoyinglib.clazz.AVNpc;
@@ -218,9 +210,6 @@ public final class VillagerKingdom {
         return VillagerKingdomModItems.HEATER_SHIELD.get();
     }
 
-    public static Item getItems_ENCHANTED_ARROW() {
-        return VillagerKingdomModItems.ENCHANTED_ARROW.get();
-    }
     public static void addCrazyNpcTargets(PathfinderMob mob) {
         mob.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(mob, VillagerScoutEntity.class, false, false));
         mob.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(mob, VillagerScoutCaptainEntity.class, false, false));
@@ -234,19 +223,8 @@ public final class VillagerKingdom {
         com.pla.villager_kingdom.VillagerKingdom.PACKET_HANDLER.sendToServer(new ServerboundDestructionEyeAttack());
     }
 
-    public static void replaceArrowRenderers() {
-        Map<EntityType<?>, EntityRendererProvider<?>> providers = EntityRenderers.PROVIDERS;
-        if (providers.containsKey(EntityType.ARROW)) providers.put(EntityType.ARROW, (EntityRendererProvider) SpriteArrowRenderer::new);
-        if (providers.containsKey(EntityType.SPECTRAL_ARROW)) providers.put(EntityType.SPECTRAL_ARROW, (EntityRendererProvider) SpriteArrowRenderer::new);
-    }
 
-    public static AbstractArrow createColoredArrow(Entity entity, int glintMode) {
-        EnchantedArrowEntity arrow = new EnchantedArrowEntity(VillagerKingdomModEntities.ENCHANTED_ARROW.get(), entity.level());
-        arrow.setColorGlint(glintMode);
-        return arrow;
-    }
 
-    public static boolean isEnchantedArrowEntity(Object value) { return value instanceof EnchantedArrowEntity; }
 
 
     public static void addGregAvoidBlueVillagerKnightEntity(PathfinderMob mob) { mob.goalSelector.addGoal(2, new AvoidEntityGoal<>(mob, BlueVillagerKnightEntity.class, 12.0F, 1.0D, 1.35D)); }

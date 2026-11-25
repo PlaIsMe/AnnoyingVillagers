@@ -11,7 +11,6 @@ import com.mojang.serialization.Codec;
 import com.pla.annoyinglib.client.gui.InventoryViewerScreen;
 import com.pla.annoyinglib.client.engine.CameraEngine;
 import com.pla.annoyinglib.client.engine.SpriteArrowsCommonEntrypoint;
-import com.pla.annoyinglib.config.AnnoyingLibClientConfig;
 import com.pla.annoyinglib.config.AnnoyingLibSpawnConfig;
 import com.pla.annoyinglib.config.AnnoyingLibConfig;
 import com.pla.annoyinglib.init.*;
@@ -47,7 +46,7 @@ public class AnnoyingLib {
     public static final Logger LOGGER = LogManager.getLogger(AnnoyingLib.class);
     public static final String MODID = "annoyinglib";
     public static final SimpleChannel PACKET_HANDLER = NetworkRegistry
-            .newSimpleChannel(ResourceLocation.fromNamespaceAndPath(AnnoyingLib.MODID, "main"), () -> "13", "13"::equals, "13"::equals);
+            .newSimpleChannel(ResourceLocation.fromNamespaceAndPath(AnnoyingLib.MODID, "main"), () -> "14", "14"::equals, "14"::equals);
     private static int messageID = 0;
 
     public AnnoyingLib(FMLJavaModLoadingContext context) {
@@ -58,6 +57,7 @@ public class AnnoyingLib {
         AnnoyingLibModBlocks.REGISTRY.register(modEventBus);
         AnnoyingLibModBlockEntities.REGISTRY.register(modEventBus);
         AnnoyingLibModItems.REGISTRY.register(modEventBus);
+        AnnoyingLibModRecipes.REGISTRY.register(modEventBus);
         AnnoyingLibModCreativeTabs.register(modEventBus);
         AnnoyingLibModMenus.REGISTRY.register(modEventBus);
         AnnoyingLibModEntities.REGISTRY.register(modEventBus);
@@ -73,7 +73,6 @@ public class AnnoyingLib {
         context.registerConfig(ModConfig.Type.COMMON, AnnoyingLibSpawnConfig.SPEC, "annoyinglib-spawns.toml");
 
         if (FMLEnvironment.dist.isClient()) {
-            context.registerConfig(ModConfig.Type.CLIENT, AnnoyingLibClientConfig.SPEC, "annoyinglib-client.toml");
             modEventBus.addListener(this::clientSetup);
             modEventBus.addListener(EventPriority.LOWEST, ClassLoadingProtection::listen);
         }

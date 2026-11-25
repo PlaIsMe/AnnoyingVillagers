@@ -1,4 +1,6 @@
 {
+  "item.annoyinglib.enchanted_arrow": "Зачарованная стрела",
+  "entity.annoyinglib.enchanted_arrow": "Зачарованная стрела",
   "item.annoyinglib.inventory_viewer": "Просмотр инвентаря",
   "effect.annoyinglib.captive": "Пленник",
   "key.annoyinglib.special_attack": "Специальная Атака",

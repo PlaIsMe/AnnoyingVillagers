@@ -14,7 +14,7 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
-/** Native, full-bright VFX using the existing texture assets, without a Photon/AAA runtime dependency. */
+/** Native full-bright flame and aura render types. */
 @Mod.EventBusSubscriber(modid = AnnoyingLib.MODID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class AnimatedVfxRenderTypes extends RenderType {
     private static ShaderInstance blackFire;

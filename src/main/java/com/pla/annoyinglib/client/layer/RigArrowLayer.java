@@ -1,6 +1,7 @@
 package com.pla.annoyinglib.client.layer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.pla.annoyinglib.client.renderer.StuckArrowRenderHelper;
 import com.pla.annoyinglib.client.model.ModelRig;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
@@ -41,7 +42,7 @@ public class RigArrowLayer<T extends Mob> extends RenderLayer<T, ModelRig<T>> {
 
     private void renderArrow(PoseStack poseStack, MultiBufferSource buffer, int packedLight, T entity, float directionX, float directionY, float directionZ, float partialTick) {
         float horizontalDistance = Mth.sqrt(directionX * directionX + directionZ * directionZ);
-        Arrow arrow = new Arrow(entity.level(), entity.getX(), entity.getY(), entity.getZ());
+        Arrow arrow = StuckArrowRenderHelper.create(entity, directionX, directionY, directionZ);
         arrow.setYRot((float) (Math.atan2(directionX, directionZ) * (180.0D / Math.PI)));
         arrow.setXRot((float) (Math.atan2(directionY, horizontalDistance) * (180.0D / Math.PI)));
         arrow.yRotO = arrow.getYRot();

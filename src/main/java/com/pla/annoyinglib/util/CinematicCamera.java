@@ -19,12 +19,18 @@ public final class CinematicCamera {
 
     /** Explicit approach duration lets an event open its portal only after the camera reaches its shot. */
     public static void focusNearby(Entity subject, Vec3 focus, float facingYaw, double radius, int durationTicks, int approachTicks) {
-        if (!(subject.level() instanceof ServerLevel level) || !subject.isAlive()
-                || !Double.isFinite(focus.x) || !Double.isFinite(focus.y) || !Double.isFinite(focus.z)
+        if (!(subject.level() instanceof ServerLevel level) || !subject.isAlive()) return;
+        focusNearby(level, subject.getId(), subject.getUUID(), focus, facingYaw, radius, durationTicks, approachTicks);
+    }
+
+    /** A negative network ID frames the location until the scheduled subject is tracked by UUID. */
+    public static void focusNearby(ServerLevel level, int subjectId, java.util.UUID subjectUuid, Vec3 focus, float facingYaw,
+                                   double radius, int durationTicks, int approachTicks) {
+        if (!Double.isFinite(focus.x) || !Double.isFinite(focus.y) || !Double.isFinite(focus.z)
                 || !Float.isFinite(facingYaw) || !Double.isFinite(radius)) return;
         double range = Mth.clamp(radius, 1.0D, 64.0D);
         ClientboundCinematicCamera message = new ClientboundCinematicCamera(level.dimension().location(),
-                subject.getId(), subject.getUUID(), focus, facingYaw, Mth.clamp(durationTicks, 30, 200),
+                subjectId, subjectUuid, focus, facingYaw, Mth.clamp(durationTicks, 30, 200),
                 Mth.clamp(approachTicks, 1, Mth.clamp(durationTicks, 30, 200) / 2));
         for (ServerPlayer player : level.players()) {
             if (player.isAlive() && !player.isSpectator() && player.distanceToSqr(focus) <= range * range) {

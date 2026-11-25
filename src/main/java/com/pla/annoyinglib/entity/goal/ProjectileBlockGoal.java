@@ -13,6 +13,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.projectile.ThrownPotion;
@@ -61,7 +62,7 @@ public class ProjectileBlockGoal extends Goal {
             return false;
         }
 
-        Projectile incomingProjectile = this.findIncomingProjectile();
+        Projectile incomingProjectile = findIncomingProjectile(this.avNpc);
         if (incomingProjectile == null) {
             this.lastConsideredProjectile = null;
             return false;
@@ -152,15 +153,15 @@ public class ProjectileBlockGoal extends Goal {
                 : RigAnimationId.STEP_BACKWARD);
     }
 
-    private Projectile findIncomingProjectile() {
-        AABB targetBox = this.avNpc.getBoundingBox().inflate(TARGET_BOX_INFLATE);
+    public static Projectile findIncomingProjectile(Mob defender) {
+        AABB targetBox = defender.getBoundingBox().inflate(TARGET_BOX_INFLATE);
         Projectile closest = null;
         double closestDistance = Double.MAX_VALUE;
 
-        for (Projectile candidate : this.avNpc.level().getEntitiesOfClass(
+        for (Projectile candidate : defender.level().getEntitiesOfClass(
                 Projectile.class,
-                this.avNpc.getBoundingBox().inflate(PROJECTILE_SEARCH_RADIUS),
-                this::isThreateningProjectile
+                defender.getBoundingBox().inflate(PROJECTILE_SEARCH_RADIUS),
+                projectile -> isThreateningProjectile(defender, projectile)
         )) {
             Vec3 velocity = candidate.getDeltaMovement();
             Vec3 start = candidate.position();
@@ -176,7 +177,7 @@ public class ProjectileBlockGoal extends Goal {
                 continue;
             }
 
-            double distance = this.avNpc.distanceToSqr(candidate);
+            double distance = defender.distanceToSqr(candidate);
             if (distance < closestDistance) {
                 closestDistance = distance;
                 closest = candidate;
@@ -186,13 +187,13 @@ public class ProjectileBlockGoal extends Goal {
         return closest;
     }
 
-    private boolean isThreateningProjectile(Projectile projectile) {
+    private static boolean isThreateningProjectile(Mob defender, Projectile projectile) {
         if (projectile == null || !projectile.isAlive() || projectile.isRemoved()) {
             return false;
         }
 
         Entity owner = projectile.getOwner();
-        if (owner == this.avNpc || owner != null && this.avNpc.isAlliedTo(owner)) {
+        if (owner == defender || owner != null && defender.isAlliedTo(owner)) {
             return false;
         }
 

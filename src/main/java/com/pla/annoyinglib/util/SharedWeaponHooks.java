@@ -49,13 +49,9 @@ public final class SharedWeaponHooks {
         return value instanceof HookedIronSwordItem;
     }
 
-    public static void sendBlackFire(Level level, Entity entity) {
-        if (ModList.get().isLoaded("player_npc_factions")) PlayerNpcFactions.sendBlackFire(level, entity);
-    }
 
-    public static void sendDiamondAttractor(Level level, Entity entity) {
-        com.pla.annoyinglib.util.AAAParticlesUtil.sendDiamondAttractor(level, entity);
-    }
+
+
 
     public static void rigAction5(Mob mob) {
         if (ModList.get().isLoaded("player_npc_factions")) PlayerNpcFactions.rigAction5(mob);
