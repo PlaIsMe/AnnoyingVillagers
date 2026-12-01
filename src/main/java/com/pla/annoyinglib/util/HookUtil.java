@@ -1,5 +1,5 @@
 package com.pla.annoyinglib.util;
-import com.pla.annoyinglib.compat.MobSupremacy;
+import com.pla.annoyinglib.compat.CreatureEvolution;
 import net.minecraftforge.fml.ModList;
 import com.pla.annoyinglib.compat.HerobrineVessels;
 import com.google.common.collect.Multimap;
@@ -669,7 +669,7 @@ public final class HookUtil {
     }
 
     private static boolean isArmorTargetBlacklisted(LivingEntity target) {
-        return (ModList.get().isLoaded("mob_supremacy") && MobSupremacy.isBlueDemonEntity(target)) || (ModList.get().isLoaded("herobrine_vessels") && HerobrineVessels.isArmorHookBlacklisted(target));
+        return (ModList.get().isLoaded("creature_evolution") && CreatureEvolution.isBlueDemonEntity(target)) || (ModList.get().isLoaded("herobrine_vessels") && HerobrineVessels.isArmorHookBlacklisted(target));
 
     }
 

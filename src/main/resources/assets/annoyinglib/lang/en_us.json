@@ -182,5 +182,7 @@
   "screen.annoyinglib.cinematic.cancel": "Cancel cinematic",
   "screen.annoyinglib.cinematic.controls": "Esc / Space to cancel",
   "item.annoyinglib.enchanted_totem_of_undying": "Enchanted Totem of Undying",
-  "tooltip.annoyinglib.enchanted_totem_of_undying": "God know how to use this"
+  "tooltip.annoyinglib.enchanted_totem_of_undying": "God know how to use this",
+  "key.annoyinglib.refocus_cinematic": "Refocus cinematic",
+  "gui.annoyinglib.refocus_cinematic": "Press %s to refocus cinematic"
 }

@@ -11,14 +11,14 @@
         "player_npc_factions:earth_axe",
         "player_npc_factions:exterminator_battleaxe",
         "player_npc_factions:exterminator_battleaxe_green",
-        "mob_supremacy:giant_netherite_axe",
+        "creature_evolution:giant_netherite_axe",
         "annoyinglib:golden_mace",
-        "mob_supremacy:iron_greataxe",
+        "creature_evolution:iron_greataxe",
         "player_npc_factions:legendary_sword",
-        "mob_supremacy:netherite_greataxe",
+        "creature_evolution:netherite_greataxe",
         "herobrine_vessels:null_axe",
         "player_npc_factions:red_axe",
-        "mob_supremacy:red_steel_axe",
+        "creature_evolution:red_steel_axe",
         "annoyinglib:ruby_greatsword",
         "player_npc_factions:samantha_the_killer_axe",
         "herobrine_vessels:warden_axe"
@@ -42,7 +42,7 @@
       "name": "annoyinglib_hammers",
       "items": [
         "player_npc_factions:crafting_table",
-        "mob_supremacy:holy_llama_hammer",
+        "creature_evolution:holy_llama_hammer",
         "player_npc_factions:ladder",
         "herobrine_vessels:obsidian_sledgehammer",
         "player_npc_factions:wooden_door"
@@ -64,21 +64,21 @@
         "herobrine_vessels:ender_glaive",
         "herobrine_vessels:ender_slayer_scythe",
         "annoyinglib:golden_longsword",
-        "mob_supremacy:iron_double_bladed_halberd",
-        "mob_supremacy:iron_halberd",
+        "creature_evolution:iron_double_bladed_halberd",
+        "creature_evolution:iron_halberd",
         "annoyinglib:iron_longsword",
         "player_npc_factions:iron_twin_blade_katana",
         "annoyinglib:ruby_longsword",
-        "mob_supremacy:spear_axe"
+        "creature_evolution:spear_axe"
       ]
     },
     {
       "name": "annoyinglib_spears",
       "items": [
         "player_npc_factions:blackscratcher",
-        "mob_supremacy:diamond_bolt",
+        "creature_evolution:diamond_bolt",
         "player_npc_factions:diamond_spear",
-        "mob_supremacy:netherite_spear",
+        "creature_evolution:netherite_spear",
         "herobrine_vessels:shadow_obsidian_sword",
         "annoyinglib:twin_diamond_spear"
       ]
@@ -112,9 +112,9 @@
         "annoyinglib:iron_sickle",
         "annoyinglib:jade_sword",
         "annoyinglib:knife",
-        "mob_supremacy:netherite_falchion",
-        "mob_supremacy:netherite_knife",
-        "mob_supremacy:netherite_sabre",
+        "creature_evolution:netherite_falchion",
+        "creature_evolution:netherite_knife",
+        "creature_evolution:netherite_sabre",
         "herobrine_vessels:null_sword",
         "player_npc_factions:paladin_sword",
         "annoyinglib:red_diamond_sword",
@@ -128,7 +128,7 @@
     {
       "name": "annoyinglib_tridents",
       "items": [
-        "mob_supremacy:blue_demon_trident"
+        "creature_evolution:blue_demon_trident"
       ]
     }
   ],

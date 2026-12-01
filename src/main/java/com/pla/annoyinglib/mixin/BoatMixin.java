@@ -1,5 +1,5 @@
 package com.pla.annoyinglib.mixin;
-import com.pla.annoyinglib.compat.MobSupremacy;
+import com.pla.annoyinglib.compat.CreatureEvolution;
 import net.minecraftforge.fml.ModList;
 import com.pla.annoyinglib.compat.HerobrineVessels;
 import com.pla.annoyinglib.clazz.AVNpc;
@@ -22,9 +22,9 @@ public abstract class BoatMixin {
 
     @Unique
     private static boolean annoyingLib$shouldIgnoreBoat(Entity entity) {
-        return (ModList.get().isLoaded("mob_supremacy") && MobSupremacy.isBlueDemonEntity(entity))
+        return (ModList.get().isLoaded("creature_evolution") && CreatureEvolution.isBlueDemonEntity(entity))
                 || entity instanceof AVNpc
-                || (ModList.get().isLoaded("mob_supremacy") && MobSupremacy.isBbqEntity(entity))
+                || (ModList.get().isLoaded("creature_evolution") && CreatureEvolution.isBbqEntity(entity))
                 || (ModList.get().isLoaded("herobrine_vessels") && HerobrineVessels.blocksVehicle(entity));
 
     }

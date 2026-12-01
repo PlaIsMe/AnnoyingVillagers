@@ -1,6 +1,6 @@
 package com.pla.annoyinglib.mixin;
 import com.pla.annoyinglib.compat.PlayerNpcFactions;
-import com.pla.annoyinglib.compat.MobSupremacy;
+import com.pla.annoyinglib.compat.CreatureEvolution;
 import net.minecraftforge.fml.ModList;
 import com.pla.annoyinglib.compat.HerobrineVessels;
 import com.pla.annoyinglib.init.AnnoyingLibModDamageTypes;
@@ -39,7 +39,7 @@ public abstract class PlayerMixin {
         if (DamageTypeTags.BYPASSES_INVULNERABILITY.equals(tag)
                 && self.getAbilities().invulnerable
                 && source.is(AnnoyingLibModDamageTypes.IMPACT_EXPLOSION)
-                && (ModList.get().isLoaded("mob_supremacy") && MobSupremacy.isTridentLightningBolt(source.getDirectEntity()))) {
+                && (ModList.get().isLoaded("creature_evolution") && CreatureEvolution.isTridentLightningBolt(source.getDirectEntity()))) {
             return false;
         }
 

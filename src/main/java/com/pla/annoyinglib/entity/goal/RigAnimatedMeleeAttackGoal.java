@@ -1,5 +1,5 @@
 package com.pla.annoyinglib.entity.goal;
-import com.pla.annoyinglib.compat.MobSupremacy;
+import com.pla.annoyinglib.compat.CreatureEvolution;
 
 import net.minecraftforge.fml.ModList;
 import com.pla.annoyinglib.compat.HerobrineVessels;
@@ -152,7 +152,7 @@ public class RigAnimatedMeleeAttackGoal extends Goal {
         if (RigStunController.isStunned(this.mob)) return false;
         if (this.mob instanceof AVNpc npc) return !npc.isLocked();
         if (ModList.get().isLoaded("herobrine_vessels") && HerobrineVessels.canYieldAttackToHoleRecovery(this.mob)) return true;
-        if (ModList.get().isLoaded("mob_supremacy") && MobSupremacy.isBlueDemonEntity(this.mob)) return MobSupremacy.isBlueDemonUnlocked(this.mob);
+        if (ModList.get().isLoaded("creature_evolution") && CreatureEvolution.isBlueDemonEntity(this.mob)) return CreatureEvolution.isBlueDemonUnlocked(this.mob);
         return false;
     }
 

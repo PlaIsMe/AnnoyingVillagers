@@ -42,6 +42,7 @@ import com.pla.herobrine_vessels.client.compat.BetterCombatSnakeAttachment;
 import com.pla.herobrine_vessels.client.renderer.ObsidianArmorExtensionRenderer;
 import com.pla.herobrine_vessels.entity.AegisHerobrineEntity;
 import com.pla.herobrine_vessels.entity.HerobrineEntity;
+import com.pla.annoyinglib.client.animation.rig_animation.god.HerobrineGodAnimations;
 import com.pla.herobrine_vessels.entity.ArmoredHerobrineEntity;
 import com.pla.herobrine_vessels.entity.AvWarden;
 import com.pla.herobrine_vessels.entity.BlackHoleEntity;
@@ -192,7 +193,7 @@ public final class HerobrineVessels {
 
     // Legacy hook: BbqEntity.java:233
     public static void addBbqEscapeGoal(PathfinderMob self) {
-        if (ModList.get().isLoaded("mob_supremacy")) MobSupremacy.addEscapeGoal(self, HerobrineMob.class);
+        if (ModList.get().isLoaded("creature_evolution")) CreatureEvolution.addEscapeGoal(self, HerobrineMob.class);
     }
 
     // Legacy hook: BlockProjectileEntity.java:61
@@ -1112,9 +1113,9 @@ public final class HerobrineVessels {
 
         // Legacy hook: VanillaOverlayTexturePicker.java:39
         public static ResourceLocation herobrineEyes(LivingEntity entity) {
-            if (entity instanceof HerobrineMob
-                    || entity instanceof LowShadowHerobrineCloneEntity
-                    || entity instanceof HerobrineGregEntity herobrineGreg && herobrineGreg.isWhiteEye()) {
+            // These rig renderers now own skin-adapted animated eyes. Keep both low
+            // clone paths on their original overlays; a second mask would leave white ghost rows.
+            if (entity instanceof LowShadowHerobrineCloneEntity) {
                 return ResourceLocation.fromNamespaceAndPath("herobrine_vessels", "textures/entities/herobrine_eyes/default/default.png");
             }
             return null;
@@ -1278,6 +1279,9 @@ public final class HerobrineVessels {
 
         // Legacy hook: AnimationUtil.java:121
         public static AnimationDefinition idleAnimation(Mob mob) {
+            if (mob instanceof HerobrineEntity god && god.phase() == 1 && !god.onGround()) {
+                return HerobrineGodAnimations.GOD_HOVER_IDLE;
+            }
             if (mob instanceof EliteHerobrineKnockedEntity) {
                 return HerobrineLivingAnimations.KNOCKED_ELITE;
             } else if (mob instanceof InfectedPlayerNpcEntity

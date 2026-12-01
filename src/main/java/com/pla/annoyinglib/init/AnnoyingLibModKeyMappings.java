@@ -1,6 +1,7 @@
 package com.pla.annoyinglib.init;
 
 import com.pla.annoyinglib.AnnoyingLib;
+import com.mojang.blaze3d.platform.InputConstants;
 import com.pla.annoyinglib.network.ServerboundActivateArmor;
 import com.pla.annoyinglib.network.SpecialAttackMessage;
 import net.minecraft.client.Camera;
@@ -65,10 +66,29 @@ public class AnnoyingLibModKeyMappings {
             "key.categories.annoyinglib"
     );
 
+    public static final KeyMapping REFOCUS_CINEMATIC = new KeyMapping("key.annoyinglib.refocus_cinematic", GLFW.GLFW_KEY_V, "key.categories.annoyinglib");
+
     @SubscribeEvent
     public static void registerKeyBindings(RegisterKeyMappingsEvent event) {
         event.register(SPECIAL_ATTACK);
         event.register(ACTIVATE_ARMOR);
+        event.register(REFOCUS_CINEMATIC);
+    }
+
+    /** Repair only the old default C/C conflict, preserving deliberate custom bindings. */
+    public static boolean migrateLegacyRefocusKey(KeyMapping[] mappings) {
+        var oldKey = InputConstants.Type.KEYSYM.getOrCreate(GLFW.GLFW_KEY_C);
+        if (!REFOCUS_CINEMATIC.getKey().equals(oldKey) || !SPECIAL_ATTACK.getKey().equals(oldKey)) return false;
+        for (int candidate : new int[]{GLFW.GLFW_KEY_V, GLFW.GLFW_KEY_G, GLFW.GLFW_KEY_H, GLFW.GLFW_KEY_B, GLFW.GLFW_KEY_J}) {
+            var key = InputConstants.Type.KEYSYM.getOrCreate(candidate);
+            boolean used = false;
+            for (KeyMapping mapping : mappings) if (mapping != REFOCUS_CINEMATIC && mapping.getKey().equals(key)) { used = true; break; }
+            if (used) continue;
+            REFOCUS_CINEMATIC.setKey(key);
+            KeyMapping.resetMapping();
+            return true;
+        }
+        return false;
     }
 
     private static SpecialAttackMessage createSpecialAttackMessage(int type, int heldTicks) {
@@ -100,6 +120,7 @@ public class AnnoyingLibModKeyMappings {
 
     @EventBusSubscriber(value = Dist.CLIENT)
     public static class KeyEventListener {
+        private static boolean checkedLegacyBinding;
         @SubscribeEvent
         public static void onClientTick(ClientTickEvent event) {
             if (event.phase != TickEvent.Phase.END) {
@@ -107,6 +128,10 @@ public class AnnoyingLibModKeyMappings {
             }
 
             Minecraft mc = Minecraft.getInstance();
+            if (!checkedLegacyBinding && mc.options != null && mc.player != null) {
+                checkedLegacyBinding = true;
+                if (migrateLegacyRefocusKey(mc.options.keyMappings)) mc.options.save();
+            }
 
             if (mc.screen == null) {
                 SPECIAL_ATTACK.consumeClick();

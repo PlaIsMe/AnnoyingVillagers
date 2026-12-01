@@ -1,7 +1,7 @@
 package com.pla.annoyinglib.event;
 import com.pla.annoyinglib.util.SharedWeaponHooks;
 import com.pla.annoyinglib.compat.PlayerNpcFactions;
-import com.pla.annoyinglib.compat.MobSupremacy;
+import com.pla.annoyinglib.compat.CreatureEvolution;
 import net.minecraftforge.fml.ModList;
 import com.pla.annoyinglib.compat.HerobrineVessels;
 import com.pla.annoyinglib.AnnoyingLib;
@@ -43,7 +43,7 @@ public final class VanillaWeaponTooltipEvent {
         else if ((ModList.get().isLoaded("player_npc_factions") && PlayerNpcFactions.isWoopieTheSwordItem(item))) addCombatTooltip(tooltip, "tooltip.annoyinglib.vanilla_combat.woopie.right_click", "tooltip.annoyinglib.vanilla_combat.woopie.special");
         else if ((ModList.get().isLoaded("player_npc_factions") && PlayerNpcFactions.isThunderDiamondBladeItem(item))) addCombatTooltip(tooltip, "tooltip.annoyinglib.vanilla_combat.thunder_diamond_blade.right_click");
         else if ((ModList.get().isLoaded("player_npc_factions") && PlayerNpcFactions.isLegendarySwordItem(item))) addCombatTooltip(tooltip, "tooltip.annoyinglib.vanilla_combat.legendary_sword.right_click", "tooltip.annoyinglib.vanilla_combat.legendary_sword.special");
-        else if ((ModList.get().isLoaded("mob_supremacy") && MobSupremacy.isBlueDemonTridentItem(item))) addCombatTooltip(tooltip, "tooltip.annoyinglib.vanilla_combat.blue_demon_trident.right_click", "tooltip.annoyinglib.vanilla_combat.blue_demon_trident.dual_throw", "tooltip.annoyinglib.vanilla_combat.blue_demon_trident.special", "tooltip.annoyinglib.vanilla_combat.blue_demon_trident.shift_special", "tooltip.annoyinglib.vanilla_combat.blue_demon_trident.festival");
+        else if ((ModList.get().isLoaded("creature_evolution") && CreatureEvolution.isBlueDemonTridentItem(item))) addCombatTooltip(tooltip, "tooltip.annoyinglib.vanilla_combat.blue_demon_trident.right_click", "tooltip.annoyinglib.vanilla_combat.blue_demon_trident.dual_throw", "tooltip.annoyinglib.vanilla_combat.blue_demon_trident.special", "tooltip.annoyinglib.vanilla_combat.blue_demon_trident.shift_special", "tooltip.annoyinglib.vanilla_combat.blue_demon_trident.festival");
         else if ((SharedWeaponHooks.isBlackFireSwordItem(item))) addCombatTooltip(tooltip, "tooltip.annoyinglib.vanilla_combat.black_fire_sword.right_click");
         else if ((ModList.get().isLoaded("player_npc_factions") && PlayerNpcFactions.isBlueFlameSwordItem(item))) addCombatTooltip(tooltip, "tooltip.annoyinglib.vanilla_combat.blue_flame_sword.melee");
         else if ((ModList.get().isLoaded("player_npc_factions") && PlayerNpcFactions.isClowSwordItem(item))) addCombatTooltip(tooltip, "tooltip.annoyinglib.vanilla_combat.clow_sword.melee");

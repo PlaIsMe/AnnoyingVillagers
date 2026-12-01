@@ -1,6 +1,6 @@
 package com.pla.annoyinglib.mixin;
 import net.minecraft.world.item.Items;
-import com.pla.annoyinglib.compat.MobSupremacy;
+import com.pla.annoyinglib.compat.CreatureEvolution;
 import net.minecraftforge.fml.ModList;
 import com.pla.annoyinglib.compat.HerobrineVessels;
 import com.pla.annoyinglib.util.VanillaWeaponAbilityUtil;
@@ -18,6 +18,6 @@ public class ItemCooldownsMixin {
         if (!VanillaWeaponAbilityUtil.abilitiesEnabled()) return;
         if (ModList.get().isLoaded("herobrine_vessels") && HerobrineVessels.ignoresItemCooldown(item)) cir.setReturnValue(false);
         if (
-         item == (ModList.get().isLoaded("mob_supremacy") ? MobSupremacy.getItems_BLUE_DEMON_TRIDENT() : Items.AIR)) cir.setReturnValue(false);
+         item == (ModList.get().isLoaded("creature_evolution") ? CreatureEvolution.getItems_BLUE_DEMON_TRIDENT() : Items.AIR)) cir.setReturnValue(false);
     }
 }

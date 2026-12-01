@@ -1,7 +1,7 @@
 package com.pla.annoyinglib.util;
 import net.minecraft.world.item.ItemStack;
 import com.pla.annoyinglib.compat.PlayerNpcFactions;
-import com.pla.annoyinglib.compat.MobSupremacy;
+import com.pla.annoyinglib.compat.CreatureEvolution;
 import com.pla.annoyinglib.compat.HerobrineVessels;
 import com.pla.annoyinglib.AnnoyingLib;
 import com.pla.annoyinglib.clazz.AVNpc;
@@ -419,14 +419,14 @@ public class CommonUtil {
     }
 
     public static boolean isAvDamageableEfnWeaponsMob(Entity livingEntity) {
-        return (ModList.get().isLoaded("mob_supremacy") && MobSupremacy.isBlueDemonEntity(livingEntity))
+        return (ModList.get().isLoaded("creature_evolution") && CreatureEvolution.isBlueDemonEntity(livingEntity))
                 || (ModList.get().isLoaded("player_npc_factions") && PlayerNpcFactions.isAngrySteveEntity(livingEntity))
                 || (ModList.get().isLoaded("herobrine_vessels") && HerobrineVessels.isEfnCombatMob(livingEntity));
 
     }
 
     public static boolean isAvRunawayJudgementCutEndMob(Entity livingEntity) {
-        return (ModList.get().isLoaded("mob_supremacy") && MobSupremacy.isBlueDemonEntity(livingEntity))
+        return (ModList.get().isLoaded("creature_evolution") && CreatureEvolution.isBlueDemonEntity(livingEntity))
                 || livingEntity instanceof AVNpc
                 || (ModList.get().isLoaded("herobrine_vessels") && HerobrineVessels.isEfnCombatMob(livingEntity));
 

@@ -43,7 +43,7 @@ public class SmartNpc {
     }
 
     public static void bbqEscapeAvoid(PathfinderMob self) {
-        if (ModList.get().isLoaded("mob_supremacy")) MobSupremacy.addSmartNpcEscapeGoal(self);
+        if (ModList.get().isLoaded("creature_evolution")) CreatureEvolution.addSmartNpcEscapeGoal(self);
     }
 
     public static void gregAvoid(PathfinderMob self) {
@@ -128,7 +128,7 @@ public class SmartNpc {
     }
 
     public static boolean isMonsterTarget(LivingEntity target) {
-        return (ModList.get().isLoaded("mob_supremacy") && MobSupremacy.isBlueDemonEntity(target)) || (ModList.get().isLoaded("herobrine_vessels") && HerobrineVessels.isMonsterTarget(target));
+        return (ModList.get().isLoaded("creature_evolution") && CreatureEvolution.isBlueDemonEntity(target)) || (ModList.get().isLoaded("herobrine_vessels") && HerobrineVessels.isMonsterTarget(target));
     }
 
     public static boolean isVillagerTarget(LivingEntity target) {

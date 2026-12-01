@@ -1,5 +1,5 @@
 package com.pla.annoyinglib.event;
-import com.pla.annoyinglib.compat.MobSupremacy;
+import com.pla.annoyinglib.compat.CreatureEvolution;
 import com.pla.annoyinglib.compat.PlayerNpcFactions;
 import net.minecraftforge.fml.ModList;
 import com.pla.annoyinglib.compat.HerobrineVessels;
@@ -69,7 +69,7 @@ public final class VanillaWeaponCombatEvent {
             HerobrineVessels.onLivingHurt(event);
         }
         if (!(event.getEntity() instanceof Player player)) return;
-        if (ModList.get().isLoaded("mob_supremacy")) MobSupremacy.cancelOwnedTridentDamage(event, player);
+        if (ModList.get().isLoaded("creature_evolution")) CreatureEvolution.cancelOwnedTridentDamage(event, player);
     }
 
 }

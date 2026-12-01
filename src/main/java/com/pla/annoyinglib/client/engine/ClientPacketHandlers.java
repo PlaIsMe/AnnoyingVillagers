@@ -7,7 +7,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import com.pla.annoyinglib.network.ClientboundDiamondAttractorFx;
 import com.pla.annoyinglib.compat.PlayerNpcFactions;
 import net.minecraftforge.fml.ModList;
-import com.pla.annoyinglib.compat.MobSupremacy;
+import com.pla.annoyinglib.compat.CreatureEvolution;
 import com.pla.annoyinglib.client.animation.RigClientAnimationState;
 import com.pla.annoyinglib.network.*;
 import com.pla.annoyinglib.util.ExplosionFxMute;
@@ -56,7 +56,7 @@ public final class ClientPacketHandlers {
     }
 
     public static void handleBlueDemonEffectFx(Object msg) {
-        if (ModList.get().isLoaded("mob_supremacy")) MobSupremacy.handleBlueDemonEffectFx(msg);
+        if (ModList.get().isLoaded("creature_evolution")) CreatureEvolution.handleBlueDemonEffectFx(msg);
     }
 
     public static void handleWoopieSwordWind(Object msg) {

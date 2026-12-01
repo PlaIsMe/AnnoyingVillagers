@@ -30,8 +30,8 @@ public final class CinematicCamera {
                 || !Float.isFinite(facingYaw) || !Double.isFinite(radius)) return;
         double range = Mth.clamp(radius, 1.0D, 64.0D);
         ClientboundCinematicCamera message = new ClientboundCinematicCamera(level.dimension().location(),
-                subjectId, subjectUuid, focus, facingYaw, Mth.clamp(durationTicks, 30, 200),
-                Mth.clamp(approachTicks, 1, Mth.clamp(durationTicks, 30, 200) / 2));
+                subjectId, subjectUuid, focus, facingYaw, Mth.clamp(durationTicks, 30, 1200),
+                Mth.clamp(approachTicks, 1, Mth.clamp(durationTicks, 30, 1200) / 2), true);
         for (ServerPlayer player : level.players()) {
             if (player.isAlive() && !player.isSpectator() && player.distanceToSqr(focus) <= range * range) {
                 AnnoyingLib.PACKET_HANDLER.send(PacketDistributor.PLAYER.with(() -> player), message);

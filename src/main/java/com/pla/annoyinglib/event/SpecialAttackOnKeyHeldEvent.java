@@ -1,5 +1,5 @@
 package com.pla.annoyinglib.event;
-import com.pla.annoyinglib.compat.MobSupremacy;
+import com.pla.annoyinglib.compat.CreatureEvolution;
 import net.minecraftforge.fml.ModList;
 import com.pla.annoyinglib.compat.HerobrineVessels;
 import net.minecraft.server.level.ServerLevel;
@@ -32,12 +32,12 @@ public class SpecialAttackOnKeyHeldEvent {
 
         if (entity instanceof Player player && !player.level().isClientSide()) {
             if (ModList.get().isLoaded("herobrine_vessels") && HerobrineVessels.activateHeldSpecial(player, crosshairTarget, SpecialAttackOnKeyHeldEvent::playPortalSummonAnimation)) return;
-            if ((ModList.get().isLoaded("mob_supremacy") ? MobSupremacy.blueDemonTridentItem_activateVanillaFestival(player) : false)) return;
+            if ((ModList.get().isLoaded("creature_evolution") ? CreatureEvolution.blueDemonTridentItem_activateVanillaFestival(player) : false)) return;
             if (ModList.get().isLoaded("herobrine_vessels") && HerobrineVessels.activateNullHeldSpecial(player)) return;
         }
 
         if (entity instanceof Player player) {
-            if ((ModList.get().isLoaded("mob_supremacy") && MobSupremacy.isBlueDemonChestplateItem(player.getItemBySlot(EquipmentSlot.CHEST).getItem())) && (ModList.get().isLoaded("mob_supremacy") ? MobSupremacy.blueDemonChestplateItem_isBlueDemonChestplate(player.getItemBySlot(EquipmentSlot.CHEST)) : false)) {
+            if ((ModList.get().isLoaded("creature_evolution") && CreatureEvolution.isBlueDemonChestplateItem(player.getItemBySlot(EquipmentSlot.CHEST).getItem())) && (ModList.get().isLoaded("creature_evolution") ? CreatureEvolution.blueDemonChestplateItem_isBlueDemonChestplate(player.getItemBySlot(EquipmentSlot.CHEST)) : false)) {
                 if (entity.level() instanceof ServerLevel) {
                 playChestplateActivationAnimation();
                 }

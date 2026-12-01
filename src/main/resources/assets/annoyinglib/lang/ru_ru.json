@@ -182,5 +182,7 @@
   "screen.annoyinglib.cinematic.cancel": "Пропустить сцену",
   "screen.annoyinglib.cinematic.controls": "Esc / Пробел: пропустить",
   "item.annoyinglib.enchanted_totem_of_undying": "Зачарованный тотем бессмертия",
-  "tooltip.annoyinglib.enchanted_totem_of_undying": "Бог знает, как этим пользоваться"
+  "tooltip.annoyinglib.enchanted_totem_of_undying": "Бог знает, как этим пользоваться",
+  "key.annoyinglib.refocus_cinematic": "Вернуться к сцене",
+  "gui.annoyinglib.refocus_cinematic": "Нажмите %s, чтобы вернуться к сцене"
 }

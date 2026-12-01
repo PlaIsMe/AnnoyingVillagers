@@ -1,8 +1,8 @@
 package com.pla.annoyinglib.compat;
-import com.pla.mob_supremacy.item.NetheriteSpearItem;
+import com.pla.creature_evolution.item.NetheriteSpearItem;
 import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
 import com.pla.smart_npc.entity.PlayerNpcEntity;
-import com.pla.mob_supremacy.entity.goal.EscapeAvoidGoal;
+import com.pla.creature_evolution.entity.goal.EscapeAvoidGoal;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import com.pla.annoyinglib.rig.RigAnimationController;
 import net.minecraft.server.level.ServerLevel;
@@ -10,30 +10,30 @@ import com.pla.annoyinglib.rig.RigPart;
 import com.pla.annoyinglib.util.RigPoseUtil;
 import com.pla.annoyinglib.rig.RigAnimationSpecs;
 import net.minecraft.world.entity.projectile.AbstractArrow;
-import com.pla.mob_supremacy.init.MobSupremacyModEntities;
+import com.pla.creature_evolution.init.CreatureEvolutionModEntities;
 import net.minecraft.world.entity.Mob;
 import com.pla.annoyinglib.rig.RigAnimationId;
-import com.pla.mob_supremacy.util.BlueDemonUtil;
-import com.pla.mob_supremacy.entity.BlueDemonThrownTridentEntity;
-import com.pla.mob_supremacy.init.MobSupremacyModItems;
+import com.pla.creature_evolution.util.BlueDemonUtil;
+import com.pla.creature_evolution.entity.BlueDemonThrownTridentEntity;
+import com.pla.creature_evolution.init.CreatureEvolutionModItems;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.player.Player;
 import com.pla.annoyinglib.util.ScreenShakeUtil;
-import com.pla.mob_supremacy.entity.ElectricPhaseEntity;
+import com.pla.creature_evolution.entity.ElectricPhaseEntity;
 import com.pla.annoyinglib.clazz.TridentMode;
-import com.pla.mob_supremacy.init.MobSupremacyModSounds;
+import com.pla.creature_evolution.init.CreatureEvolutionModSounds;
 import net.minecraftforge.fml.ModList;
-import com.pla.mob_supremacy.entity.BbqEntity;
-import com.pla.mob_supremacy.entity.BlueDemonEntity;
-import com.pla.mob_supremacy.entity.BlueDemonThunderBeamEntity;
-import com.pla.mob_supremacy.entity.TridentLightningBolt;
-import com.pla.mob_supremacy.init.MobSupremacyModMobEffects;
-import com.pla.mob_supremacy.item.BlueDemonChestplateItem;
-import com.pla.mob_supremacy.item.BlueDemonTridentItem;
-import com.pla.mob_supremacy.network.ClientboundBlueDemonEffectFx;
+import com.pla.creature_evolution.entity.BbqEntity;
+import com.pla.creature_evolution.entity.BlueDemonEntity;
+import com.pla.creature_evolution.entity.BlueDemonThunderBeamEntity;
+import com.pla.creature_evolution.entity.TridentLightningBolt;
+import com.pla.creature_evolution.init.CreatureEvolutionModMobEffects;
+import com.pla.creature_evolution.item.BlueDemonChestplateItem;
+import com.pla.creature_evolution.item.BlueDemonTridentItem;
+import com.pla.creature_evolution.network.ClientboundBlueDemonEffectFx;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
@@ -45,8 +45,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 /** Optional content bridge. Call only when its mod is loaded. */
-public final class MobSupremacy {
-    private MobSupremacy() {}
+public final class CreatureEvolution {
+    private CreatureEvolution() {}
 
     public static boolean isBlueDemonEntity(Object value) {
         return value instanceof BlueDemonEntity;
@@ -81,15 +81,15 @@ public final class MobSupremacy {
         if (BlueDemonChestplateItem.isBuffActive(chest)) {
             if (sourceEntity instanceof LivingEntity attacker && attacker != wearer) {
                 float chance = wearer.getRandom().nextFloat();
-                if (chance <= 0.2F) attacker.addEffect(new MobEffectInstance(MobSupremacyModMobEffects.ELECTRIFY.get(), 20, 2));
-                else if (chance <= 0.6F) attacker.addEffect(new MobEffectInstance(MobSupremacyModMobEffects.ELECTRIFY.get(), 20, 1));
+                if (chance <= 0.2F) attacker.addEffect(new MobEffectInstance(CreatureEvolutionModMobEffects.ELECTRIFY.get(), 20, 2));
+                else if (chance <= 0.6F) attacker.addEffect(new MobEffectInstance(CreatureEvolutionModMobEffects.ELECTRIFY.get(), 20, 1));
             }
             return;
         }
         if (!BlueDemonChestplateItem.isFullyCharged(chest)) BlueDemonChestplateItem.addStoredCharge(chest, Math.max(1, Mth.ceil(finalDamage)));
     }
 
-    public static void handleBlueDemonEffectFx(Object packet) { com.pla.mob_supremacy.client.engine.ClientPacketHandlers.handleBlueDemonEffectFx((ClientboundBlueDemonEffectFx) packet); }
+    public static void handleBlueDemonEffectFx(Object packet) { com.pla.creature_evolution.client.engine.ClientPacketHandlers.handleBlueDemonEffectFx((ClientboundBlueDemonEffectFx) packet); }
 
 
     public static void rigAction1(Mob mob) {
@@ -121,12 +121,12 @@ public final class MobSupremacy {
     public static void rigAction10(Mob mob) {
         if (!(mob.level() instanceof ServerLevel)) return;
         if (!(mob instanceof BlueDemonEntity blueDemonEntity)) return;
-        blueDemonEntity.playSound(MobSupremacyModSounds.BLUE_DEMON_SAY_TRIDENT_FESTIVAL.get(), 1.0F, 1.0F);
+        blueDemonEntity.playSound(CreatureEvolutionModSounds.BLUE_DEMON_SAY_TRIDENT_FESTIVAL.get(), 1.0F, 1.0F);
     }
 
     public static void rigAction11(Mob mob) {
         if (!(mob.level() instanceof ServerLevel serverLevel)) return;
-        if ((ModList.get().isLoaded("mob_supremacy") && MobSupremacy.isBlueDemonEntity(mob))) BlueDemonTridentItem.summonMissingTridentAndAnimate(serverLevel, mob);
+        if ((ModList.get().isLoaded("creature_evolution") && CreatureEvolution.isBlueDemonEntity(mob))) BlueDemonTridentItem.summonMissingTridentAndAnimate(serverLevel, mob);
         ScreenShakeUtil.applyScreenShake(serverLevel, mob.blockPosition().getCenter(), 12.0D, 80, 8);
     }
 
@@ -164,7 +164,7 @@ public final class MobSupremacy {
         while (checkPos.getY() > serverLevel.getMinBuildHeight() && !serverLevel.getBlockState(checkPos).isSolidRender(serverLevel, checkPos)) checkPos.move(0, -1, 0);
         if (!serverLevel.getBlockState(checkPos).isSolidRender(serverLevel, checkPos)) return;
 
-        TridentLightningBolt lightningBolt = new TridentLightningBolt(MobSupremacyModEntities.TRIDENT_LIGHTNING_BOLT.get(), serverLevel);
+        TridentLightningBolt lightningBolt = new TridentLightningBolt(CreatureEvolutionModEntities.TRIDENT_LIGHTNING_BOLT.get(), serverLevel);
         lightningBolt.setOwner(mob);
         lightningBolt.moveTo(checkPos.getX() + 0.5D, checkPos.getY() + 1.0D, checkPos.getZ() + 0.5D);
         serverLevel.addFreshEntity(lightningBolt);
@@ -177,7 +177,7 @@ public final class MobSupremacy {
     public static void rigAction17(Mob mob) {
         RigAnimationSpecs.playBlueDemonTridentEffect(mob, RigAnimationId.BLUE_DEMON_THROW_ATTACK3, 6, RigPart.RIGHT_WEAPON);
         if (!(mob.level() instanceof ServerLevel serverLevel)) return;
-        BlueDemonThunderBeamEntity beam = new BlueDemonThunderBeamEntity(MobSupremacyModEntities.BLUE_DEMON_THUNDER_BEAM.get(), serverLevel, mob, 10, 6, 7.5F);
+        BlueDemonThunderBeamEntity beam = new BlueDemonThunderBeamEntity(CreatureEvolutionModEntities.BLUE_DEMON_THUNDER_BEAM.get(), serverLevel, mob, 10, 6, 7.5F);
         beam.initSpawnState();
         serverLevel.addFreshEntity(beam);
     }
@@ -194,7 +194,7 @@ public final class MobSupremacy {
         if (!(mob.level() instanceof ServerLevel serverLevel)) return;
 
         ItemStack stack = mob.getItemInHand(hand);
-        if (!((ModList.get().isLoaded("mob_supremacy") && MobSupremacy.isBlueDemonTridentItem(stack.getItem())))) return;
+        if (!((ModList.get().isLoaded("creature_evolution") && CreatureEvolution.isBlueDemonTridentItem(stack.getItem())))) return;
 
         Vec3 spawnPos = hand == InteractionHand.MAIN_HAND
                 ? RigPoseUtil.getRightHandPosition(mob, animationId, tick)
@@ -265,15 +265,15 @@ public final class MobSupremacy {
     }
 
     public static Item getItems_BLUE_DEMON_TRIDENT() {
-        return MobSupremacyModItems.BLUE_DEMON_TRIDENT.get();
+        return CreatureEvolutionModItems.BLUE_DEMON_TRIDENT.get();
     }
 
     public static SoundEvent getSounds_ELECTRIFY() {
-        return MobSupremacyModSounds.ELECTRIFY.get();
+        return CreatureEvolutionModSounds.ELECTRIFY.get();
     }
 
     public static Item getItems_BLUE_DEMON_CHESTPLATE() {
-        return MobSupremacyModItems.BLUE_DEMON_CHESTPLATE.get();
+        return CreatureEvolutionModItems.BLUE_DEMON_CHESTPLATE.get();
     }
     public static boolean isBbqEscapeActive(Mob mob) {
         return mob instanceof BlueDemonEntity blueDemon && blueDemon.isBbqHoleEscapeActive();
@@ -325,15 +325,15 @@ public final class MobSupremacy {
 
 
     public static Item getItems_GEM_SHIELD() {
-        return MobSupremacyModItems.GEM_SHIELD.get();
+        return CreatureEvolutionModItems.GEM_SHIELD.get();
     }
 
     public static Item getItems_NETHERITE_SHIELD() {
-        return MobSupremacyModItems.NETHERITE_SHIELD.get();
+        return CreatureEvolutionModItems.NETHERITE_SHIELD.get();
     }
 
     public static Item getItems_SPEAR_AXE() {
-        return MobSupremacyModItems.SPEAR_AXE.get();
+        return CreatureEvolutionModItems.SPEAR_AXE.get();
     }
 
     public static boolean isNetheriteSpearItem(Object value) { return value instanceof NetheriteSpearItem; }

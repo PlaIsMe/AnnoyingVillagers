@@ -378,6 +378,7 @@ public final class RigAnimationResolver {
             case NULL_IDLE -> NullAnimations1.NULL_IDLE;
             case CREATIVE_FLY_BACKWARD -> NullAnimations1.NULL_WALK;
             case CREATIVE_FLY_FORWARD -> NullAnimations1.NULL_RUN;
+            case HEROBRINE_GOD_TALKING -> HerobrineGodAnimations.HEROBRINE_GOD_TALKING;
             case GOD_IDLE -> HerobrineGodAnimations.GOD_IDLE;
             case HEROBRINE_GOD_INIT -> HerobrineGodAnimations.HEROBRINE_GOD_INIT;
             case HEROBRINE_GOD_SWING_HANDS -> HerobrineGodAnimations.HEROBRINE_GOD_SWING_HANDS;

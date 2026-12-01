@@ -391,7 +391,8 @@ public enum RigAnimationId {
     HEROBRINE_GOD_SWING_HANDS,
     HEROBRINE_GOD_DROP_BLACK_HOLE,
     GOD_STRANGE_ABILITY,
-    BEING_STRANGE;
+    BEING_STRANGE,
+    HEROBRINE_GOD_TALKING;
 
     private static final RigAnimationId[] VALUES = values();
 

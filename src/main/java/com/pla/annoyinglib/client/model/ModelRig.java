@@ -3,6 +3,11 @@ package com.pla.annoyinglib.client.model;
 import net.minecraftforge.fml.ModList;
 import com.pla.annoyinglib.compat.HerobrineVessels;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.pla.annoyinglib.client.speech.ElasticFaceMesh;
+import com.pla.annoyinglib.client.speech.CoveredSpeechFace;
+import com.pla.annoyinglib.client.speech.MobSpeechClient;
+import com.pla.annoyinglib.client.speech.RigTalkingMouthLayer;
 import com.pla.annoyinglib.AnnoyingLib;
 import com.pla.annoyinglib.client.animation.RigAnimationResolver;
 import com.pla.annoyinglib.client.animation.RigClientAnimationState;
@@ -74,6 +79,41 @@ public class ModelRig<T extends Mob> extends HumanoidModel<T> {
     private final Set<ModelPart> rightHandPlaybackParts;
     private final Set<ModelPart> leftHandPlaybackParts;
     private final boolean slim;
+    private RigTalkingMouthLayer.Profile talkingFaceProfile;
+    private CoveredSpeechFace.Profile coveredSpeechProfile;
+    private ElasticFaceMesh.Shape talkingFaceShape;
+    private ModelPart talkingHeadShell;
+
+    public void setTalkingFaceProfile(RigTalkingMouthLayer.Profile profile) {
+        talkingFaceProfile = profile;
+        coveredSpeechProfile = null;
+        talkingHeadShell = ElasticFaceMesh.headShell();
+    }
+
+    public void setCoveredSpeechProfile(CoveredSpeechFace.Profile profile) {
+        coveredSpeechProfile = profile;
+        talkingFaceProfile = null;
+        talkingHeadShell = ElasticFaceMesh.headShell();
+    }
+
+    public ElasticFaceMesh.Shape talkingFaceShape() { return talkingFaceShape; }
+
+    @Override
+    public void renderToBuffer(PoseStack pose, VertexConsumer vertices, int light, int overlay, float r, float g, float b, float a) {
+        if (talkingFaceShape == null || talkingFaceShape.weight() <= 0 || young || !head.visible) {
+            super.renderToBuffer(pose, vertices, light, overlay, r, g, b, a);
+            return;
+        }
+        head.visible = false;
+        try { super.renderToBuffer(pose, vertices, light, overlay, r, g, b, a); }
+        finally { head.visible = true; }
+        pose.pushPose();
+        head.translateAndRotate(pose);
+        talkingHeadShell.render(pose, vertices, light, overlay, r, g, b, a);
+        if (coveredSpeechProfile != null) CoveredSpeechFace.skin(pose, vertices, coveredSpeechProfile, talkingFaceShape, light, overlay, r, g, b, a);
+        else ElasticFaceMesh.skin(pose, vertices, talkingFaceProfile, talkingFaceShape, light, overlay, r, g, b, a);
+        pose.popPose();
+    }
 
     public ModelRig(ModelPart root) {
         this(root, false);
@@ -231,6 +271,7 @@ public class ModelRig<T extends Mob> extends HumanoidModel<T> {
 
     @Override
     public void setupAnim(@NotNull T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
+        talkingFaceShape = talkingFaceProfile == null && coveredSpeechProfile == null ? null : MobSpeechClient.faceShape(entity);
         Map<ModelPart, ModelPartPose> previousRenderedPose = this.capturePose();
         this.modelRoot.getAllParts().forEach(ModelPart::resetPose);
 

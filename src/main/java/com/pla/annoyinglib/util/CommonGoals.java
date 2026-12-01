@@ -1,6 +1,6 @@
 package com.pla.annoyinglib.util;
 import com.pla.annoyinglib.compat.PlayerNpcFactions;
-import com.pla.annoyinglib.compat.MobSupremacy;
+import com.pla.annoyinglib.compat.CreatureEvolution;
 import com.pla.annoyinglib.compat.VillagerKingdom;
 import com.pla.annoyinglib.compat.HerobrineVessels;
 import com.pla.annoyinglib.clazz.DangerousReaction;
@@ -44,7 +44,7 @@ public class CommonGoals {
     }
 
     private static boolean supportsRigCombat(Mob mob) {
-        return mob instanceof AVNpc || (ModList.get().isLoaded("mob_supremacy") && MobSupremacy.isBlueDemonEntity(mob)) || (ModList.get().isLoaded("herobrine_vessels") && HerobrineVessels.supportsRigCombat(mob));
+        return mob instanceof AVNpc || (ModList.get().isLoaded("creature_evolution") && CreatureEvolution.isBlueDemonEntity(mob)) || (ModList.get().isLoaded("herobrine_vessels") && HerobrineVessels.supportsRigCombat(mob));
 
     }
 
@@ -85,7 +85,7 @@ public class CommonGoals {
                         (ModList.get().isLoaded("player_npc_factions") && PlayerNpcFactions.isChrisEntity(target)) ||
                         (ModList.get().isLoaded("player_npc_factions") && PlayerNpcFactions.isAlexEntity(target)) ||
                         (ModList.get().isLoaded("player_npc_factions") && PlayerNpcFactions.isJevEntity(target)) ||
-                        (ModList.get().isLoaded("mob_supremacy") && MobSupremacy.isBlueDemonEntity(target)) ||
+                        (ModList.get().isLoaded("creature_evolution") && CreatureEvolution.isBlueDemonEntity(target)) ||
                         (ModList.get().isLoaded("villager_kingdom") && VillagerKingdom.isVillagerArmyEntity(target))
         ));
 
@@ -108,7 +108,7 @@ public class CommonGoals {
         
         monster.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(monster, Villager.class, true, false));
         monster.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(monster, IronGolem.class, true, false));
-        if (ModList.get().isLoaded("mob_supremacy")) MobSupremacy.registerGoalForHostileNpcTargets(monster);
+        if (ModList.get().isLoaded("creature_evolution")) CreatureEvolution.registerGoalForHostileNpcTargets(monster);
         if (ModList.get().isLoaded("villager_kingdom")) VillagerKingdom.registerGoalForHostileNpcTargets(monster);
         
         
@@ -167,7 +167,7 @@ public class CommonGoals {
         mob.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(mob, Player.class, true, false));
         mob.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(mob, Monster.class, true, false));
         mob.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(mob, AbstractIllager.class, true, false));
-        if (ModList.get().isLoaded("mob_supremacy")) MobSupremacy.registerGoalForVillagerKnightNpcTargets(mob);
+        if (ModList.get().isLoaded("creature_evolution")) CreatureEvolution.registerGoalForVillagerKnightNpcTargets(mob);
 
         if (ModList.get().isLoaded("player_npc_factions")) PlayerNpcFactions.registerGoalForVillagerKnightNpcTargets(mob);
         
@@ -240,7 +240,7 @@ public class CommonGoals {
         }
 
         if (ModList.get().isLoaded("villager_kingdom")) VillagerKingdom.registerGoalForNeutralNpcTargets(mob);
-        mob.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(mob, Monster.class, false, (target) -> !((ModList.get().isLoaded("herobrine_vessels") && HerobrineVessels.isFakePlayer(target)) || (ModList.get().isLoaded("mob_supremacy") && MobSupremacy.isBlueDemonEntity(target)))));
+        mob.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(mob, Monster.class, false, (target) -> !((ModList.get().isLoaded("herobrine_vessels") && HerobrineVessels.isFakePlayer(target)) || (ModList.get().isLoaded("creature_evolution") && CreatureEvolution.isBlueDemonEntity(target)))));
         mob.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(mob, AbstractIllager.class, true, false));
         addRigShieldGuardGoal(mob, 0);
         mob.goalSelector.addGoal(3, createMeleeAttackGoal(mob, 1.2D, false));
@@ -268,7 +268,7 @@ public class CommonGoals {
         
         
         
-        if (ModList.get().isLoaded("mob_supremacy")) MobSupremacy.addCrazyNpcTargets(mob);
+        if (ModList.get().isLoaded("creature_evolution")) CreatureEvolution.addCrazyNpcTargets(mob);
         if (ModList.get().isLoaded("herobrine_vessels")) {
             HerobrineVessels.addKnockedEliteTarget(mob);
         }

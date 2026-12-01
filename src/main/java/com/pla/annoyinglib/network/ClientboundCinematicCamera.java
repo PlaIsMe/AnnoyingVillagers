@@ -12,7 +12,10 @@ import java.util.UUID;
 import java.util.function.Supplier;
 
 public record ClientboundCinematicCamera(ResourceLocation dimension, int subjectId, UUID subjectUuid,
-                                         Vec3 focus, float facingYaw, int durationTicks, int approachTicks) {
+                                         Vec3 focus, float facingYaw, int durationTicks, int approachTicks, boolean refocusable) {
+    public ClientboundCinematicCamera(ResourceLocation dimension, int subjectId, UUID subjectUuid, Vec3 focus, float facingYaw, int durationTicks, int approachTicks) {
+        this(dimension, subjectId, subjectUuid, focus, facingYaw, durationTicks, approachTicks, false);
+    }
     public ClientboundCinematicCamera(ResourceLocation dimension, int subjectId, UUID subjectUuid,
                                       Vec3 focus, float facingYaw, int durationTicks) {
         this(dimension, subjectId, subjectUuid, focus, facingYaw, durationTicks, Math.max(1, Math.round(durationTicks * 0.18F)));
@@ -27,11 +30,12 @@ public record ClientboundCinematicCamera(ResourceLocation dimension, int subject
         buffer.writeFloat(message.facingYaw);
         buffer.writeVarInt(message.durationTicks);
         buffer.writeVarInt(message.approachTicks);
+        buffer.writeBoolean(message.refocusable);
     }
 
     public static ClientboundCinematicCamera decode(FriendlyByteBuf buffer) {
         return new ClientboundCinematicCamera(buffer.readResourceLocation(), buffer.readVarInt(), buffer.readUUID(),
-                new Vec3(buffer.readDouble(), buffer.readDouble(), buffer.readDouble()), buffer.readFloat(), buffer.readVarInt(), buffer.readVarInt());
+                new Vec3(buffer.readDouble(), buffer.readDouble(), buffer.readDouble()), buffer.readFloat(), buffer.readVarInt(), buffer.readVarInt(), buffer.readBoolean());
     }
 
     public static void handle(ClientboundCinematicCamera message, Supplier<NetworkEvent.Context> context) {

@@ -65,6 +65,11 @@ public interface CombatVoiceLineEntity {
         return canPlayVoiceLine(self);
     }
 
+    /** Override to pair a selected voice clip with a shared speech animation. */
+    default void playCombatVoice(Mob self, SoundEvent sound) {
+        self.level().playSound(null, self.getX(), self.getY(), self.getZ(), sound, SoundSource.HOSTILE, .5F, 1);
+    }
+
     default void sayHurtSound(Mob self, DamageSource source) {
         if (!(self.level() instanceof ServerLevel serverLevel)) {
             return;
@@ -83,16 +88,7 @@ public interface CombatVoiceLineEntity {
             return;
         }
 
-        serverLevel.playSound(
-                null,
-                self.getX(),
-                self.getY(),
-                self.getZ(),
-                sound,
-                SoundSource.HOSTILE,
-                0.5F,
-                1.0F
-        );
+        playCombatVoice(self, sound);
 
         resetVoiceCooldown(self);
     }
@@ -115,16 +111,7 @@ public interface CombatVoiceLineEntity {
             return;
         }
 
-        serverLevel.playSound(
-                null,
-                self.getX(),
-                self.getY(),
-                self.getZ(),
-                sound,
-                SoundSource.HOSTILE,
-                0.5F,
-                1.0F
-        );
+        playCombatVoice(self, sound);
 
         resetVoiceCooldown(self);
     }

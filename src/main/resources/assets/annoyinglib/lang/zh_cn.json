@@ -182,5 +182,7 @@
   "screen.annoyinglib.cinematic.cancel": "取消过场动画",
   "screen.annoyinglib.cinematic.controls": "Esc / 空格键取消",
   "item.annoyinglib.enchanted_totem_of_undying": "附魔不死图腾",
-  "tooltip.annoyinglib.enchanted_totem_of_undying": "神知道如何使用它"
+  "tooltip.annoyinglib.enchanted_totem_of_undying": "神知道如何使用它",
+  "key.annoyinglib.refocus_cinematic": "重新聚焦过场动画",
+  "gui.annoyinglib.refocus_cinematic": "按 %s 重新聚焦过场动画"
 }

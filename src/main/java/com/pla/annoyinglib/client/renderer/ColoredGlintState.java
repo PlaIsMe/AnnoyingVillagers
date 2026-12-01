@@ -1,7 +1,7 @@
 package com.pla.annoyinglib.client.renderer;
 import net.minecraft.world.item.Items;
 import com.pla.annoyinglib.compat.PlayerNpcFactions;
-import com.pla.annoyinglib.compat.MobSupremacy;
+import com.pla.annoyinglib.compat.CreatureEvolution;
 import net.minecraftforge.fml.ModList;
 import com.pla.annoyinglib.compat.HerobrineVessels;
 import com.pla.annoyinglib.util.GlintColorHelper;
@@ -40,11 +40,11 @@ public final class ColoredGlintState {
                 mode = RED;
 
             } else if (
-                    (stack.is((ModList.get().isLoaded("mob_supremacy") ? MobSupremacy.getItems_BLUE_DEMON_TRIDENT() : Items.AIR)) && (ModList.get().isLoaded("mob_supremacy") ? MobSupremacy.blueDemonTridentItem_isFullyCharged(stack) : false))
-                            || (stack.is((ModList.get().isLoaded("mob_supremacy") ? MobSupremacy.getItems_BLUE_DEMON_CHESTPLATE() : Items.AIR))
-                            && ((ModList.get().isLoaded("mob_supremacy") ? MobSupremacy.blueDemonChestplateItem_isFullyCharged(stack) : false)
-                            || (ModList.get().isLoaded("mob_supremacy") ? MobSupremacy.blueDemonChestplateItem_isBuffActive(stack) : false)
-                            || (ModList.get().isLoaded("mob_supremacy") ? MobSupremacy.blueDemonChestplateItem_hasBlueDemonHealingFoil(stack) : false)))
+                    (stack.is((ModList.get().isLoaded("creature_evolution") ? CreatureEvolution.getItems_BLUE_DEMON_TRIDENT() : Items.AIR)) && (ModList.get().isLoaded("creature_evolution") ? CreatureEvolution.blueDemonTridentItem_isFullyCharged(stack) : false))
+                            || (stack.is((ModList.get().isLoaded("creature_evolution") ? CreatureEvolution.getItems_BLUE_DEMON_CHESTPLATE() : Items.AIR))
+                            && ((ModList.get().isLoaded("creature_evolution") ? CreatureEvolution.blueDemonChestplateItem_isFullyCharged(stack) : false)
+                            || (ModList.get().isLoaded("creature_evolution") ? CreatureEvolution.blueDemonChestplateItem_isBuffActive(stack) : false)
+                            || (ModList.get().isLoaded("creature_evolution") ? CreatureEvolution.blueDemonChestplateItem_hasBlueDemonHealingFoil(stack) : false)))
             ) {
                 mode = CYAN;
             }

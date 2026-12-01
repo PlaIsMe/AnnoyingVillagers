@@ -140,10 +140,10 @@ public class AnnoyingLibConfig {
                                 "herobrine_vessels:obsidian_sledgehammer",
                                 "herobrine_vessels:shadow_obsidian_sword",
                                 "herobrine_vessels:warden_axe",
-                                "mob_supremacy:blue_demon_trident",
+                                "creature_evolution:blue_demon_trident",
                                 "the_creators:darkness_sword",
-                                "mob_supremacy:red_steel_axe",
-                                "mob_supremacy:holy_llama_hammer",
+                                "creature_evolution:red_steel_axe",
+                                "creature_evolution:holy_llama_hammer",
                                 "player_npc_factions:woopie_the_sword",
                                 "annoyinglib:jessica_the_dark_shield"
                         ),

@@ -1,7 +1,7 @@
 package com.pla.annoyinglib.rig;
 import com.pla.annoyinglib.util.SharedWeaponHooks;
 import com.pla.annoyinglib.compat.PlayerNpcFactions;
-import com.pla.annoyinglib.compat.MobSupremacy;
+import com.pla.annoyinglib.compat.CreatureEvolution;
 import net.minecraftforge.fml.ModList;
 import com.pla.annoyinglib.compat.HerobrineVessels;
 import com.pla.annoyinglib.clazz.TridentMode;
@@ -40,6 +40,8 @@ import static com.pla.annoyinglib.rig.RigColliderPreset.*;
 import static com.pla.annoyinglib.rig.RigColliderPreset.BODY;
 
 public final class RigAnimationSpecs {
+    public static final int HEROBRINE_GOD_SPEECH_TICKS = 549;
+    public static final int HEROBRINE_GOD_SPEECH_RECOVERY_TICKS = 16;
     private static final Map<RigAnimationId, RigAnimationSpec> SPECS = new EnumMap<>(RigAnimationId.class);
 
     private static final RigCollider RIGHT_FIST = RigCollider.of(RIGHT_HAND, FIST);
@@ -98,7 +100,7 @@ public final class RigAnimationSpecs {
                 .criticalChance(0.2F)
         );
         put(RigAnimationSpec.attack(RigAnimationId.BASIC_ULT, 33, false,
-                        hookAt(2, mob -> { if (ModList.get().isLoaded("mob_supremacy")) MobSupremacy.rigAction1(mob); }),
+                        hookAt(2, mob -> { if (ModList.get().isLoaded("creature_evolution")) CreatureEvolution.rigAction1(mob); }),
                         RigAttackWindow.of(5, 15, RIGHT_SWORD))
                 .damageMultiplier(2.0F)
                 .criticalChance(0.5F)
@@ -125,7 +127,7 @@ public final class RigAnimationSpecs {
                 .criticalChance(0.2F)
         );
         put(RigAnimationSpec.attack(RigAnimationId.DUAL_BASIC_ULT, 33, false,
-                        hookAt(2, mob -> { if (ModList.get().isLoaded("mob_supremacy")) MobSupremacy.rigAction2(mob); }),
+                        hookAt(2, mob -> { if (ModList.get().isLoaded("creature_evolution")) CreatureEvolution.rigAction2(mob); }),
                         RigAttackWindow.of(5, 8, RIGHT_SWORD),
                         RigAttackWindow.of(8, 13, LEFT_SWORD),
                         RigAttackWindow.of(13, 18, RIGHT_SWORD))
@@ -744,18 +746,18 @@ public final class RigAnimationSpecs {
         put(RigAnimationSpec.nonDamaging(RigAnimationId.BLUE_DEMON_STATE_TRANSFORM_END, 20).invulnerable().dangerous());
         put(RigAnimationSpec.nonDamaging(RigAnimationId.BLUE_DEMON_TRIDENT_FESTIVAL, 100, RigAnimationPlaybackType.DEFAULT,
                         List.of(
-                                new RigAnimationSpec.RigTimedAnimationHook(RigAnimationSpec.RigTimedAnimationHook.START, mob -> { if (ModList.get().isLoaded("mob_supremacy")) MobSupremacy.rigAction9(mob); }),
-                                RigAnimationSpec.RigTimedAnimationHook.at(2, mob -> { if (ModList.get().isLoaded("mob_supremacy")) MobSupremacy.rigAction10(mob); }),
+                                new RigAnimationSpec.RigTimedAnimationHook(RigAnimationSpec.RigTimedAnimationHook.START, mob -> { if (ModList.get().isLoaded("creature_evolution")) CreatureEvolution.rigAction9(mob); }),
+                                RigAnimationSpec.RigTimedAnimationHook.at(2, mob -> { if (ModList.get().isLoaded("creature_evolution")) CreatureEvolution.rigAction10(mob); }),
                                 blueDemonBothHandEffectHook(4, RigAnimationId.BLUE_DEMON_TRIDENT_FESTIVAL),
-                                RigAnimationSpec.RigTimedAnimationHook.at(6, mob -> { if (ModList.get().isLoaded("mob_supremacy")) MobSupremacy.rigAction11(mob); }),
-                                RigAnimationSpec.RigTimedAnimationHook.at(10, mob -> { if (ModList.get().isLoaded("mob_supremacy")) MobSupremacy.rigAction12(mob); }),
+                                RigAnimationSpec.RigTimedAnimationHook.at(6, mob -> { if (ModList.get().isLoaded("creature_evolution")) CreatureEvolution.rigAction11(mob); }),
+                                RigAnimationSpec.RigTimedAnimationHook.at(10, mob -> { if (ModList.get().isLoaded("creature_evolution")) CreatureEvolution.rigAction12(mob); }),
                                 blueDemonBothHandEffectHook(16, RigAnimationId.BLUE_DEMON_TRIDENT_FESTIVAL),
-                                RigAnimationSpec.RigTimedAnimationHook.at(24, mob -> { if (ModList.get().isLoaded("mob_supremacy")) MobSupremacy.rigAction13(mob); }),
+                                RigAnimationSpec.RigTimedAnimationHook.at(24, mob -> { if (ModList.get().isLoaded("creature_evolution")) CreatureEvolution.rigAction13(mob); }),
                                 blueDemonBothHandEffectHook(36, RigAnimationId.BLUE_DEMON_TRIDENT_FESTIVAL),
                                 blueDemonBothHandEffectHook(44, RigAnimationId.BLUE_DEMON_TRIDENT_FESTIVAL),
                                 blueDemonBothHandEffectHook(56, RigAnimationId.BLUE_DEMON_TRIDENT_FESTIVAL),
                                 blueDemonBothHandEffectHook(64, RigAnimationId.BLUE_DEMON_TRIDENT_FESTIVAL),
-                                RigAnimationSpec.RigTimedAnimationHook.at(70, mob -> { if (ModList.get().isLoaded("mob_supremacy")) MobSupremacy.rigAction14(mob); }),
+                                RigAnimationSpec.RigTimedAnimationHook.at(70, mob -> { if (ModList.get().isLoaded("creature_evolution")) CreatureEvolution.rigAction14(mob); }),
                                 blueDemonBothHandEffectHook(76, RigAnimationId.BLUE_DEMON_TRIDENT_FESTIVAL)))
                 .invulnerable()
                 .dangerous()
@@ -816,7 +818,7 @@ public final class RigAnimationSpecs {
                         blueDemonHandEffectHook(4, RigAnimationId.BLUE_DEMON_ATTACK5, RigPart.RIGHT_HAND),
                         blueDemonSoundHook(7, SoundEvents.TRIDENT_RETURN, 1.0F, 1.0F),
                         blueDemonHandEffectHook(7, RigAnimationId.BLUE_DEMON_ATTACK5, RigPart.RIGHT_HAND),
-                        RigAnimationSpec.RigTimedAnimationHook.at(16, mob -> { if (ModList.get().isLoaded("mob_supremacy")) MobSupremacy.rigAction15(mob); })),
+                        RigAnimationSpec.RigTimedAnimationHook.at(16, mob -> { if (ModList.get().isLoaded("creature_evolution")) CreatureEvolution.rigAction15(mob); })),
                 RigAttackWindow.of(15, 25, RIGHT_SPEAR)));
         put(RigAnimationSpec.attack(RigAnimationId.BLUE_DEMON_ATTACK6, 44, false,
                 List.of(
@@ -840,7 +842,7 @@ public final class RigAnimationSpecs {
                         List.of(
                                 blueDemonBothHandEffectHook(4, RigAnimationId.BLUE_DEMON_ULT),
                                 blueDemonBothHandEffectHook(16, RigAnimationId.BLUE_DEMON_ULT),
-                                RigAnimationSpec.RigTimedAnimationHook.at(20, mob -> { if (ModList.get().isLoaded("mob_supremacy")) MobSupremacy.rigAction16(mob); }),
+                                RigAnimationSpec.RigTimedAnimationHook.at(20, mob -> { if (ModList.get().isLoaded("creature_evolution")) CreatureEvolution.rigAction16(mob); }),
                                 blueDemonBothHandEffectHook(24, RigAnimationId.BLUE_DEMON_ULT),
                                 blueDemonBothHandEffectHook(36, RigAnimationId.BLUE_DEMON_ULT),
                                 blueDemonBothHandEffectHook(44, RigAnimationId.BLUE_DEMON_ULT),
@@ -866,7 +868,7 @@ public final class RigAnimationSpecs {
         put(RigAnimationSpec.attack(RigAnimationId.BLUE_DEMON_THROW_ATTACK3, 23, false,
                 List.of(
                         blueDemonHandEffectHook(2, RigAnimationId.BLUE_DEMON_THROW_ATTACK3, RigPart.RIGHT_WEAPON),
-                        RigAnimationSpec.RigTimedAnimationHook.at(6, mob -> { if (ModList.get().isLoaded("mob_supremacy")) MobSupremacy.rigAction17(mob); }),
+                        RigAnimationSpec.RigTimedAnimationHook.at(6, mob -> { if (ModList.get().isLoaded("creature_evolution")) CreatureEvolution.rigAction17(mob); }),
                         blueDemonHandEffectHook(10, RigAnimationId.BLUE_DEMON_THROW_ATTACK3, RigPart.RIGHT_WEAPON)),
                 RigAttackWindow.of(6, 10, RIGHT_FIST),
                 RigAttackWindow.of(10, 14, RIGHT_SPEAR)));
@@ -910,14 +912,14 @@ public final class RigAnimationSpecs {
                         List.of(
                                 blueDemonBothHandEffectHook(4, RigAnimationId.BLUE_DEMON_THROW_ULT),
                                 blueDemonBothHandEffectHook(16, RigAnimationId.BLUE_DEMON_THROW_ULT),
-                                RigAnimationSpec.RigTimedAnimationHook.at(20, mob -> { if (ModList.get().isLoaded("mob_supremacy")) MobSupremacy.rigAction18(mob); }),
+                                RigAnimationSpec.RigTimedAnimationHook.at(20, mob -> { if (ModList.get().isLoaded("creature_evolution")) CreatureEvolution.rigAction18(mob); }),
                                 blueDemonBothHandEffectHook(24, RigAnimationId.BLUE_DEMON_THROW_ULT),
                                 blueDemonBothHandEffectHook(36, RigAnimationId.BLUE_DEMON_THROW_ULT),
                                 blueDemonBothHandEffectHook(44, RigAnimationId.BLUE_DEMON_THROW_ULT),
                                 blueDemonBothHandEffectHook(56, RigAnimationId.BLUE_DEMON_THROW_ULT),
                                 blueDemonBothHandEffectHook(64, RigAnimationId.BLUE_DEMON_THROW_ULT),
                                 blueDemonBothHandEffectHook(76, RigAnimationId.BLUE_DEMON_THROW_ULT),
-                                RigAnimationSpec.RigTimedAnimationHook.at(80, mob -> { if (ModList.get().isLoaded("mob_supremacy")) MobSupremacy.rigAction19(mob); })))
+                                RigAnimationSpec.RigTimedAnimationHook.at(80, mob -> { if (ModList.get().isLoaded("creature_evolution")) CreatureEvolution.rigAction19(mob); })))
                 .invulnerable()
                 .dangerous()
         );
@@ -1313,6 +1315,7 @@ public final class RigAnimationSpecs {
         put(RigAnimationSpec.nonDamaging(RigAnimationId.NULL_IDLE, 40));
         put(RigAnimationSpec.nonDamaging(RigAnimationId.CREATIVE_FLY_BACKWARD, 80));
         put(RigAnimationSpec.nonDamaging(RigAnimationId.CREATIVE_FLY_FORWARD, 80));
+        put(RigAnimationSpec.nonDamaging(RigAnimationId.HEROBRINE_GOD_TALKING, HEROBRINE_GOD_SPEECH_TICKS + HEROBRINE_GOD_SPEECH_RECOVERY_TICKS));
         put(RigAnimationSpec.nonDamaging(RigAnimationId.GOD_IDLE, 53));
         put(RigAnimationSpec.nonDamaging(RigAnimationId.HEROBRINE_GOD_INIT, 20).withVerticalMotion());
         put(RigAnimationSpec.nonDamaging(RigAnimationId.HEROBRINE_GOD_SWING_HANDS, 53));
@@ -1747,16 +1750,16 @@ public final class RigAnimationSpecs {
 
     public static void playBlueDemonTridentEffect(Mob mob, RigAnimationId animationId, int tick, RigPart part) {
         if (!(mob.level() instanceof ServerLevel serverLevel)) return;
-        if (!((ModList.get().isLoaded("mob_supremacy") && MobSupremacy.isBlueDemonTridentItem(mob.getMainHandItem().getItem())))) return;
+        if (!((ModList.get().isLoaded("creature_evolution") && CreatureEvolution.isBlueDemonTridentItem(mob.getMainHandItem().getItem())))) return;
 
         double forwardOffset = serverLevel.random.nextFloat() * 2.0F - 1.0F;
         Vec3 effectPos = RigPoseUtil.getPartPosition(mob, animationId, tick, part, Vec3.ZERO, forwardOffset, 0.0D);
         if (effectPos == null) return;
 
-        if (ModList.get().isLoaded("mob_supremacy")) MobSupremacy.blueDemonUtil_spawnBlueDemonEffect(serverLevel, mob, effectPos, 1, 0.0D, 0.0D, 0.0D, 0.0D);
+        if (ModList.get().isLoaded("creature_evolution")) CreatureEvolution.blueDemonUtil_spawnBlueDemonEffect(serverLevel, mob, effectPos, 1, 0.0D, 0.0D, 0.0D, 0.0D);
         float volume = (float)Mth.nextDouble(serverLevel.random, 0.05D, 0.5D);
         float pitch = (float)Mth.nextDouble(serverLevel.random, 0.8D, 1.1D);
-        serverLevel.playSound(null, BlockPos.containing(effectPos), (ModList.get().isLoaded("mob_supremacy") ? MobSupremacy.getSounds_ELECTRIFY() : SoundEvents.EMPTY), SoundSource.NEUTRAL, volume, pitch);
+        serverLevel.playSound(null, BlockPos.containing(effectPos), (ModList.get().isLoaded("creature_evolution") ? CreatureEvolution.getSounds_ELECTRIFY() : SoundEvents.EMPTY), SoundSource.NEUTRAL, volume, pitch);
     }
 
     private static RigAnimationSpec.RigTimedAnimationHook blueDemonSpinHook(int tick) {
@@ -1773,7 +1776,7 @@ public final class RigAnimationSpecs {
     }
 
     private static RigAnimationSpec.RigTimedAnimationHook blueDemonThrowTridentHook(int tick, RigAnimationId animationId, InteractionHand hand, TridentMode mode) {
-        return RigAnimationSpec.RigTimedAnimationHook.at(tick, mob -> { if (ModList.get().isLoaded("mob_supremacy")) MobSupremacy.rigAction24(mob, tick, animationId, hand, mode); });
+        return RigAnimationSpec.RigTimedAnimationHook.at(tick, mob -> { if (ModList.get().isLoaded("creature_evolution")) CreatureEvolution.rigAction24(mob, tick, animationId, hand, mode); });
     }
 
     private static List<RigAnimationSpec.RigTimedAnimationHook> emptyHooks(int... ticks) {

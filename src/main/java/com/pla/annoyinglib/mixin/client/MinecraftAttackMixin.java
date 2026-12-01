@@ -1,5 +1,5 @@
 package com.pla.annoyinglib.mixin.client;
-import com.pla.annoyinglib.compat.MobSupremacy;
+import com.pla.annoyinglib.compat.CreatureEvolution;
 import com.pla.annoyinglib.compat.VillagerKingdom;
 import net.minecraftforge.fml.ModList;
 import com.pla.annoyinglib.compat.HerobrineVessels;
@@ -37,7 +37,7 @@ public abstract class MinecraftAttackMixin {
 
     @Redirect(method = "startAttack", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;swing(Lnet/minecraft/world/InteractionHand;)V"))
     private void annoyingLib$alternateBlueDemonTridentSwing(LocalPlayer player, InteractionHand originalHand) {
-        if (VanillaWeaponAbilityUtil.abilitiesEnabled() && (ModList.get().isLoaded("mob_supremacy") ? MobSupremacy.blueDemonTridentItem_isBlueDemonTrident(player.getMainHandItem()) : false) && (ModList.get().isLoaded("mob_supremacy") ? MobSupremacy.blueDemonTridentItem_isBlueDemonTrident(player.getOffhandItem()) : false)) {
+        if (VanillaWeaponAbilityUtil.abilitiesEnabled() && (ModList.get().isLoaded("creature_evolution") ? CreatureEvolution.blueDemonTridentItem_isBlueDemonTrident(player.getMainHandItem()) : false) && (ModList.get().isLoaded("creature_evolution") ? CreatureEvolution.blueDemonTridentItem_isBlueDemonTrident(player.getOffhandItem()) : false)) {
             InteractionHand hand = annoyingLib$blueDemonOffhandNext ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
             annoyingLib$blueDemonOffhandNext = !annoyingLib$blueDemonOffhandNext;
             player.swing(hand);

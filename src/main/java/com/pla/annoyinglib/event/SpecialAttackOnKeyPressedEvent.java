@@ -1,6 +1,6 @@
 package com.pla.annoyinglib.event;
 import com.pla.annoyinglib.compat.PlayerNpcFactions;
-import com.pla.annoyinglib.compat.MobSupremacy;
+import com.pla.annoyinglib.compat.CreatureEvolution;
 import net.minecraftforge.fml.ModList;
 import com.pla.annoyinglib.compat.HerobrineVessels;
 import com.pla.annoyinglib.task.DelayedTask;
@@ -66,9 +66,9 @@ public class SpecialAttackOnKeyPressedEvent {
 
     private static void addVanillaSpecialAttack(Entity entity) {
         if (!(entity instanceof Player player) || player.level().isClientSide() || !VanillaWeaponAbilityUtil.abilitiesEnabled()) return;
-        if ((ModList.get().isLoaded("mob_supremacy") && MobSupremacy.isBlueDemonTridentItem(player.getMainHandItem().getItem()))) {
-            if (player.isShiftKeyDown()) if (ModList.get().isLoaded("mob_supremacy")) MobSupremacy.blueDemonTridentItem_activateVanillaThunderAttack(player);
-            else if (ModList.get().isLoaded("mob_supremacy")) MobSupremacy.blueDemonTridentItem_activateVanillaElectricField(player);
+        if ((ModList.get().isLoaded("creature_evolution") && CreatureEvolution.isBlueDemonTridentItem(player.getMainHandItem().getItem()))) {
+            if (player.isShiftKeyDown()) if (ModList.get().isLoaded("creature_evolution")) CreatureEvolution.blueDemonTridentItem_activateVanillaThunderAttack(player);
+            else if (ModList.get().isLoaded("creature_evolution")) CreatureEvolution.blueDemonTridentItem_activateVanillaElectricField(player);
             return;
         }
         if ((ModList.get().isLoaded("player_npc_factions") ? PlayerNpcFactions.earthAxeItem_activateVanillaSpecial(player) : false)) return;

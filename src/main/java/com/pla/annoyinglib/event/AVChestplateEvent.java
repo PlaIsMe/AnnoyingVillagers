@@ -1,5 +1,5 @@
 package com.pla.annoyinglib.event;
-import com.pla.annoyinglib.compat.MobSupremacy;
+import com.pla.annoyinglib.compat.CreatureEvolution;
 import net.minecraftforge.fml.ModList;
 import com.pla.annoyinglib.compat.HerobrineVessels;
 import com.pla.annoyinglib.AnnoyingLib;
@@ -26,7 +26,7 @@ public final class AVChestplateEvent {
         // Forge also reports NBT updates (charge consumption and durability) as
         // equipment changes. Only replacing the armor item should cancel its ability.
         if (event.getFrom().getItem() == event.getTo().getItem()) return;
-        if (event.getSlot() == EquipmentSlot.CHEST && (ModList.get().isLoaded("mob_supremacy") ? MobSupremacy.blueDemonChestplateItem_isBlueDemonChestplate(event.getFrom()) : false)) if (ModList.get().isLoaded("mob_supremacy")) MobSupremacy.blueDemonChestplateItem_stopBuff(event.getFrom());
+        if (event.getSlot() == EquipmentSlot.CHEST && (ModList.get().isLoaded("creature_evolution") ? CreatureEvolution.blueDemonChestplateItem_isBlueDemonChestplate(event.getFrom()) : false)) if (ModList.get().isLoaded("creature_evolution")) CreatureEvolution.blueDemonChestplateItem_stopBuff(event.getFrom());
         if (ModList.get().isLoaded("herobrine_vessels")) {
             HerobrineVessels.onArmorChanged(event);
         }
@@ -62,6 +62,6 @@ public final class AVChestplateEvent {
     }
 
     private static void handleBlueDemonDamage(LivingEntity wearer, ItemStack chest, float finalDamage, Entity sourceEntity) {
-        if (ModList.get().isLoaded("mob_supremacy")) MobSupremacy.handleBlueDemonDamage(wearer, chest, finalDamage, sourceEntity);
+        if (ModList.get().isLoaded("creature_evolution")) CreatureEvolution.handleBlueDemonDamage(wearer, chest, finalDamage, sourceEntity);
     }
 }

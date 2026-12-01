@@ -1,5 +1,5 @@
 package com.pla.annoyinglib.network;
-import com.pla.annoyinglib.compat.MobSupremacy;
+import com.pla.annoyinglib.compat.CreatureEvolution;
 import net.minecraftforge.fml.ModList;
 import com.pla.annoyinglib.compat.HerobrineVessels;
 import net.minecraft.network.FriendlyByteBuf;
@@ -23,9 +23,9 @@ public final class ServerboundActivateArmor {
             ServerPlayer player = context.getSender();
             if (player != null && player.isAlive() && !player.isRemoved() && !player.isSpectator()) {
                 ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
-                if ((ModList.get().isLoaded("mob_supremacy") ? MobSupremacy.blueDemonChestplateItem_isBlueDemonChestplate(chest) : false)
-                        && (ModList.get().isLoaded("mob_supremacy") ? MobSupremacy.blueDemonChestplateItem_isFullyCharged(chest) : false)) {
-                    if (ModList.get().isLoaded("mob_supremacy")) MobSupremacy.blueDemonChestplateItem_activateBuff(chest);
+                if ((ModList.get().isLoaded("creature_evolution") ? CreatureEvolution.blueDemonChestplateItem_isBlueDemonChestplate(chest) : false)
+                        && (ModList.get().isLoaded("creature_evolution") ? CreatureEvolution.blueDemonChestplateItem_isFullyCharged(chest) : false)) {
+                    if (ModList.get().isLoaded("creature_evolution")) CreatureEvolution.blueDemonChestplateItem_activateBuff(chest);
                 }
                 if (ModList.get().isLoaded("herobrine_vessels")) {
                     HerobrineVessels.activateArmor(player);

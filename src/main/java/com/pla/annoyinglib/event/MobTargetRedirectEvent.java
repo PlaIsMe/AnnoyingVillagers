@@ -1,6 +1,6 @@
 package com.pla.annoyinglib.event;
 import com.pla.annoyinglib.compat.PlayerNpcFactions;
-import com.pla.annoyinglib.compat.MobSupremacy;
+import com.pla.annoyinglib.compat.CreatureEvolution;
 import com.pla.annoyinglib.compat.VillagerKingdom;
 import com.pla.annoyinglib.compat.HerobrineVessels;
 import com.pla.annoyinglib.AnnoyingLib;
@@ -28,7 +28,7 @@ public class MobTargetRedirectEvent {
 
     @Nullable
     public static LivingEntity getRedirectTarget(Mob mob, @Nullable LivingEntity currentTarget) {
-        if (currentTarget == null || (ModList.get().isLoaded("mob_supremacy") && MobSupremacy.isBlueDemonEntity(mob)) || (ModList.get().isLoaded("mob_supremacy") && MobSupremacy.isBbqEntity(mob))) {
+        if (currentTarget == null || (ModList.get().isLoaded("creature_evolution") && CreatureEvolution.isBlueDemonEntity(mob)) || (ModList.get().isLoaded("creature_evolution") && CreatureEvolution.isBbqEntity(mob))) {
             return null;
         }
 
@@ -70,7 +70,7 @@ public class MobTargetRedirectEvent {
     public static void onLivingTick(LivingEvent.LivingTickEvent event) {
         LivingEntity livingEntity = event.getEntity();
         if (livingEntity instanceof Mob mob) {
-            if ((ModList.get().isLoaded("mob_supremacy") && MobSupremacy.isBlueDemonEntity(mob)) || (ModList.get().isLoaded("mob_supremacy") && MobSupremacy.isBbqEntity(mob))) return;
+            if ((ModList.get().isLoaded("creature_evolution") && CreatureEvolution.isBlueDemonEntity(mob)) || (ModList.get().isLoaded("creature_evolution") && CreatureEvolution.isBbqEntity(mob))) return;
 
             LivingEntity currentTarget = mob.getTarget();
             if (shouldBlockVillagerKnightJevTarget(mob, currentTarget)) {

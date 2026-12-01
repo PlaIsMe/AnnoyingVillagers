@@ -1,5 +1,5 @@
 package com.pla.annoyinglib.entity.goal;
-import com.pla.annoyinglib.compat.MobSupremacy;
+import com.pla.annoyinglib.compat.CreatureEvolution;
 
 import net.minecraftforge.fml.ModList;
 import com.pla.annoyinglib.compat.HerobrineVessels;
@@ -39,7 +39,7 @@ public class RetargetCloserThreatGoal extends TargetGoal {
     public boolean canUse() {
         if (this.mob instanceof AVNpc npc && npc.isRecoveryActionActive()
                 || (ModList.get().isLoaded("herobrine_vessels") && HerobrineVessels.isHoleEscapeActive(this.mob))
-                || (ModList.get().isLoaded("mob_supremacy") && MobSupremacy.isBbqEscapeActive(this.mob))) return false;
+                || (ModList.get().isLoaded("creature_evolution") && CreatureEvolution.isBbqEscapeActive(this.mob))) return false;
         if (this.mob.level().isClientSide
                 || this.mob.tickCount % this.scanInterval != 0
                 || MobTargetRedirectEvent.shouldPreserveRedirectTarget(this.mob)) {

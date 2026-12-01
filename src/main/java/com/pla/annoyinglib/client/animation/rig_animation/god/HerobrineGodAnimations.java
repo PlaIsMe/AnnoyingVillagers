@@ -1,5 +1,10 @@
 package com.pla.annoyinglib.client.animation.rig_animation.god;
 
+import com.pla.annoyinglib.rig.RigAnimationSpecs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.LinkedHashSet;
+import org.joml.Vector3f;
 import net.minecraft.client.animation.AnimationChannel;
 import net.minecraft.client.animation.AnimationDefinition;
 import net.minecraft.client.animation.Keyframe;
@@ -910,4 +915,519 @@ public class HerobrineGodAnimations {
 					new Keyframe(2.0F, KeyframeAnimations.posVec(0.0F, 0.022F, 0.073F), AnimationChannel.Interpolations.LINEAR)
 			))
 			.build();
+
+    /** Idle fallback with the same horizontal root compensation used by active GOD_IDLE playback. */
+    public static final AnimationDefinition GOD_HOVER_IDLE = stationaryHover();
+
+    /** Short-reference dialogue: head dips, straight-arm proclamation and raised-arm threat, on the voice clock. */
+    public static final AnimationDefinition HEROBRINE_GOD_TALKING = talking();
+
+    private static AnimationDefinition talking() {
+        var builder = AnimationDefinition.Builder.withLength(RigAnimationSpecs.HEROBRINE_GOD_SPEECH_TICKS / 20F);
+        builder.addAnimation("head", talkingRotations(new float[][] {
+                {0.000F, 18.000F, 0.000F, -6.000F},
+                {0.650F, 24.000F, 0.000F, -8.000F},
+                {1.100F, 18.000F, 0.000F, -5.000F},
+                {1.750F, 2.000F, 0.000F, 0.000F},
+                {2.350F, 1.000F, -2.000F, 0.000F},
+                {2.850F, 2.000F, 0.000F, 2.000F},
+                {3.150F, 4.000F, 0.000F, 9.000F},
+                {3.500F, 1.000F, 0.000F, 3.000F},
+                {3.950F, 0.000F, 0.000F, 0.000F},
+                {4.350F, -4.000F, 0.000F, 0.000F},
+                {4.850F, -5.000F, 0.000F, -4.000F},
+                {5.350F, -4.000F, 0.000F, -4.000F},
+                {6.100F, 5.000F, 0.000F, 0.000F},
+                {6.650F, 24.000F, 0.000F, 0.000F},
+                {7.350F, 25.000F, 0.000F, 0.000F},
+                {8.100F, 22.000F, 1.000F, -2.000F},
+                {8.900F, 19.000F, -2.000F, 2.000F},
+                {9.500F, 13.000F, 0.000F, 0.000F},
+                {10.200F, 1.000F, 0.000F, 0.000F},
+                {11.100F, 0.000F, 0.000F, 0.000F},
+                {11.650F, 2.000F, 0.000F, -1.000F},
+                {12.350F, -1.000F, 0.000F, 1.000F},
+                {13.300F, 0.000F, 0.000F, 0.000F},
+                {13.750F, 3.000F, 0.000F, -5.000F},
+                {14.450F, 0.000F, 0.000F, -2.000F},
+                {15.150F, -1.000F, 0.000F, 0.000F},
+                {16.050F, 1.000F, 0.000F, 1.000F},
+                {17.000F, 0.000F, 0.000F, 0.000F},
+                {18.050F, 3.000F, 0.000F, -1.000F},
+                {18.650F, 12.000F, 0.000F, 0.000F},
+                {19.050F, 14.000F, 0.000F, 0.000F},
+                {19.350F, 18.000F, 0.000F, 0.000F},
+                {19.750F, 15.000F, 0.000F, 0.000F},
+                {20.050F, 14.000F, 0.000F, 0.000F},
+                {20.400F, 13.000F, 0.000F, 0.000F},
+                {20.850F, 10.000F, 0.000F, 0.000F},
+                {21.100F, 6.000F, 0.000F, 0.000F},
+                {21.550F, 2.000F, 0.000F, -3.000F},
+                {22.000F, 0.000F, 0.000F, -7.000F},
+                {22.600F, -1.000F, 0.000F, -7.000F},
+                {23.300F, 0.000F, 0.000F, -4.000F},
+                {24.000F, 0.000F, 0.000F, 4.000F},
+                {24.650F, 1.000F, 0.000F, 2.000F},
+                {25.200F, 0.000F, 0.000F, -2.000F},
+                {25.800F, 8.000F, 0.000F, 5.000F},
+                {26.350F, 3.000F, 0.000F, 3.000F},
+                {26.900F, 1.000F, 0.000F, 0.000F},
+                {27.450F, 2.000F, 0.000F, 0.000F}
+        }));
+        builder.addAnimation("root", talkingRotations(new float[][] {
+                {0.000F, 5.000F, 0.000F, -5.000F},
+                {0.650F, 7.000F, 0.000F, -5.000F},
+                {1.100F, 4.000F, 0.000F, -5.000F},
+                {1.750F, 0.000F, 0.000F, 0.000F},
+                {2.350F, 0.000F, 0.000F, 0.000F},
+                {2.850F, 0.000F, 0.000F, 0.000F},
+                {3.150F, 0.000F, 0.000F, 0.000F},
+                {3.500F, 0.000F, 0.000F, 0.000F},
+                {3.950F, 0.000F, 0.000F, 0.000F},
+                {4.350F, -2.000F, 0.000F, 0.000F},
+                {4.850F, -3.000F, 0.000F, -2.000F},
+                {5.350F, -2.000F, 0.000F, -2.000F},
+                {6.100F, 1.000F, 0.000F, 0.000F},
+                {6.650F, 4.000F, 0.000F, 0.000F},
+                {7.350F, 4.000F, 0.000F, 0.000F},
+                {8.100F, 4.000F, 0.000F, 0.000F},
+                {8.900F, 3.000F, 0.000F, 0.000F},
+                {9.500F, 3.000F, 0.000F, 0.000F},
+                {10.200F, 0.000F, 0.000F, 0.000F},
+                {11.100F, 0.000F, 0.000F, 0.000F},
+                {11.650F, 0.000F, 0.000F, 0.000F},
+                {12.350F, 0.000F, 0.000F, 0.000F},
+                {13.300F, 0.000F, 0.000F, 0.000F},
+                {13.750F, 1.000F, 0.000F, -2.000F},
+                {14.450F, 0.000F, 0.000F, 0.000F},
+                {15.150F, 0.000F, 0.000F, 0.000F},
+                {16.050F, 0.000F, 0.000F, 0.000F},
+                {17.000F, 0.000F, 0.000F, 0.000F},
+                {18.050F, 0.000F, 0.000F, 0.000F},
+                {18.650F, 2.000F, 0.000F, 0.000F},
+                {19.050F, 3.000F, 0.000F, 0.000F},
+                {19.350F, 3.000F, 0.000F, 0.000F},
+                {19.750F, 3.000F, 0.000F, 0.000F},
+                {20.050F, 3.000F, 0.000F, 0.000F},
+                {20.400F, 3.000F, 0.000F, 0.000F},
+                {20.850F, 2.000F, 0.000F, 0.000F},
+                {21.100F, 1.000F, 0.000F, 0.000F},
+                {21.550F, 0.000F, 0.000F, 0.000F},
+                {22.000F, 0.000F, 0.000F, 0.000F},
+                {22.600F, 0.000F, 0.000F, 0.000F},
+                {23.300F, 0.000F, 0.000F, 0.000F},
+                {24.000F, 0.000F, 0.000F, 0.000F},
+                {24.650F, 0.000F, 0.000F, 0.000F},
+                {25.200F, 0.000F, 0.000F, 0.000F},
+                {25.800F, 2.000F, 0.000F, 0.000F},
+                {26.350F, 1.000F, 0.000F, 0.000F},
+                {26.900F, 0.000F, 0.000F, 0.000F},
+                {27.450F, 0.000F, 0.000F, 0.000F}
+        }));
+        builder.addAnimation("right_arm", talkingRotations(new float[][] {
+                {0.000F, -8.000F, 0.000F, 12.000F},
+                {0.650F, -10.000F, 0.000F, 13.000F},
+                {1.100F, -9.000F, 0.000F, 12.000F},
+                {1.750F, -8.000F, 0.000F, 12.000F},
+                {2.350F, -9.000F, 0.000F, 14.000F},
+                {2.850F, -10.000F, 0.000F, 13.000F},
+                {3.150F, -10.000F, 0.000F, 13.000F},
+                {3.500F, -9.000F, 0.000F, 14.000F},
+                {3.950F, -8.000F, 0.000F, 15.000F},
+                {4.350F, -12.000F, 0.000F, 26.000F},
+                {4.850F, -14.000F, 0.000F, 53.000F},
+                {5.350F, -12.000F, 0.000F, 66.000F},
+                {6.100F, -10.000F, 0.000F, 25.000F},
+                {6.650F, -5.000F, 0.000F, 14.000F},
+                {7.350F, -5.000F, 0.000F, 14.000F},
+                {8.100F, -6.000F, 0.000F, 15.000F},
+                {8.900F, -6.000F, 0.000F, 15.000F},
+                {9.500F, -7.000F, 0.000F, 15.000F},
+                {10.200F, -8.000F, 0.000F, 14.000F},
+                {11.100F, -8.000F, 0.000F, 13.000F},
+                {11.650F, -8.000F, 0.000F, 13.000F},
+                {12.350F, -8.000F, 0.000F, 13.000F},
+                {13.300F, -8.000F, 0.000F, 13.000F},
+                {13.750F, -8.000F, 0.000F, 16.000F},
+                {14.450F, -9.000F, 0.000F, 18.000F},
+                {15.150F, -9.000F, 0.000F, 19.000F},
+                {16.050F, -10.000F, 0.000F, 20.000F},
+                {17.000F, -9.000F, 0.000F, 19.000F},
+                {18.050F, -8.000F, 0.000F, 17.000F},
+                {18.650F, -8.000F, 0.000F, 17.000F},
+                {19.050F, -8.000F, 0.000F, 18.000F},
+                {19.350F, -10.000F, 0.000F, 38.000F},
+                {19.750F, -10.000F, 0.000F, 89.000F},
+                {20.050F, -10.000F, 0.000F, 110.000F},
+                {20.400F, -9.000F, 0.000F, 104.000F},
+                {20.850F, -8.000F, 0.000F, 88.000F},
+                {21.100F, -7.000F, 0.000F, 68.000F},
+                {21.550F, -5.000F, 0.000F, 14.000F},
+                {22.000F, -4.000F, 0.000F, 5.000F},
+                {22.600F, -4.000F, 0.000F, 4.000F},
+                {23.300F, -4.000F, 0.000F, 4.000F},
+                {24.000F, -4.000F, 0.000F, 5.000F},
+                {24.650F, -4.000F, 0.000F, 5.000F},
+                {25.200F, -4.000F, 0.000F, 6.000F},
+                {25.800F, -6.000F, 0.000F, 9.000F},
+                {26.350F, -7.000F, 0.000F, 10.000F},
+                {26.900F, -8.000F, 0.000F, 10.000F},
+                {27.450F, -8.000F, 0.000F, 10.000F}
+        }));
+        builder.addAnimation("left_arm", talkingRotations(new float[][] {
+                {0.000F, -6.000F, 0.000F, -12.000F},
+                {0.650F, -6.000F, 0.000F, -10.000F},
+                {1.100F, -8.000F, 0.000F, -11.000F},
+                {1.750F, -8.000F, 0.000F, -12.000F},
+                {2.350F, -25.000F, 0.000F, -18.000F},
+                {2.850F, -48.000F, 0.000F, -20.000F},
+                {3.150F, -40.000F, 0.000F, -20.000F},
+                {3.500F, -25.000F, 0.000F, -22.000F},
+                {3.950F, -15.000F, 0.000F, -18.000F},
+                {4.350F, -12.000F, 0.000F, -28.000F},
+                {4.850F, -14.000F, 0.000F, -71.000F},
+                {5.350F, -12.000F, 0.000F, -79.000F},
+                {6.100F, -10.000F, 0.000F, -25.000F},
+                {6.650F, -5.000F, 0.000F, -14.000F},
+                {7.350F, -5.000F, 0.000F, -14.000F},
+                {8.100F, -6.000F, 0.000F, -15.000F},
+                {8.900F, -6.000F, 0.000F, -15.000F},
+                {9.500F, -7.000F, 0.000F, -15.000F},
+                {10.200F, -8.000F, 0.000F, -14.000F},
+                {11.100F, -8.000F, 0.000F, -13.000F},
+                {11.650F, -8.000F, 0.000F, -13.000F},
+                {12.350F, -8.000F, 0.000F, -13.000F},
+                {13.300F, -8.000F, 0.000F, -13.000F},
+                {13.750F, -8.000F, 0.000F, -16.000F},
+                {14.450F, -9.000F, 0.000F, -18.000F},
+                {15.150F, -9.000F, 0.000F, -19.000F},
+                {16.050F, -10.000F, 0.000F, -20.000F},
+                {17.000F, -9.000F, 0.000F, -19.000F},
+                {18.050F, -8.000F, 0.000F, -17.000F},
+                {18.650F, -8.000F, 0.000F, -17.000F},
+                {19.050F, -8.000F, 0.000F, -18.000F},
+                {19.350F, -10.000F, 0.000F, -38.000F},
+                {19.750F, -10.000F, 0.000F, -80.000F},
+                {20.050F, -10.000F, 0.000F, -100.000F},
+                {20.400F, -9.000F, 0.000F, -95.000F},
+                {20.850F, -8.000F, 0.000F, -88.000F},
+                {21.100F, -7.000F, 0.000F, -68.000F},
+                {21.550F, -5.000F, 0.000F, -14.000F},
+                {22.000F, -4.000F, 0.000F, -5.000F},
+                {22.600F, -4.000F, 0.000F, -4.000F},
+                {23.300F, -4.000F, 0.000F, -4.000F},
+                {24.000F, -4.000F, 0.000F, -5.000F},
+                {24.650F, -4.000F, 0.000F, -5.000F},
+                {25.200F, -4.000F, 0.000F, -6.000F},
+                {25.800F, -6.000F, 0.000F, -9.000F},
+                {26.350F, -7.000F, 0.000F, -10.000F},
+                {26.900F, -8.000F, 0.000F, -10.000F},
+                {27.450F, -8.000F, 0.000F, -10.000F}
+        }));
+        builder.addAnimation("right_hand", talkingRotations(new float[][] {
+                {0.000F, 0.000F, 0.000F, 0.000F},
+                {0.650F, 0.000F, 0.000F, 0.000F},
+                {1.100F, 0.000F, 0.000F, 0.000F},
+                {1.750F, 0.000F, 0.000F, 0.000F},
+                {2.350F, 0.000F, 0.000F, 0.000F},
+                {2.850F, 0.000F, 0.000F, 0.000F},
+                {3.150F, 0.000F, 0.000F, 0.000F},
+                {3.500F, 0.000F, 0.000F, 0.000F},
+                {3.950F, 0.000F, 0.000F, 0.000F},
+                {4.350F, 0.000F, 0.000F, 0.000F},
+                {4.850F, 0.000F, 0.000F, 0.000F},
+                {5.350F, 0.000F, 0.000F, 0.000F},
+                {6.100F, 0.000F, 0.000F, 0.000F},
+                {6.650F, 0.000F, 0.000F, 0.000F},
+                {7.350F, 0.000F, 0.000F, 0.000F},
+                {8.100F, 0.000F, 0.000F, 0.000F},
+                {8.900F, 0.000F, 0.000F, 0.000F},
+                {9.500F, 0.000F, 0.000F, 0.000F},
+                {10.200F, 0.000F, 0.000F, 0.000F},
+                {11.100F, 0.000F, 0.000F, 0.000F},
+                {11.650F, 0.000F, 0.000F, 0.000F},
+                {12.350F, 0.000F, 0.000F, 0.000F},
+                {13.300F, 0.000F, 0.000F, 0.000F},
+                {13.750F, 0.000F, 0.000F, 0.000F},
+                {14.450F, 0.000F, 0.000F, 0.000F},
+                {15.150F, 0.000F, 0.000F, 0.000F},
+                {16.050F, 0.000F, 0.000F, 0.000F},
+                {17.000F, 0.000F, 0.000F, 0.000F},
+                {18.050F, 0.000F, 0.000F, 0.000F},
+                {18.650F, 0.000F, 0.000F, 0.000F},
+                {19.050F, 0.000F, 0.000F, 0.000F},
+                {19.350F, 0.000F, 0.000F, 0.000F},
+                {19.750F, 0.000F, 0.000F, 0.000F},
+                {20.050F, 0.000F, 0.000F, 0.000F},
+                {20.400F, 0.000F, 0.000F, 0.000F},
+                {20.850F, 0.000F, 0.000F, 0.000F},
+                {21.100F, 0.000F, 0.000F, 0.000F},
+                {21.550F, 0.000F, 0.000F, 0.000F},
+                {22.000F, 0.000F, 0.000F, 0.000F},
+                {22.600F, 0.000F, 0.000F, 0.000F},
+                {23.300F, 0.000F, 0.000F, 0.000F},
+                {24.000F, 0.000F, 0.000F, 0.000F},
+                {24.650F, 0.000F, 0.000F, 0.000F},
+                {25.200F, 0.000F, 0.000F, 0.000F},
+                {25.800F, 0.000F, 0.000F, 0.000F},
+                {26.350F, 0.000F, 0.000F, 0.000F},
+                {26.900F, 0.000F, 0.000F, 0.000F},
+                {27.450F, 0.000F, 0.000F, 0.000F}
+        }));
+        builder.addAnimation("left_hand", talkingRotations(new float[][] {
+                {0.000F, 0.000F, 0.000F, 0.000F},
+                {0.650F, 0.000F, 0.000F, 0.000F},
+                {1.100F, 0.000F, 0.000F, 0.000F},
+                {1.750F, 0.000F, 0.000F, 0.000F},
+                {2.350F, 0.000F, 0.000F, 0.000F},
+                {2.850F, 0.000F, 0.000F, 0.000F},
+                {3.150F, 0.000F, 0.000F, 0.000F},
+                {3.500F, 0.000F, 0.000F, 0.000F},
+                {3.950F, 0.000F, 0.000F, 0.000F},
+                {4.350F, 0.000F, 0.000F, 0.000F},
+                {4.850F, 0.000F, 0.000F, 0.000F},
+                {5.350F, 0.000F, 0.000F, 0.000F},
+                {6.100F, 0.000F, 0.000F, 0.000F},
+                {6.650F, 0.000F, 0.000F, 0.000F},
+                {7.350F, 0.000F, 0.000F, 0.000F},
+                {8.100F, 0.000F, 0.000F, 0.000F},
+                {8.900F, 0.000F, 0.000F, 0.000F},
+                {9.500F, 0.000F, 0.000F, 0.000F},
+                {10.200F, 0.000F, 0.000F, 0.000F},
+                {11.100F, 0.000F, 0.000F, 0.000F},
+                {11.650F, 0.000F, 0.000F, 0.000F},
+                {12.350F, 0.000F, 0.000F, 0.000F},
+                {13.300F, 0.000F, 0.000F, 0.000F},
+                {13.750F, 0.000F, 0.000F, 0.000F},
+                {14.450F, 0.000F, 0.000F, 0.000F},
+                {15.150F, 0.000F, 0.000F, 0.000F},
+                {16.050F, 0.000F, 0.000F, 0.000F},
+                {17.000F, 0.000F, 0.000F, 0.000F},
+                {18.050F, 0.000F, 0.000F, 0.000F},
+                {18.650F, 0.000F, 0.000F, 0.000F},
+                {19.050F, 0.000F, 0.000F, 0.000F},
+                {19.350F, 0.000F, 0.000F, 0.000F},
+                {19.750F, 0.000F, 0.000F, 0.000F},
+                {20.050F, 0.000F, 0.000F, 0.000F},
+                {20.400F, 0.000F, 0.000F, 0.000F},
+                {20.850F, 0.000F, 0.000F, 0.000F},
+                {21.100F, 0.000F, 0.000F, 0.000F},
+                {21.550F, 0.000F, 0.000F, 0.000F},
+                {22.000F, 0.000F, 0.000F, 0.000F},
+                {22.600F, 0.000F, 0.000F, 0.000F},
+                {23.300F, 0.000F, 0.000F, 0.000F},
+                {24.000F, 0.000F, 0.000F, 0.000F},
+                {24.650F, 0.000F, 0.000F, 0.000F},
+                {25.200F, 0.000F, 0.000F, 0.000F},
+                {25.800F, 0.000F, 0.000F, 0.000F},
+                {26.350F, 0.000F, 0.000F, 0.000F},
+                {26.900F, 0.000F, 0.000F, 0.000F},
+                {27.450F, 0.000F, 0.000F, 0.000F}
+        }));
+        builder.addAnimation("right_leg", talkingRotations(new float[][] {
+                {0.000F, 1.000F, 0.000F, 3.000F},
+                {0.650F, 1.000F, 0.000F, 4.000F},
+                {1.100F, 1.000F, 0.000F, 5.000F},
+                {1.750F, 1.000F, 0.000F, 3.000F},
+                {2.350F, 1.000F, 0.000F, 3.000F},
+                {2.850F, 1.000F, 0.000F, 3.000F},
+                {3.150F, 1.000F, 0.000F, 3.000F},
+                {3.500F, 1.000F, 0.000F, 3.000F},
+                {3.950F, 1.000F, 0.000F, 3.000F},
+                {4.350F, 1.000F, 0.000F, 2.000F},
+                {4.850F, 1.000F, 0.000F, 2.000F},
+                {5.350F, 1.000F, 0.000F, 2.000F},
+                {6.100F, 1.000F, 0.000F, 3.000F},
+                {6.650F, 1.000F, 0.000F, 3.000F},
+                {7.350F, 1.000F, 0.000F, 3.000F},
+                {8.100F, 1.000F, 0.000F, 3.000F},
+                {8.900F, 1.000F, 0.000F, 3.000F},
+                {9.500F, 1.000F, 0.000F, 3.000F},
+                {10.200F, 1.000F, 0.000F, 3.000F},
+                {11.100F, 1.000F, 0.000F, 3.000F},
+                {11.650F, 1.000F, 0.000F, 3.000F},
+                {12.350F, 1.000F, 0.000F, 3.000F},
+                {13.300F, 1.000F, 0.000F, 3.000F},
+                {13.750F, 1.000F, 0.000F, 3.000F},
+                {14.450F, 1.000F, 0.000F, 3.000F},
+                {15.150F, 1.000F, 0.000F, 3.000F},
+                {16.050F, 1.000F, 0.000F, 3.000F},
+                {17.000F, 1.000F, 0.000F, 3.000F},
+                {18.050F, 1.000F, 0.000F, 3.000F},
+                {18.650F, 1.000F, 0.000F, 4.000F},
+                {19.050F, 1.000F, 0.000F, 4.000F},
+                {19.350F, 1.000F, 0.000F, 4.000F},
+                {19.750F, 1.000F, 0.000F, 4.000F},
+                {20.050F, 1.000F, 0.000F, 4.000F},
+                {20.400F, 1.000F, 0.000F, 4.000F},
+                {20.850F, 1.000F, 0.000F, 3.000F},
+                {21.100F, 1.000F, 0.000F, 3.000F},
+                {21.550F, 1.000F, 0.000F, 3.000F},
+                {22.000F, 1.000F, 0.000F, 3.000F},
+                {22.600F, 1.000F, 0.000F, 3.000F},
+                {23.300F, 1.000F, 0.000F, 3.000F},
+                {24.000F, 1.000F, 0.000F, 3.000F},
+                {24.650F, 1.000F, 0.000F, 3.000F},
+                {25.200F, 1.000F, 0.000F, 3.000F},
+                {25.800F, 1.000F, 0.000F, 3.000F},
+                {26.350F, 1.000F, 0.000F, 3.000F},
+                {26.900F, 1.000F, 0.000F, 3.000F},
+                {27.450F, 1.000F, 0.000F, 3.000F}
+        }));
+        builder.addAnimation("left_leg", talkingRotations(new float[][] {
+                {0.000F, -1.000F, 0.000F, -3.000F},
+                {0.650F, -1.000F, 0.000F, -4.000F},
+                {1.100F, -1.000F, 0.000F, -5.000F},
+                {1.750F, -1.000F, 0.000F, -3.000F},
+                {2.350F, -1.000F, 0.000F, -3.000F},
+                {2.850F, -1.000F, 0.000F, -3.000F},
+                {3.150F, -1.000F, 0.000F, -3.000F},
+                {3.500F, -1.000F, 0.000F, -3.000F},
+                {3.950F, -1.000F, 0.000F, -3.000F},
+                {4.350F, -1.000F, 0.000F, -2.000F},
+                {4.850F, -1.000F, 0.000F, -2.000F},
+                {5.350F, -1.000F, 0.000F, -2.000F},
+                {6.100F, -1.000F, 0.000F, -3.000F},
+                {6.650F, -1.000F, 0.000F, -3.000F},
+                {7.350F, -1.000F, 0.000F, -3.000F},
+                {8.100F, -1.000F, 0.000F, -3.000F},
+                {8.900F, -1.000F, 0.000F, -3.000F},
+                {9.500F, -1.000F, 0.000F, -3.000F},
+                {10.200F, -1.000F, 0.000F, -3.000F},
+                {11.100F, -1.000F, 0.000F, -3.000F},
+                {11.650F, -1.000F, 0.000F, -3.000F},
+                {12.350F, -1.000F, 0.000F, -3.000F},
+                {13.300F, -1.000F, 0.000F, -3.000F},
+                {13.750F, -1.000F, 0.000F, -3.000F},
+                {14.450F, -1.000F, 0.000F, -3.000F},
+                {15.150F, -1.000F, 0.000F, -3.000F},
+                {16.050F, -1.000F, 0.000F, -3.000F},
+                {17.000F, -1.000F, 0.000F, -3.000F},
+                {18.050F, -1.000F, 0.000F, -3.000F},
+                {18.650F, -1.000F, 0.000F, -4.000F},
+                {19.050F, -1.000F, 0.000F, -4.000F},
+                {19.350F, -1.000F, 0.000F, -4.000F},
+                {19.750F, -1.000F, 0.000F, -4.000F},
+                {20.050F, -1.000F, 0.000F, -4.000F},
+                {20.400F, -1.000F, 0.000F, -4.000F},
+                {20.850F, -1.000F, 0.000F, -3.000F},
+                {21.100F, -1.000F, 0.000F, -3.000F},
+                {21.550F, -1.000F, 0.000F, -3.000F},
+                {22.000F, -1.000F, 0.000F, -3.000F},
+                {22.600F, -1.000F, 0.000F, -3.000F},
+                {23.300F, -1.000F, 0.000F, -3.000F},
+                {24.000F, -1.000F, 0.000F, -3.000F},
+                {24.650F, -1.000F, 0.000F, -3.000F},
+                {25.200F, -1.000F, 0.000F, -3.000F},
+                {25.800F, -1.000F, 0.000F, -3.000F},
+                {26.350F, -1.000F, 0.000F, -3.000F},
+                {26.900F, -1.000F, 0.000F, -3.000F},
+                {27.450F, -1.000F, 0.000F, -3.000F}
+        }));
+        builder.addAnimation("root", new AnimationChannel(AnimationChannel.Targets.POSITION,
+                new Keyframe(0.000F, KeyframeAnimations.posVec(0, 0.000F, 0), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(0.650F, KeyframeAnimations.posVec(0, 0.200F, 0), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(1.100F, KeyframeAnimations.posVec(0, 0.150F, 0), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(1.750F, KeyframeAnimations.posVec(0, 0.000F, 0), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(2.350F, KeyframeAnimations.posVec(0, 0.150F, 0), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(2.850F, KeyframeAnimations.posVec(0, 0.200F, 0), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(3.150F, KeyframeAnimations.posVec(0, 0.180F, 0), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(3.500F, KeyframeAnimations.posVec(0, 0.150F, 0), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(3.950F, KeyframeAnimations.posVec(0, 0.000F, 0), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(4.350F, KeyframeAnimations.posVec(0, 0.150F, 0), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(4.850F, KeyframeAnimations.posVec(0, 0.300F, 0), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(5.350F, KeyframeAnimations.posVec(0, 0.400F, 0), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(6.100F, KeyframeAnimations.posVec(0, 0.100F, 0), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(6.650F, KeyframeAnimations.posVec(0, 0.000F, 0), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(7.350F, KeyframeAnimations.posVec(0, 0.100F, 0), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(8.100F, KeyframeAnimations.posVec(0, 0.150F, 0), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(8.900F, KeyframeAnimations.posVec(0, 0.100F, 0), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(9.500F, KeyframeAnimations.posVec(0, 0.000F, 0), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(10.200F, KeyframeAnimations.posVec(0, 0.000F, 0), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(11.100F, KeyframeAnimations.posVec(0, 0.100F, 0), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(11.650F, KeyframeAnimations.posVec(0, 0.150F, 0), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(12.350F, KeyframeAnimations.posVec(0, 0.100F, 0), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(13.300F, KeyframeAnimations.posVec(0, 0.000F, 0), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(13.750F, KeyframeAnimations.posVec(0, 0.000F, 0), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(14.450F, KeyframeAnimations.posVec(0, 0.200F, 0), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(15.150F, KeyframeAnimations.posVec(0, 0.100F, 0), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(16.050F, KeyframeAnimations.posVec(0, 0.000F, 0), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(17.000F, KeyframeAnimations.posVec(0, 0.100F, 0), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(18.050F, KeyframeAnimations.posVec(0, 0.000F, 0), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(18.650F, KeyframeAnimations.posVec(0, 0.100F, 0), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(19.050F, KeyframeAnimations.posVec(0, 0.100F, 0), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(19.350F, KeyframeAnimations.posVec(0, 0.150F, 0), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(19.750F, KeyframeAnimations.posVec(0, 0.300F, 0), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(20.050F, KeyframeAnimations.posVec(0, 0.350F, 0), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(20.400F, KeyframeAnimations.posVec(0, 0.300F, 0), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(20.850F, KeyframeAnimations.posVec(0, 0.200F, 0), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(21.100F, KeyframeAnimations.posVec(0, 0.100F, 0), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(21.550F, KeyframeAnimations.posVec(0, 0.000F, 0), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(22.000F, KeyframeAnimations.posVec(0, 0.000F, 0), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(22.600F, KeyframeAnimations.posVec(0, 0.100F, 0), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(23.300F, KeyframeAnimations.posVec(0, 0.100F, 0), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(24.000F, KeyframeAnimations.posVec(0, 0.000F, 0), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(24.650F, KeyframeAnimations.posVec(0, 0.100F, 0), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(25.200F, KeyframeAnimations.posVec(0, 0.150F, 0), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(25.800F, KeyframeAnimations.posVec(0, 0.100F, 0), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(26.350F, KeyframeAnimations.posVec(0, 0.050F, 0), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(26.900F, KeyframeAnimations.posVec(0, 0.000F, 0), AnimationChannel.Interpolations.CATMULLROM),
+                new Keyframe(27.450F, KeyframeAnimations.posVec(0, 0.000F, 0), AnimationChannel.Interpolations.CATMULLROM)));
+        return settleIntoHover(builder.build());
+    }
+
+    private static AnimationDefinition stationaryHover() {
+        var builder = AnimationDefinition.Builder.withLength(GOD_IDLE.lengthInSeconds()).looping();
+        GOD_IDLE.boneAnimations().forEach((bone, channels) -> channels.forEach(c -> builder.addAnimation(bone, c)));
+        AnimationChannel bodyMotion = channel(GOD_IDLE, "body", AnimationChannel.Targets.POSITION);
+        if (bodyMotion != null) {
+            var frames = Arrays.stream(bodyMotion.keyframes()).map(frame -> new Keyframe(frame.timestamp(),
+                    new Vector3f(-frame.target().x(), 0, -frame.target().z()), frame.interpolation())).toArray(Keyframe[]::new);
+            builder.addAnimation("root", new AnimationChannel(AnimationChannel.Targets.POSITION, frames));
+        }
+        return builder.build();
+    }
+
+    /** Preserve the dialogue rest pose through the audio, then ease every channel into the real hover pose. */
+    private static AnimationDefinition settleIntoHover(AnimationDefinition dialogue) {
+        float speechEnd = RigAnimationSpecs.HEROBRINE_GOD_SPEECH_TICKS / 20F;
+        int recoveryTicks = RigAnimationSpecs.HEROBRINE_GOD_SPEECH_RECOVERY_TICKS;
+        var builder = AnimationDefinition.Builder.withLength(speechEnd + recoveryTicks / 20F);
+        var bones = new LinkedHashSet<>(dialogue.boneAnimations().keySet());
+        bones.addAll(GOD_HOVER_IDLE.boneAnimations().keySet());
+        for (String bone : bones) for (var target : new AnimationChannel.Target[]{AnimationChannel.Targets.ROTATION, AnimationChannel.Targets.POSITION}) {
+            AnimationChannel talking = channel(dialogue, bone, target);
+            AnimationChannel idle = channel(GOD_HOVER_IDLE, bone, target);
+            if (talking == null && idle == null) continue;
+            var frames = new ArrayList<Keyframe>();
+            if (talking != null) frames.addAll(Arrays.asList(talking.keyframes()));
+            else frames.add(new Keyframe(0, new Vector3f(), AnimationChannel.Interpolations.LINEAR));
+            Vector3f rest = new Vector3f(frames.get(frames.size() - 1).target());
+            if (frames.get(frames.size() - 1).timestamp() < speechEnd)
+                frames.add(new Keyframe(speechEnd, new Vector3f(rest), AnimationChannel.Interpolations.LINEAR));
+            Vector3f destination = idle == null ? new Vector3f() : idle.keyframes()[0].target();
+            for (int tick = 1; tick <= recoveryTicks; tick++) {
+                float t = tick / (float)recoveryTicks;
+                float eased = t * t * (3 - 2 * t);
+                frames.add(new Keyframe(speechEnd + tick / 20F, new Vector3f(rest).lerp(destination, eased), AnimationChannel.Interpolations.LINEAR));
+            }
+            builder.addAnimation(bone, new AnimationChannel(target, frames.toArray(Keyframe[]::new)));
+        }
+        return builder.build();
+    }
+
+    private static AnimationChannel channel(AnimationDefinition animation, String bone, AnimationChannel.Target target) {
+        var channels = animation.boneAnimations().get(bone);
+        if (channels != null) for (var channel : channels) if (channel.target() == target) return channel;
+        return null;
+    }
+
+    private static AnimationChannel talkingRotations(float[][] poses) {
+        Keyframe[] frames = new Keyframe[poses.length];
+        for (int i = 0; i < poses.length; i++) {
+            float[] p = poses[i];
+            frames[i] = new Keyframe(p[0], KeyframeAnimations.degreeVec(p[1], p[2], p[3]), AnimationChannel.Interpolations.CATMULLROM);
+        }
+        return new AnimationChannel(AnimationChannel.Targets.ROTATION, frames);
+    }
 }
