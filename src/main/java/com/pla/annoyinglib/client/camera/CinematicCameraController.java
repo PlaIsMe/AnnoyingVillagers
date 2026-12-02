@@ -88,8 +88,9 @@ public final class CinematicCameraController {
             CinematicScreen scene = aimedScene();
             if (scene == null) continue;
             dismissed.remove(scene.request.subjectUuid());
-            CinematicScreen resumed = new CinematicScreen(scene.request, false, Vec3.ZERO, scene.allowSpectator);
+            CinematicScreen resumed = new CinematicScreen(scene.request, false, Vec3.ZERO, scene.allowSpectator, scene.path);
             resumed.startedTick = scene.startedTick;
+            resumed.duration = scene.duration;
             resumed.sawSubject = scene.sawSubject;
             resumed.trackedSubject = scene.resolveSubject();
             resumed.lastSpeechFraming = scene.lastSpeechFraming;
@@ -110,17 +111,35 @@ public final class CinematicCameraController {
         return current != null && current.request.subjectUuid().equals(subject) || dismissed.containsKey(subject);
     }
 
+    public static boolean isViewing(UUID subject, ShotPath path) {
+        return active() && current.path == path && current.request.subjectUuid().equals(subject);
+    }
+
     private CinematicCameraController() {}
 
     public record CameraPose(Vec3 position, float yaw, float pitch) {}
 
+    public record ShotFrame(Vec3 focus, Vec3 position) {}
+
+    @FunctionalInterface
+    public interface ShotPath {
+        ShotFrame frame(ClientboundCinematicCamera request, long elapsedMillis);
+
+        /** Optional remaining scene length, including the return, when the subject first appears. */
+        default int durationFromSubjectTicks(ClientboundCinematicCamera request) { return 0; }
+    }
+
     public static void start(ClientboundCinematicCamera message) {
-        start(message, false, Vec3.ZERO, false);
+        start(message, false, Vec3.ZERO, false, null);
     }
 
     /** Opt-in for scripted transformations that place the viewer in spectator mode. */
     public static void startIncludingSpectators(ClientboundCinematicCamera message) {
-        start(message, false, Vec3.ZERO, true);
+        startIncludingSpectators(message, null);
+    }
+
+    public static void startIncludingSpectators(ClientboundCinematicCamera message, @Nullable ShotPath path) {
+        start(message, false, Vec3.ZERO, true, path);
     }
 
     /** Two local shots across a player teleport. A skipped departure also skips the arrival. */
@@ -133,10 +152,11 @@ public final class CinematicCameraController {
             offset = message.focus().subtract(current.request.focus());
             cancel();
         }
-        start(message, true, offset, false);
+        start(message, true, offset, false, null);
     }
 
-    private static void start(ClientboundCinematicCamera message, boolean selfTeleport, Vec3 cameraOffset, boolean allowSpectator) {
+    private static void start(ClientboundCinematicCamera message, boolean selfTeleport, Vec3 cameraOffset, boolean allowSpectator,
+                              @Nullable ShotPath path) {
         Minecraft client = Minecraft.getInstance();
         if (active() && current.request.subjectUuid().equals(message.subjectUuid())) cancelForSubject(message.subjectUuid());
         if (client.level == null || client.player == null || client.screen != null
@@ -146,7 +166,7 @@ public final class CinematicCameraController {
                 || client.player.distanceToSqr(message.focus()) > 64 * 64
                 || (!selfTeleport && !client.level.hasChunkAt(BlockPos.containing(message.focus())))
                 || !client.player.isAlive() || !allowSpectator && client.player.isSpectator() || client.player.hurtTime > 0) return;
-        CinematicScreen screen = new CinematicScreen(message, selfTeleport, cameraOffset, allowSpectator);
+        CinematicScreen screen = new CinematicScreen(message, selfTeleport, cameraOffset, allowSpectator, path);
         dismissed.remove(message.subjectUuid());
         current = screen;
         client.setScreen(screen);
@@ -219,17 +239,20 @@ public final class CinematicCameraController {
         private final float initialPitch;
         private long startedTick;
         private final long entered = Util.getMillis();
-        private final long duration;
+        private long duration;
         private final long approach;
         private final boolean selfTeleport;
         private final boolean allowSpectator;
+        @Nullable private final ShotPath path;
         private boolean sawSubject;
 
-        private CinematicScreen(ClientboundCinematicCamera request, boolean selfTeleport, Vec3 cameraOffset, boolean allowSpectator) {
+        private CinematicScreen(ClientboundCinematicCamera request, boolean selfTeleport, Vec3 cameraOffset, boolean allowSpectator,
+                               @Nullable ShotPath path) {
             super(Component.translatable("screen.annoyinglib.cinematic"));
             this.request = request;
             this.selfTeleport = selfTeleport;
             this.allowSpectator = allowSpectator;
+            this.path = path;
             Minecraft client = Minecraft.getInstance();
             level = client.level;
             startedTick = level.getGameTime();
@@ -240,7 +263,7 @@ public final class CinematicCameraController {
             initialYaw = camera.getYRot();
             initialPitch = camera.getXRot();
             duration = Mth.clamp(request.durationTicks(), 30, 1200) * 50L;
-            approach = Math.max(50L, Math.min(request.approachTicks() * 50L, duration / 2));
+            approach = request.approachTicks() == 0 ? 0L : Math.max(50L, Math.min(request.approachTicks() * 50L, duration / 2));
         }
 
         // Keep the long-millisecond hook used by possession holds, but advance between game ticks.
@@ -250,7 +273,7 @@ public final class CinematicCameraController {
                     + Minecraft.getInstance().getFrameTime()) * 50.0D));
         }
 
-        private float entering() { return smooth((Util.getMillis() - entered) / (double) approach); }
+        private float entering() { return approach == 0 ? 1.0F : smooth((Util.getMillis() - entered) / (double) approach); }
 
         private float returning() { return smooth((elapsed() - duration + Math.min(1200, duration * 0.24D)) / Math.min(1200, duration * 0.24D)); }
 
@@ -271,6 +294,10 @@ public final class CinematicCameraController {
             trackedSubject = subject;
             if (subject != null) {
                 if (!request.subjectUuid().equals(subject.getUUID()) || !subject.isAlive()) { cancel(); return; }
+                if (!sawSubject && path != null) {
+                    int remaining = path.durationFromSubjectTicks(request);
+                    if (remaining > 0) duration = Math.min(duration, elapsed() + remaining * 50L);
+                }
                 sawSubject = true;
             } else if (sawSubject || request.subjectId() >= 0 && elapsed() > Math.max(1500L, approach + 1500L)) cancel();
         }
@@ -282,7 +309,7 @@ public final class CinematicCameraController {
 
         private SpeechTrack.CameraKey framing() {
             if (returnStart != null) return returnFraming;
-            if (!request.refocusable()) return null;
+            if (path != null || !request.refocusable()) return null;
             var frame = MobSpeechClient.framing(trackedSubject);
             if (frame != null) lastSpeechFraming = frame;
             // Keep the final shot through the animation recovery and the camera's own exit blend.
@@ -313,6 +340,11 @@ public final class CinematicCameraController {
                 shot = subject.add(forward.scale(framing.distance())).add(side.scale(framing.side()))
                         .add(0, framing.focusHeight() + framing.height(), 0);
             }
+            if (path != null) {
+                ShotFrame frame = path.frame(request, elapsed());
+                focus = frame.focus();
+                shot = frame.position();
+            }
             shot = clip(focus, shot);
             Vec3 look = focus.subtract(shot);
             float targetYaw = (float) (Math.toDegrees(Math.atan2(look.z, look.x)) - 90.0D);
@@ -332,7 +364,10 @@ public final class CinematicCameraController {
             Vec3 position = initialPosition.lerp(shot, entry).lerp(vanillaPosition, exit);
             // A portal transition puts the player's eyes below solid ground. Keep the shot
             // anchored above its portal instead of clipping the camera into that ground.
-            position = clip(selfTeleport ? request.focus() : player.getEyePosition(Minecraft.getInstance().getFrameTime()), position);
+            // A cut uses the shrine-side shot clipping until the camera starts returning.
+            if (approach != 0 || exit > 0) {
+                position = clip(selfTeleport ? request.focus() : player.getEyePosition(Minecraft.getInstance().getFrameTime()), position);
+            }
             float shotYaw = initialYaw + Mth.wrapDegrees(targetYaw - initialYaw) * entry;
             float shotPitch = Mth.lerp(entry, initialPitch, targetPitch);
             return new CameraPose(position, shotYaw + Mth.wrapDegrees(vanillaYaw - shotYaw) * exit,

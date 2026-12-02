@@ -48,6 +48,8 @@ import com.pla.herobrine_vessels.entity.AvWarden;
 import com.pla.herobrine_vessels.entity.BlackHoleEntity;
 import com.pla.herobrine_vessels.entity.EliteHerobrineKnockedEntity;
 import com.pla.herobrine_vessels.entity.GlaiveHerobrineEntity;
+import com.pla.herobrine_vessels.entity.Herobrine7Entity;
+import com.pla.herobrine_vessels.entity.HerobrineCloneEntity;
 import com.pla.herobrine_vessels.entity.HerobrineDragonEntity;
 import com.pla.herobrine_vessels.entity.HerobrineGregEntity;
 import com.pla.herobrine_vessels.entity.InfectedChrisEntity;
@@ -58,6 +60,7 @@ import com.pla.herobrine_vessels.entity.LowShadowHerobrineCloneEntity;
 import com.pla.herobrine_vessels.entity.NullEntity;
 import com.pla.herobrine_vessels.entity.NullSkeletonEntity;
 import com.pla.herobrine_vessels.entity.ReaperHerobrineEntity;
+import com.pla.herobrine_vessels.entity.ShadowHerobrineCloneEntity;
 import com.pla.herobrine_vessels.entity.ShadowHerobrineEntity;
 import com.pla.herobrine_vessels.entity.SledgehammerHerobrineEntity;
 import com.pla.herobrine_vessels.entity.TransporterHerobrineCloneEntity;
@@ -146,6 +149,13 @@ public final class HerobrineVessels {
     // Legacy hook: AVNpc.java:725
     public static boolean isHerobrineMob(Entity entity) {
         return entity instanceof HerobrineMob;
+    }
+
+    public static boolean isHerobrineClone(Entity entity) {
+        return entity instanceof HerobrineCloneEntity || entity instanceof ShadowHerobrineCloneEntity
+                || entity instanceof Herobrine7Entity || entity instanceof TransporterHerobrineCloneEntity
+                || entity instanceof ArmoredHerobrineEntity || entity instanceof LowHerobrineCloneEntity
+                || entity instanceof LowShadowHerobrineCloneEntity;
     }
 
     public static boolean usesEnchantedStuckArrows(Entity entity) {

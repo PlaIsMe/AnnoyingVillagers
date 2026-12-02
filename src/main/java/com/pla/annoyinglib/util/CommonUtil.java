@@ -22,6 +22,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
@@ -31,6 +33,7 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BaseFireBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -51,8 +54,8 @@ import java.util.UUID;
 
 public class CommonUtil {
     public static void damageBlocked(DamageSource damagesource, Entity livingentity, ServerLevel level) {
-        if (livingentity == null) return;
-        if (!damagesource.is(DamageTypes.IN_WALL) && !damagesource.is(DamageTypes.IN_FIRE) && !damagesource.is(DamageTypes.ON_FIRE)) {
+        if (livingentity == null || damagesource.is(DamageTypeTags.IS_FIRE) || isBurningHerobrineClone(livingentity)) return;
+        if (!damagesource.is(DamageTypes.IN_WALL)) {
             livingentity.playSound(AnnoyingLibModSounds.CLASH.get(), 0.5F, 1.0F);
         }
         AnnoyingLibModParticleTypes.HIT_BLUNT.get().spawnParticleWithArgument(level, livingentity, damagesource.getEntity());
@@ -62,11 +65,20 @@ public class CommonUtil {
     }
 
     public static void damageBlockedForce(Entity defender, Entity attacker, ServerLevel level) {
+        if (isBurningHerobrineClone(defender)) return;
         defender.playSound(AnnoyingLibModSounds.CLASH.get(), 1.0F, 1.0F);
         AnnoyingLibModParticleTypes.HIT_BLUNT.get().spawnParticleWithArgument(level, defender, attacker);
         if (attacker instanceof ServerPlayer player) {
             ScreenShakeUtil.applyScreenShake(player, 20, 4);
         }
+    }
+
+    private static boolean isBurningHerobrineClone(Entity entity) {
+        if (!ModList.get().isLoaded("herobrine_vessels") || !HerobrineVessels.isHerobrineClone(entity)) return false;
+        // Fire-immune clones can stand in flames without registering as on fire.
+        return entity.getRemainingFireTicks() > 0 || HerobrineVessels.isEndFireBurning(entity)
+                || entity.level().getBlockStatesIfLoaded(entity.getBoundingBox().deflate(1.0E-7D))
+                        .anyMatch(state -> state.is(BlockTags.FIRE) || state.getBlock() instanceof BaseFireBlock);
     }
 
     public static void stunImmunity(Mob mob, int duration, int pAmplifier) {

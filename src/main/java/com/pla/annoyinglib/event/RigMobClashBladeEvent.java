@@ -46,7 +46,8 @@ public final class RigMobClashBladeEvent {
     }
 
     private static boolean tryClash(LivingEntity victim, DamageSource damageSource) {
-        if (!(victim.level() instanceof ServerLevel serverLevel) || damageSource.is(DamageTypes.GENERIC_KILL)) return false;
+        if (!(victim.level() instanceof ServerLevel serverLevel) || damageSource.is(DamageTypes.GENERIC_KILL)
+                || damageSource.is(DamageTypeTags.IS_FIRE)) return false;
         Entity attacker = damageSource.getEntity();
         if (attacker == null) attacker = damageSource.getDirectEntity();
 
@@ -134,8 +135,6 @@ public final class RigMobClashBladeEvent {
     private static boolean canRegularClash(DamageSource damageSource) {
         return !damageSource.is(DamageTypes.MAGIC)
                 && !damageSource.is(DamageTypeTags.IS_EXPLOSION)
-                && !damageSource.is(DamageTypes.ON_FIRE)
-                && !damageSource.is(DamageTypes.IN_FIRE)
                 && !damageSource.is(DamageTypes.FALL);
     }
 
