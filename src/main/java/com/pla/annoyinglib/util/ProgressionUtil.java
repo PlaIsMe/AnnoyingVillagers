@@ -73,14 +73,14 @@ public final class ProgressionUtil {
 
     public static void reconcileHistoricalProgression(ServerPlayer player) {
         MinecraftServer server = player.server;
-        if (player.level().dimension() != Level.OVERWORLD
-                || hasAdvancement(player, "minecraft:story/enter_the_nether")
-                || hasAdvancement(player, "minecraft:end/root")) {
-            increaseHistoricalDifficulty(server, Difficulty.MEDIUM);
-        }
-
-        if (hasAdvancement(player, "minecraft:end/kill_dragon")) {
+        if (player.level().dimension().equals(Level.END)
+                || hasAdvancement(player, "minecraft:end/root")
+                || hasAdvancement(player, "minecraft:story/enter_the_end")
+                || hasAdvancement(player, "minecraft:end/kill_dragon")) {
             increaseHistoricalDifficulty(server, Difficulty.HARD);
+        } else if (player.level().dimension() != Level.OVERWORLD
+                || hasAdvancement(player, "minecraft:story/enter_the_nether")) {
+            increaseHistoricalDifficulty(server, Difficulty.MEDIUM);
         }
     }
 

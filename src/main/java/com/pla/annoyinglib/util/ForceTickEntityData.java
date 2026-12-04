@@ -19,7 +19,7 @@ public final class ForceTickEntityData extends SavedData {
 
     public static ForceTickEntityData get(MinecraftServer server) {
         return server.overworld().getDataStorage().computeIfAbsent(
-                ForceTickEntityData::load, ForceTickEntityData::new, "annoyingvillagers_force_tick_entities");
+                ForceTickEntityData::load, ForceTickEntityData::new, "annoyinglib_force_tick_entities");
     }
 
     public static ForceTickEntityData load(CompoundTag tag) {

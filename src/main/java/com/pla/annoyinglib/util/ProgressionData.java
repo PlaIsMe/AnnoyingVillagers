@@ -6,7 +6,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.saveddata.SavedData;
 
 public class ProgressionData extends SavedData {
-    private static final String DATA_NAME = "annoyingvillagers_progression";
+    private static final String DATA_NAME = "annoyinglib_progression";
     private static final String DIFFICULTY_TAG = "Difficulty";
     private static final String MANUAL_DIFFICULTY_TAG = "ManualDifficulty";
 

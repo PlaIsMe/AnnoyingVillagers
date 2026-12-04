@@ -7,6 +7,7 @@ import com.pla.annoyinglib.clazz.AVNpc;
 import com.pla.annoyinglib.clazz.Difficulty;
 import com.pla.annoyinglib.clazz.PersistentPlayerNpc;
 import com.pla.annoyinglib.util.ProgressionUtil;
+import com.pla.annoyinglib.util.WeaponCooldowns;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
@@ -35,6 +36,11 @@ public final class AnnoyingLibCommandEvent {
         CommandDispatcher<CommandSourceStack> dispatcher = event.getDispatcher();
         dispatcher.register(Commands.literal("annoyinglib")
                 .requires(source -> source.hasPermission(2))
+                .then(Commands.literal("cooldown").then(Commands.literal("reset")
+                        .executes(context -> resetCooldown(context.getSource(), "held"))
+                        .then(Commands.argument("scope", StringArgumentType.word())
+                                .suggests((context,builder) -> SharedSuggestionProvider.suggest(new String[]{"held","offhand","all"},builder))
+                                .executes(context -> resetCooldown(context.getSource(),StringArgumentType.getString(context,"scope"))))))
                 .then(Commands.literal("difficulty")
                         .then(Commands.literal("get")
                                 .executes(context -> getDifficulty(context.getSource())))
@@ -60,6 +66,18 @@ public final class AnnoyingLibCommandEvent {
 
     private static Iterable<String> availableNpcNames(CommandSourceStack source) {
         return availableNpcs(source).stream().map(AnnoyingLibCommandEvent::commandName).distinct().sorted().toList();
+    }
+
+    private static int resetCooldown(CommandSourceStack source,String scope) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        if(!Set.of("held","offhand","all").contains(scope)) {
+            source.sendFailure(Component.literal("Use held, offhand or all."));return 0;
+        }
+        ServerPlayer player=source.getPlayerOrException();
+        // Read actual slots: combat integrations can hide the equipped offhand behind a two-handed item.
+        int count=WeaponCooldowns.reset(player,scope.equals("offhand")?player.getInventory().offhand.get(0):player.getInventory().getSelected(),scope.equals("all"));
+        if(count==0){source.sendFailure(Component.literal("Hold the item whose cooldown you want to reset."));return 0;}
+        source.sendSuccess(()->Component.literal(scope.equals("all")?"Reset all series item cooldowns.":"Reset the held item cooldown and internal recovery."),false);
+        return count;
     }
 
     private static List<AVNpc> availableNpcs(CommandSourceStack source) {

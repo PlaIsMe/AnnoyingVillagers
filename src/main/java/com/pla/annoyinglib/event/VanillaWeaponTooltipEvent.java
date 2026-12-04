@@ -66,8 +66,8 @@ public final class VanillaWeaponTooltipEvent {
         tooltip.add(Component.translatable(labelKey).withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD));
         tooltip.add(Component.translatable("tooltip.annoyinglib.vanilla_combat.charge_value", clamped, maxCharge).withStyle(ChatFormatting.WHITE));
         int filled = Mth.clamp(Math.round((clamped / (float)maxCharge) * METER_STEPS), 0, METER_STEPS);
-        MutableComponent meter = Component.literal("âš¡ ").withStyle(ChatFormatting.AQUA);
-        for (int i = 0; i < METER_STEPS; i++) meter.append(Component.literal(i < filled ? "â–°" : "â–±").withStyle(i < filled ? ChatFormatting.AQUA : ChatFormatting.DARK_GRAY));
+        MutableComponent meter = Component.literal("\u26a1 ").withStyle(ChatFormatting.AQUA);
+        for (int i = 0; i < METER_STEPS; i++) meter.append(Component.literal(i < filled ? "\u25b0" : "\u25b1").withStyle(i < filled ? ChatFormatting.AQUA : ChatFormatting.DARK_GRAY));
         tooltip.add(meter);
         if (clamped >= maxCharge) tooltip.add(Component.translatable("tooltip.annoyinglib.vanilla_combat.charged").withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD));
     }

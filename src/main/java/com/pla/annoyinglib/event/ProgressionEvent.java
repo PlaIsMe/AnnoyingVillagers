@@ -6,6 +6,7 @@ import com.pla.annoyinglib.util.ProgressionUtil;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
+import net.minecraft.world.level.Level;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
@@ -41,7 +42,7 @@ public final class ProgressionEvent {
     @SubscribeEvent
     public static void onPlayerChangedDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
-            ProgressionUtil.increaseDifficulty(player.server, Difficulty.MEDIUM);
+            ProgressionUtil.increaseDifficulty(player.server, event.getTo().equals(Level.END) ? Difficulty.HARD : Difficulty.MEDIUM);
         }
     }
 

@@ -12,6 +12,7 @@ import com.pla.annoyinglib.client.gui.InventoryViewerScreen;
 import com.pla.annoyinglib.client.engine.CameraEngine;
 import com.pla.annoyinglib.client.engine.SpriteArrowsCommonEntrypoint;
 import com.pla.annoyinglib.config.AnnoyingLibSpawnConfig;
+import com.pla.annoyinglib.config.JournalConfig;
 import com.pla.annoyinglib.config.AnnoyingLibConfig;
 import com.pla.annoyinglib.init.*;
 import com.pla.annoyinglib.network.*;
@@ -73,6 +74,7 @@ public class AnnoyingLib {
         context.registerConfig(ModConfig.Type.COMMON, AnnoyingLibSpawnConfig.SPEC, "annoyinglib-spawns.toml");
 
         if (FMLEnvironment.dist.isClient()) {
+            context.registerConfig(ModConfig.Type.CLIENT, JournalConfig.SPEC, "annoyinglib-journal.toml");
             modEventBus.addListener(this::clientSetup);
             modEventBus.addListener(EventPriority.LOWEST, ClassLoadingProtection::listen);
         }
