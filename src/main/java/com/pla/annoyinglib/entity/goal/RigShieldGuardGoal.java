@@ -1,4 +1,5 @@
 package com.pla.annoyinglib.entity.goal;
+import com.pla.annoyinglib.rig.RigCombatPolicy;
 
 import com.pla.annoyinglib.clazz.AVNpc;
 import com.pla.annoyinglib.clazz.DangerousReaction;
@@ -43,6 +44,7 @@ public class RigShieldGuardGoal extends Goal {
 
     @Override
     public boolean canUse() {
+        if (this.mob instanceof RigCombatPolicy policy && !policy.allowsRigShieldGuard()) return false;
         if (this.cooldownTicks > 0) {
             this.cooldownTicks--;
             return false;

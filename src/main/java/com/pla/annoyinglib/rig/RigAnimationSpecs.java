@@ -697,12 +697,7 @@ public final class RigAnimationSpecs {
                         HerobrineVessels.pointLeftMiddle(mob);
                     }
                 })));
-        put(RigAnimationSpec.nonDamaging(RigAnimationId.POINT_LEFT_HAND_UP, 10, RigAnimationPlaybackType.LEFT_HAND,
-                hookAt(5, mob -> {
-                    if (ModList.get().isLoaded("herobrine_vessels")) {
-                        HerobrineVessels.pointLeftUp(mob);
-                    }
-                })));
+        put(RigAnimationSpec.nonDamaging(RigAnimationId.POINT_LEFT_HAND_UP, 10, RigAnimationPlaybackType.LEFT_HAND));
 
         put(RigAnimationSpec.nonDamaging(RigAnimationId.HOOK_GUN, 23));
         put(RigAnimationSpec.nonDamaging(RigAnimationId.LEFT_HAND_HOOK, 20, RigAnimationPlaybackType.LEFT_HAND));
@@ -947,7 +942,6 @@ public final class RigAnimationSpecs {
                 List.of(
                         RigAnimationSpec.RigTimedAnimationHook.at(0, mob -> {
                             mob.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 2, false, false, false));
-                            CommonUtil.stunImmunity(mob, 30, 10);
                         }),
                         groundSlamTimedHook(14, RigAnimationId.LEGENDARY_SWORD_ATTACK5, 1.5D, 0.7D, 35, 0.7D, 2.5D),
                         RigAnimationSpec.RigTimedAnimationHook.at(14, mob -> {
@@ -1216,12 +1210,7 @@ public final class RigAnimationSpecs {
         put(RigAnimationSpec.attack(RigAnimationId.SLEDGEHAMMER_HEROBRINE_ULT, 45, false,
                         List.of(
                                 groundSlamTimedHook(20, RigAnimationId.SLEDGEHAMMER_HEROBRINE_ULT,
-                                        1.6D, 0.9D, 48, 0.8D, 2.5D),
-                                RigAnimationSpec.RigTimedAnimationHook.at(20, mob -> {
-                                    if (ModList.get().isLoaded("herobrine_vessels")) {
-                                        HerobrineVessels.consumeSledgehammerAction(mob);
-                                    }
-                                })
+                                        1.6D, 0.9D, 48, 0.8D, 2.5D)
                         ),
                         RigAttackWindow.of(11, 20, RIGHT_SLEDGEHAMMER))
                 .onHit((attacker, target, critical) -> { if (ModList.get().isLoaded("herobrine_vessels")) HerobrineVessels.applyGroundStuck(target); })
@@ -1348,6 +1337,7 @@ public final class RigAnimationSpecs {
                         RigAttackWindow.of(24, 32, LEFT_ELBOW, RIGHT_ELBOW))
                 .criticalChance(0.2F)
         );
+        int blackHoleReleaseTick = 30;
         put(RigAnimationSpec.attack(RigAnimationId.NULL_ATTACK5, 60, false,
                         List.of(
                                 RigAnimationSpec.RigTimedAnimationHook.at(1, mob -> {
@@ -1368,10 +1358,9 @@ public final class RigAnimationSpecs {
                                     mob.level().playSound(null, mob.blockPosition(), AnnoyingLibModSounds.WHOOSH.get(), SoundSource.HOSTILE, 1.0F, 0.8F);
                                     spawnNullBlackHoleChargeParticles(mob, 28);
                                 }),
-                                RigAnimationSpec.RigTimedAnimationHook.at(30, mob -> {
+                                RigAnimationSpec.RigTimedAnimationHook.at(blackHoleReleaseTick, mob -> {
                                     if (!(mob.level() instanceof ServerLevel serverLevel)) return;
-                                    LivingEntity target = getNullCombatTarget(mob);
-                                    Vec3 spawnPosition = getNullBlackHoleSpawnPosition(serverLevel, mob, target);
+                                    Vec3 spawnPosition = RigPoseUtil.getRightHandPosition(mob, RigAnimationId.NULL_ATTACK5, blackHoleReleaseTick);
                                     if (ModList.get().isLoaded("herobrine_vessels")) {
                                         HerobrineVessels.spawnNullBlackHole(serverLevel, mob, spawnPosition);
                                     }
@@ -1813,26 +1802,6 @@ public final class RigAnimationSpecs {
                 HerobrineVessels.spawnNullChargeParticle(serverLevel, particlePosition, velocity);
             }
         }
-    }
-
-    private static Vec3 getNullBlackHoleSpawnPosition(ServerLevel serverLevel, Mob mob, LivingEntity target) {
-        Vec3 origin = RigPoseUtil.getRightHandPosition(mob, RigAnimationId.NULL_ATTACK5, 36);
-        Vec3 desiredPosition;
-
-        if (target != null && target.isAlive() && mob.distanceToSqr(target) <= 100.0D) {
-            desiredPosition = target.position().add(0.0D, target.getBbHeight() * 0.5D, 0.0D);
-        } else {
-            Vec3 look = mob.getLookAngle();
-            if (look.lengthSqr() <= 1.0E-7D) look = Vec3.directionFromRotation(0.0F, mob.yBodyRot);
-            desiredPosition = origin.add(look.normalize().scale(4.0D));
-        }
-
-        BlockHitResult hitResult = serverLevel.clip(new ClipContext(origin, desiredPosition, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, mob));
-        if (hitResult.getType() != HitResult.Type.BLOCK) return desiredPosition;
-
-        Vec3 direction = desiredPosition.subtract(origin);
-        if (direction.lengthSqr() <= 1.0E-7D) return hitResult.getLocation();
-        return hitResult.getLocation().subtract(direction.normalize().scale(0.35D));
     }
 
     public static LivingEntity getNullCombatTarget(Mob mob) {

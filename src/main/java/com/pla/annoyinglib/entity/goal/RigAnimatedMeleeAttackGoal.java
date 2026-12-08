@@ -1,4 +1,5 @@
 package com.pla.annoyinglib.entity.goal;
+import com.pla.annoyinglib.rig.RigCombatPolicy;
 import com.pla.annoyinglib.compat.CreatureEvolution;
 
 import net.minecraftforge.fml.ModList;
@@ -391,6 +392,7 @@ public class RigAnimatedMeleeAttackGoal extends Goal {
     }
 
     private boolean isValidMeleeActorState() {
+        if (this.mob instanceof RigCombatPolicy policy && !policy.allowsRigMelee()) return false;
         if (ModList.get().isLoaded("herobrine_vessels") && HerobrineVessels.isDragonRider(this.mob)) return false;
         return !this.mob.level().isClientSide && this.mob.isAlive() && !this.mob.isRemoved() && !this.mob.isDeadOrDying() && !this.mob.isNoAi()
                 && !(this.mob.getMainHandItem().getItem() instanceof BowItem);

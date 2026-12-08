@@ -47,7 +47,6 @@ import com.pla.herobrine_vessels.entity.ArmoredHerobrineEntity;
 import com.pla.herobrine_vessels.entity.AvWarden;
 import com.pla.herobrine_vessels.entity.BlackHoleEntity;
 import com.pla.herobrine_vessels.entity.EliteHerobrineKnockedEntity;
-import com.pla.herobrine_vessels.entity.GlaiveHerobrineEntity;
 import com.pla.herobrine_vessels.entity.Herobrine7Entity;
 import com.pla.herobrine_vessels.entity.HerobrineCloneEntity;
 import com.pla.herobrine_vessels.entity.HerobrineDragonEntity;
@@ -132,7 +131,6 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.entity.living.LivingEquipmentChangeEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.living.ShieldBlockEvent;
-import net.minecraftforge.event.entity.player.AttackEntityEvent;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.network.PacketDistributor;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -346,7 +344,7 @@ public final class HerobrineVessels {
 
     // Legacy hook: RigAnimatedMeleeAttackGoal.java:78
     public static boolean isNull(Entity mob) {
-        return mob instanceof NullEntity;
+        return mob instanceof NullEntity actor && actor.getState() == 1;
     }
 
     // Legacy hook: RigAnimatedMeleeAttackGoal.java:155
@@ -358,13 +356,13 @@ public final class HerobrineVessels {
 
     // Legacy hook: RigAnimatedMeleeAttackGoal.java:317
     public static double nullFlightSpeed(Mob mob, double flightSpeed) {
-        if (mob instanceof NullEntity nullEntity && nullEntity.getState() >= 2) flightSpeed *= 1.15D;
+        if (mob instanceof NullEntity nullEntity && nullEntity.getState() == 1) flightSpeed *= 1.15D;
         return flightSpeed;
     }
 
     // Legacy hook: RigAnimatedMeleeAttackGoal.java:355
     public static double nullOrbitSpeed(Mob mob, double orbitSpeed) {
-        if (mob instanceof NullEntity nullEntity && nullEntity.getState() >= 2) orbitSpeed *= 1.12D;
+        if (mob instanceof NullEntity nullEntity && nullEntity.getState() == 1) orbitSpeed *= 1.12D;
         return orbitSpeed;
     }
 
@@ -571,13 +569,6 @@ public final class HerobrineVessels {
         else if (stack.getItem() instanceof ObsidianWeaponItem) ObsidianWeaponItem.onVanillaCriticalHit(player);
     }
 
-    // Legacy hook: VanillaWeaponCombatEvent.java:45
-    public static void onAttackEntity(AttackEntityEvent event, Player player) {
-        if (!(player.getMainHandItem().getItem() instanceof EnderSlayerScytheItem)) return;
-        LivingEntity target = event.getTarget() instanceof LivingEntity livingEntity ? livingEntity : null;
-        if (EnderSlayerScytheItem.commandThunder(player, target)) event.setCanceled(true);
-    }
-
     // Legacy hook: VanillaWeaponCombatEvent.java:56
     public static void tickSavedTeleport(Player player) {
         TransporterFragmentItem.tickPendingSavedTeleport(player);
@@ -650,10 +641,6 @@ public final class HerobrineVessels {
 
     // Legacy hook: VanillaAttackKeyMessage.java:31
     public static void onAttackKey(ServerPlayer player) {
-        if (EnderSlayerScytheItem.isDragonActive(player.getMainHandItem())) {
-            EnderSlayerScytheItem.commandThunder(player, null);
-            return;
-        }
         DemoniacVoltageReaverItem.activateVanillaNormalAttack(player);
     }
 
@@ -704,6 +691,8 @@ public final class HerobrineVessels {
             reaper.castThunderFromSecondForm();
         } else if (mob instanceof ShadowHerobrineEntity shadowHerobrine) {
             shadowHerobrine.shootDarkObsAtTarget(2.0D);
+        } else if (mob instanceof NullEntity actor) {
+            actor.releaseRandomNullWeapon(actor.getTarget());
         }
     }
 
@@ -713,13 +702,6 @@ public final class HerobrineVessels {
             reaper.respawnHealingCrystalFromSecondForm();
         } else if (mob instanceof ShadowHerobrineEntity shadowHerobrine) {
             shadowHerobrine.spawnDarkObEntities();
-        }
-    }
-
-    // Legacy hook: RigAnimationSpecs.java:772
-    public static void pointLeftUp(Mob mob) {
-        if (mob instanceof ReaperHerobrineEntity reaper) {
-            reaper.castMeteoriteFromSecondForm();
         }
     }
 
@@ -743,7 +725,6 @@ public final class HerobrineVessels {
     // Legacy hook: RigAnimationSpecs.java:1261
     public static void glaiveUltimate(ServerLevel serverLevel, Mob mob) {
         EnderGlaiveItem.spawnVacumSlise(serverLevel, mob, EnderGlaiveItem.DEFAULT_DAMAGE);
-        if (mob instanceof GlaiveHerobrineEntity glaiveHerobrineEntity && glaiveHerobrineEntity.getState() == 1) glaiveHerobrineEntity.consumeSecondFormAction();
     }
 
     // Legacy hook: RigAnimationSpecs.java:1319
@@ -754,19 +735,10 @@ public final class HerobrineVessels {
         reaper.completePendingDragonSummon();
     }
 
-    // Legacy hook: RigAnimationSpecs.java:1386
-    public static void consumeSledgehammerAction(Mob mob) {
-        if (mob instanceof SledgehammerHerobrineEntity sledgehammer
-                && sledgehammer.canUseSecondFormAction()) {
-            sledgehammer.consumeSecondFormAction();
-        }
-    }
-
     // Legacy hook: RigAnimationSpecs.java:1402
     public static void startSledgehammerWaves(Mob mob) {
         if (!(mob instanceof SledgehammerHerobrineEntity sledgehammer)) return;
         sledgehammer.playSound(HerobrineVesselsModSounds.SLEDGE_HAMMER.get(), 1.0F, 1.0F);
-        if (sledgehammer.canUseSecondFormAction()) sledgehammer.consumeSecondFormAction();
     }
 
     // Legacy hook: RigAnimationSpecs.java:1402
@@ -782,17 +754,11 @@ public final class HerobrineVessels {
     // Legacy hook: RigAnimationSpecs.java:1468
     public static void startSnakeAttack(Mob mob) {
         DemoniacVoltageReaverItem.tryStartSnakeAnimation(mob.getMainHandItem(), mob, false);
-        if (mob instanceof HerobrineMob herobrineMob) {
-            herobrineMob.consumeSecondFormAction();
-        }
     }
 
     // Legacy hook: RigAnimationSpecs.java:1478
     public static void startSnakeUltimate(Mob mob) {
         DemoniacVoltageReaverItem.tryStartSnakeAnimation(mob.getMainHandItem(), mob, true);
-        if (mob instanceof HerobrineMob herobrineMob) {
-            herobrineMob.consumeSecondFormAction();
-        }
     }
 
     // Legacy hook: RigAnimationSpecs.java:1510
@@ -995,7 +961,7 @@ public final class HerobrineVessels {
         if (aegisMainhand
                 && mob instanceof AegisHerobrineEntity aegisHerobrineEntity) {
             // State 1 spends one limited second-form action per successful block;
-            // state 2 deliberately shoots on every successful block without decrementing.
+            // Each successful empowered block consumes the finite awakened-weapon budget.
             aegisHerobrineEntity.fireSecondFormShieldShot();
         }
     }
@@ -1242,7 +1208,7 @@ public final class HerobrineVessels {
             else if (item instanceof ShadowObsidianWeaponItem) VanillaWeaponTooltipEvent.addCombatTooltip(tooltip, "tooltip.annoyinglib.vanilla_combat.shadow_obsidian_weapon.critical", "tooltip.annoyinglib.vanilla_combat.shadow_obsidian_weapon.right_click", "tooltip.annoyinglib.vanilla_combat.shadow_obsidian_weapon.special");
             else if (item instanceof ObsidianWeaponItem) VanillaWeaponTooltipEvent.addCombatTooltip(tooltip, "tooltip.annoyinglib.vanilla_combat.obsidian_weapon.critical", "tooltip.annoyinglib.vanilla_combat.obsidian_weapon.right_click", "tooltip.annoyinglib.vanilla_combat.obsidian_weapon.special");
             else if (item instanceof EnderGlaiveItem) VanillaWeaponTooltipEvent.addCombatTooltip(tooltip, "tooltip.annoyinglib.vanilla_combat.ender_glaive.right_click");
-            else if (item instanceof EnderSlayerScytheItem) VanillaWeaponTooltipEvent.addCombatTooltip(tooltip, "tooltip.annoyinglib.vanilla_combat.ender_slayer_scythe.special", "tooltip.annoyinglib.vanilla_combat.ender_slayer_scythe.left_click", "tooltip.annoyinglib.vanilla_combat.ender_slayer_scythe.right_click", "tooltip.annoyinglib.vanilla_combat.ender_slayer_scythe.lifetime");
+            else if (item instanceof EnderSlayerScytheItem) VanillaWeaponTooltipEvent.addCombatTooltip(tooltip, "tooltip.annoyinglib.vanilla_combat.ender_slayer_scythe.special", "tooltip.annoyinglib.vanilla_combat.ender_slayer_scythe.right_click", "tooltip.annoyinglib.vanilla_combat.ender_slayer_scythe.lifetime");
             else if (item instanceof DemoniacVoltageReaverItem) VanillaWeaponTooltipEvent.addCombatTooltip(tooltip, "tooltip.annoyinglib.vanilla_combat.demoniac_voltage_reaver.special", "tooltip.annoyinglib.vanilla_combat.demoniac_voltage_reaver.left_click", "tooltip.annoyinglib.vanilla_combat.demoniac_voltage_reaver.right_click");
             else if (item instanceof ObsidianSledgehammerItem) VanillaWeaponTooltipEvent.addCombatTooltip(tooltip, "tooltip.annoyinglib.vanilla_combat.obsidian_sledgehammer.right_click", "tooltip.annoyinglib.vanilla_combat.obsidian_sledgehammer.special");
             else if (item instanceof EnderAegisItem) VanillaWeaponTooltipEvent.addCombatTooltip(tooltip, "tooltip.annoyinglib.vanilla_combat.ender_aegis.block", "tooltip.annoyinglib.vanilla_combat.ender_aegis.full", "tooltip.annoyinglib.vanilla_combat.ender_aegis.second_form_block");
@@ -1261,13 +1227,6 @@ public final class HerobrineVessels {
 
         // Legacy hook: MinecraftAttackMixin.java:35
         public static void onClientAttack(Player player, CallbackInfoReturnable<Boolean> cir) {
-            if (player.getMainHandItem().getItem() instanceof EnderSlayerScytheItem && EnderSlayerScytheItem.isDragonActive(player.getMainHandItem())) {
-                AnnoyingLib.PACKET_HANDLER.sendToServer(new VanillaAttackKeyMessage());
-                VanillaWeaponAbilityUtil.swingOffHand(player);
-                cir.setReturnValue(false);
-                return;
-            }
-
             if (player.getMainHandItem().getItem() instanceof DemoniacVoltageReaverItem && DemoniacVoltageReaverItem.isVanillaAwakened(player.getMainHandItem(), player.level())) {
                 AnnoyingLib.PACKET_HANDLER.sendToServer(new VanillaAttackKeyMessage());
                 VanillaWeaponAbilityUtil.swingMainHand(player);

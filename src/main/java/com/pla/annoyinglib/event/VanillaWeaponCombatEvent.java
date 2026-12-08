@@ -10,7 +10,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.living.ShieldBlockEvent;
-import net.minecraftforge.event.entity.player.AttackEntityEvent;
 import net.minecraftforge.event.entity.player.CriticalHitEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -34,16 +33,6 @@ public final class VanillaWeaponCombatEvent {
             HerobrineVessels.onCriticalHit(stack, player);
         }
     }
-
-    @SubscribeEvent(priority = EventPriority.HIGHEST)
-    public static void onAttackEntity(AttackEntityEvent event) {
-        Player player = event.getEntity();
-        if (player.level().isClientSide() || !VanillaWeaponAbilityUtil.abilitiesEnabled()) return;
-        if (ModList.get().isLoaded("herobrine_vessels")) {
-            HerobrineVessels.onAttackEntity(event, player);
-        }
-    }
-
 
     @SubscribeEvent
     public static void onPlayerTick(TickEvent.PlayerTickEvent event) {

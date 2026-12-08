@@ -17,6 +17,8 @@ public final class RigCombatProfiles {
     private static final double ULTIMATE_CHANCE = 0.10D;
 
     public static RigLocomotionStyle getLocomotionStyle(Mob mob) {
+        if (mob instanceof RigCombatPolicy policy && policy.overrideRigLocomotion() != null)
+            return policy.overrideRigLocomotion();
         RigCombatProfile profile = getCombatProfile(mob);
 
         if (profile == null) {

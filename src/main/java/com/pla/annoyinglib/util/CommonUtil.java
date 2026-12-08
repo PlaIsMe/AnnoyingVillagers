@@ -81,9 +81,6 @@ public class CommonUtil {
                         .anyMatch(state -> state.is(BlockTags.FIRE) || state.getBlock() instanceof BaseFireBlock);
     }
 
-    public static void stunImmunity(Mob mob, int duration, int pAmplifier) {
-    }
-
     public static Vec3 getVanillaSwordOrBodyPosition(Entity entity) {
         return getVanillaSwordOrBodyPosition(entity, 1.0F);
     }
