@@ -40,6 +40,10 @@ import static com.pla.annoyinglib.rig.RigColliderPreset.*;
 import static com.pla.annoyinglib.rig.RigColliderPreset.BODY;
 
 public final class RigAnimationSpecs {
+    public static final int ELITE_PHASE_APPROACH_TICKS = 60;
+    public static final int ELITE_PHASE_SPEECH_TICKS = 276;
+    public static final int ELITE_PHASE_RECOVERY_TICKS = 16;
+    public static final int ELITE_PHASE_SCENE_TICKS = ELITE_PHASE_APPROACH_TICKS + ELITE_PHASE_SPEECH_TICKS + 10;
     public static final int HEROBRINE_GOD_SPEECH_TICKS = 549;
     public static final int HEROBRINE_GOD_SPEECH_RECOVERY_TICKS = 16;
     private static final Map<RigAnimationId, RigAnimationSpec> SPECS = new EnumMap<>(RigAnimationId.class);
@@ -1316,6 +1320,9 @@ public final class RigAnimationSpecs {
         put(RigAnimationSpec.nonDamaging(RigAnimationId.CREATIVE_FLY_BACKWARD, 80));
         put(RigAnimationSpec.nonDamaging(RigAnimationId.CREATIVE_FLY_FORWARD, 80));
         put(RigAnimationSpec.nonDamaging(RigAnimationId.HEROBRINE_GOD_TALKING, HEROBRINE_GOD_SPEECH_TICKS + HEROBRINE_GOD_SPEECH_RECOVERY_TICKS));
+        put(RigAnimationSpec.nonDamaging(RigAnimationId.ELITE_PHASE_WORLD, ELITE_PHASE_SCENE_TICKS));
+        put(RigAnimationSpec.nonDamaging(RigAnimationId.ELITE_PHASE_SPIRIT, ELITE_PHASE_SCENE_TICKS));
+        put(RigAnimationSpec.nonDamaging(RigAnimationId.ELITE_PHASE_SUPPORT, ELITE_PHASE_SCENE_TICKS));
         put(RigAnimationSpec.nonDamaging(RigAnimationId.GOD_IDLE, 53));
         put(RigAnimationSpec.nonDamaging(RigAnimationId.HEROBRINE_GOD_INIT, 20).withVerticalMotion());
         put(RigAnimationSpec.nonDamaging(RigAnimationId.HEROBRINE_GOD_SWING_HANDS, 53));

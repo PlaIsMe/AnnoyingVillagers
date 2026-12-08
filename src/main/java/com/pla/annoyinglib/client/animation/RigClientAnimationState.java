@@ -17,8 +17,30 @@ public final class RigClientAnimationState {
     private static final int DEFAULT_BLEND_IN_TICKS = 2;
     private static final int DEFAULT_BLEND_OUT_TICKS = 4;
     private static final Map<Integer, Active> ACTIVE_ANIMATIONS = new ConcurrentHashMap<>();
+    private static final ThreadLocal<LocalPose> LOCAL_POSE = new ThreadLocal<>();
+    private record LocalPose(Entity entity, Active active, float elapsed) {}
+
+    /** Render-only actor pose. Never inserts a fake network animation or changes a live entity. */
+    public static void withPose(Entity entity, RigAnimationId animation, float elapsedTicks, Runnable render) {
+        if (!Float.isFinite(elapsedTicks)) throw new IllegalArgumentException("Nonfinite scene clock");
+        LocalPose previous = LOCAL_POSE.get();
+        Active active = new Active(animation, entity.getUUID(), 0, RigAnimationSpecs.get(animation).durationTicks(), 0, 0, -1, -1);
+        LOCAL_POSE.set(new LocalPose(entity, active, Math.max(0, elapsedTicks)));
+        try { render.run(); }
+        finally { if (previous == null) LOCAL_POSE.remove(); else LOCAL_POSE.set(previous); }
+    }
 
     private RigClientAnimationState() {
+    }
+
+    /** Reconcile a persistent content-owned scene clock, including late entity tracking and reload. */
+    public static void synchronizeScene(Entity entity, RigAnimationId animation, int elapsedTicks) {
+        int start = entity.tickCount - Math.max(0, elapsedTicks);
+        Active old = ACTIVE_ANIMATIONS.get(entity.getId());
+        if (old != null && old.animationId() == animation && entity.getUUID().equals(old.entityUuid())
+                && old.startedAtTick() == start) return;
+        ACTIVE_ANIMATIONS.put(entity.getId(), new Active(animation, entity.getUUID(), start,
+                RigAnimationSpecs.get(animation).durationTicks(), DEFAULT_BLEND_IN_TICKS, 0, -1, -1));
     }
 
     public static void start(int entityId, RigAnimationId animationId, int durationTicks,
@@ -45,6 +67,8 @@ public final class RigClientAnimationState {
     }
 
     public static Active getActive(Entity entity, float ageInTicks) {
+        LocalPose local = LOCAL_POSE.get();
+        if (local != null && local.entity == entity) return local.active;
         Active active = ACTIVE_ANIMATIONS.get(entity.getId());
         if (active == null) {
             return null;
@@ -78,6 +102,8 @@ public final class RigClientAnimationState {
             return this.hasTrailWindow() && elapsedTicks >= this.trailStartTick && elapsedTicks < this.trailEndTickExclusive;
         }
         public float elapsedTicks(float ageInTicks) {
+            LocalPose local = LOCAL_POSE.get();
+            if (local != null && local.active == this) return local.elapsed;
             return Math.max(0.0F, ageInTicks - this.startedAtTick);
         }
 
@@ -87,6 +113,11 @@ public final class RigClientAnimationState {
 
         public float weight(float ageInTicks) {
             float elapsedTicks = this.elapsedTicks(ageInTicks);
+            if (animationId == RigAnimationId.ELITE_PHASE_WORLD || animationId == RigAnimationId.ELITE_PHASE_SPIRIT
+                    || animationId == RigAnimationId.ELITE_PHASE_SUPPORT) {
+                float entry = blendInTicks == 0 ? 1 : smoothStep(elapsedTicks / blendInTicks);
+                return entry; // Hold the authored pose until the scene releases AI and camera together.
+            }
             if (this.blendInTicks > 0 && elapsedTicks < this.blendInTicks) {
                 return smoothStep(elapsedTicks / this.blendInTicks);
             }

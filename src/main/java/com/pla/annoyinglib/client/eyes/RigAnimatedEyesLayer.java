@@ -34,6 +34,9 @@ public class RigAnimatedEyesLayer<T extends Mob> extends RenderLayer<T, ModelRig
         super(parent); this.profiles = profiles; this.animation = animation;
     }
 
+    /** Content can keep self-lit eyes untinted without suppressing damage feedback on the skin. */
+    protected int eyeOverlay(T entity, int skinOverlay) { return skinOverlay; }
+
     @Override public void render(PoseStack pose, MultiBufferSource buffers, int light, T entity,
                                  float swing, float amount, float partial, float age, float yaw, float pitch) {
         if (entity.isInvisible() || getParentModel().young || !getParentModel().getHead().visible) return;
@@ -49,12 +52,12 @@ public class RigAnimatedEyesLayer<T extends Mob> extends RenderLayer<T, ModelRig
         VertexConsumer lids = buffers.getBuffer(cutout);
         lids(pose, lids, profile.left(), expression.leftOpen(), expression.innerDrop(), true, light, overlay);
         lids(pose, lids, profile.right(), expression.rightOpen(), expression.innerDrop(), false, light, overlay);
-        // The additive eyes shader ignores the damage overlay. Full-bright cutout supports it.
-        RenderType eyeType = profile.emissive() && overlay == OverlayTexture.NO_OVERLAY ? RenderType.eyes(skin) : cutout;
+        int eyeOverlay = eyeOverlay(entity, overlay);
+        RenderType eyeType = profile.emissive() && eyeOverlay == OverlayTexture.NO_OVERLAY ? RenderType.eyes(skin) : cutout;
         VertexConsumer eyes = buffers.getBuffer(eyeType);
         int eyeLight = profile.emissive() ? LightTexture.FULL_BRIGHT : light;
-        eye(pose, eyes, profile.left(), expression.leftOpen(), expression.innerDrop(), true, eyeLight, overlay);
-        eye(pose, eyes, profile.right(), expression.rightOpen(), expression.innerDrop(), false, eyeLight, overlay);
+        eye(pose, eyes, profile.left(), expression.leftOpen(), expression.innerDrop(), true, eyeLight, eyeOverlay);
+        eye(pose, eyes, profile.right(), expression.rightOpen(), expression.innerDrop(), false, eyeLight, eyeOverlay);
         pose.popPose();
     }
 

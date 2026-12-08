@@ -28,10 +28,7 @@ class JournalIconButton extends Button {
         g.fill(x, y, x + width, y + height, lit ? 0xff453b4c : 0xe51b1e29);
         g.renderOutline(x, y, width, height, lit ? 0xffe7c78b : 0xff626071);
         if (symbol.isEmpty()) {
-            int w = Math.round(Math.min(width - 4, (height - 3) * 42 / 27) * 0.68f);
-            int h = w * 27 / 42;
-            RenderSystem.enableBlend();
-            g.blit(EMBLEM, x + (width - w) / 2, y + (height - h) / 2, w, h, 3, 21, 42, 27, 48, 48);
+            renderEmblem(g, x, y, width, height);
         } else if ("<".equals(symbol) || ">".equals(symbol)) {
             int direction = "<".equals(symbol) ? -1 : 1;
             int cx = x + width / 2, cy = y + height / 2;
@@ -46,5 +43,13 @@ class JournalIconButton extends Button {
         } else {
             g.drawCenteredString(Minecraft.getInstance().font, symbol, x + width / 2, y + (height - 8) / 2, 0xfff8db9a);
         }
+    }
+
+    static void renderEmblem(GuiGraphics graphics, int x, int y, int width, int height) {
+        int emblemWidth = Math.round(Math.min(width - 4, (height - 3) * 42 / 27) * 0.68f);
+        int emblemHeight = emblemWidth * 27 / 42;
+        RenderSystem.enableBlend();
+        graphics.blit(EMBLEM, x + (width - emblemWidth) / 2, y + (height - emblemHeight) / 2,
+                emblemWidth, emblemHeight, 3, 21, 42, 27, 48, 48);
     }
 }

@@ -17,16 +17,16 @@ public final class FactionJournalScreen extends Screen {
     private static final String SUPPORT = "https://ko-fi.com/pla_is_me";
     private static final int GOLD = 0xffedce96;
     private static final int TEXT = 0xffe1dce2;
-    private final Screen inventory;
+    private final Screen parent;
     private final List<Entry> entries = new ArrayList<>();
     private boolean guide;
     private int left, right, bodyTop, footerTop;
     private long copiedUntil;
     private Entry pointed;
 
-    public FactionJournalScreen(Screen inventory) {
+    public FactionJournalScreen(Screen parent) {
         super(label("title"));
-        this.inventory = inventory;
+        this.parent = parent;
     }
 
     static Component label(String key, Object... args) {
@@ -43,9 +43,11 @@ public final class FactionJournalScreen extends Screen {
         int footerBottom = height - 10;
         int textWidth = right - left - 24;
         int lines = 1;
-        for (String key : List.of("vessels.info", "factions.hint", "guide.hint",
-                "easy.info", "medium.info", "hard.info")) {
+        for (String key : List.of("vessels.info", "factions.hint", "guide.hint")) {
             lines = Math.max(lines, font.split(label(key), textWidth).size());
+        }
+        for (StagePreview stage : StagePreview.values()) {
+            lines = Math.max(lines, font.split(stageDescription(stage), textWidth).size());
         }
         lines = Math.max(lines, font.split(label("download", DOWNLOAD), textWidth).size());
         lines = Math.max(lines, font.split(label("support", SUPPORT), textWidth).size());
@@ -121,19 +123,30 @@ public final class FactionJournalScreen extends Screen {
             int x = left + i * gap + areaWidth * i / 3;
             int w = areaWidth * (i + 1) / 3 - areaWidth * i / 3;
             StagePreview stage = stages[i];
-            String key = stage.difficulty.id();
-            Entry entry = new Entry(x, cardY, w, h, label(key), label(key + ".info"), stage.accent, b -> {}) {
+            Entry entry = new Entry(x, cardY, w, h, JournalProgression.label(stage.difficulty),
+                    stageDescription(stage), stage.accent, b -> {}) {
                 @Override protected void renderWidget(GuiGraphics g, int mx, int my, float tick) {
                     boolean lit = pointed == this;
                     int y = getY(), bottom = y + getHeight();
                     g.renderOutline(x, y, w, getHeight(), lit ? accent : 0x7853505c);
-                    stage.render(g, x + 3, y + 3, w - 6, getHeight() - 24, tick);
+                    stage.render(g, x + 3, y + 18, w - 6, getHeight() - 39);
+                    if (JournalProgression.isCurrent(stage.difficulty)) {
+                        Component current = label("current");
+                        int center = x + w / 2;
+                        int halfWidth = Math.min((w - 2) / 2, (font.width(current) + 10) / 2);
+                        g.fill(center - halfWidth, y + 3, center + halfWidth, y + 15, 0xff237746);
+                        g.drawCenteredString(font, current, center, y + 5, 0xffffffff);
+                    }
                     g.fill(x + 1, bottom - 18, x + w - 1, bottom - 17, accent);
                     g.drawCenteredString(font, getMessage(), x + w / 2, bottom - 13, lit ? accent : TEXT);
                 }
             };
             entries.add(addRenderableWidget(entry));
         }
+    }
+
+    private static Component stageDescription(StagePreview stage) {
+        return label(stage.difficulty.id() + ".info", JournalProgression.label(stage.difficulty));
     }
 
     private static void image(GuiGraphics g, ResourceLocation texture, int x, int y, int width, int height) {
@@ -173,8 +186,8 @@ public final class FactionJournalScreen extends Screen {
         }
     }
 
-    @Override public void onClose() { minecraft.setScreen(inventory); }
-    @Override public boolean isPauseScreen() { return false; }
+    @Override public void onClose() { minecraft.setScreen(parent); }
+    @Override public boolean isPauseScreen() { return parent.isPauseScreen(); }
 
     private abstract static class Entry extends Button {
         final Component description;

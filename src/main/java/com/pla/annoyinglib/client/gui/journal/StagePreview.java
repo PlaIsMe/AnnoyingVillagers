@@ -1,9 +1,11 @@
 package com.pla.annoyinglib.client.gui.journal;
 
 import com.mojang.blaze3d.platform.Lighting;
+import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.pla.annoyinglib.clazz.Difficulty;
+import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.LightTexture;
@@ -23,9 +25,9 @@ import org.joml.Matrix4f;
 import org.joml.Quaternionf;
 
 enum StagePreview {
-    EASY(Difficulty.EASY, 0xffa1c784, 29, -39, 2.35f, 1.9f, 0),
-    MEDIUM(Difficulty.MEDIUM, 0xffce9ce5, 17, -31, 4.7f, 6.1f, 26),
-    HARD(Difficulty.HARD, 0xff7cd4c6, 30, -42, 6.2f, 4.2f, 12);
+    EASY(Difficulty.EASY, 0xff55ff55, 29, -39, 2.35f, 1.9f, 0),
+    MEDIUM(Difficulty.MEDIUM, 0xffffff55, 17, -31, 4.7f, 6.1f, 26),
+    HARD(Difficulty.HARD, 0xffff5555, 30, -42, 6.2f, 4.2f, 12);
 
     final Difficulty difficulty;
     final int accent;
@@ -54,8 +56,11 @@ enum StagePreview {
         }
     }
 
-    void render(GuiGraphics gui, int x, int y, int width, int height, float partialTick) {
+    void render(GuiGraphics gui, int x, int y, int width, int height) {
         if (width < 2 || height < 2) return;
+        long millis = Util.getMillis();
+        long ticks = millis / 50;
+        float partialTick = (millis % 50) / 50f;
         float scale = Math.min(width / viewWidth, height / viewHeight) * .92f;
         PoseStack pose = gui.pose();
         gui.enableScissor(x, y, x + width, y + height);
@@ -68,12 +73,21 @@ enum StagePreview {
             switch (this) {
                 case EASY -> chest(gui);
                 case MEDIUM -> netherGate(gui);
-                case HARD -> endGate(gui);
+                case HARD -> {
+                    // Keep the starfield moving while the singleplayer world is paused.
+                    float worldShaderTime = RenderSystem.getShaderGameTime();
+                    RenderSystem.setShaderGameTime(ticks, partialTick);
+                    try {
+                        endGate(gui);
+                        gui.flush();
+                    } finally {
+                        RenderSystem.setShaderGameTime(0, worldShaderTime * 24000f);
+                    }
+                }
             }
             gui.flush();
-            Minecraft client = Minecraft.getInstance();
-            if (motes.length > 0 && client.level != null) {
-                drawParticles(gui, client.level.getGameTime(), partialTick);
+            if (motes.length > 0) {
+                drawParticles(gui, ticks, partialTick);
                 gui.flush();
             }
         } finally {

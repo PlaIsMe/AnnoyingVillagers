@@ -83,6 +83,11 @@ public class ModelRig<T extends Mob> extends HumanoidModel<T> {
     private CoveredSpeechFace.Profile coveredSpeechProfile;
     private ElasticFaceMesh.Shape talkingFaceShape;
     private ModelPart talkingHeadShell;
+    private AnimationDefinition deathAnimation;
+
+    public void setDeathAnimation(AnimationDefinition animation) {
+        deathAnimation = animation;
+    }
 
     public void setTalkingFaceProfile(RigTalkingMouthLayer.Profile profile) {
         talkingFaceProfile = profile;
@@ -290,7 +295,10 @@ public class ModelRig<T extends Mob> extends HumanoidModel<T> {
             float partialTick = Math.max(0.0F, Math.min(1.0F, ageInTicks - entity.tickCount));
             float deathElapsedTicks = Math.max(0.0F, entity.deathTime - 1.0F + partialTick);
 
-            if (ModList.get().isLoaded("herobrine_vessels") && HerobrineVessels.Client.isInfectedCorpse(entity)) {
+            if (deathAnimation != null) {
+                this.head.resetPose();
+                this.applyAnimationFromStart(deathAnimation, deathElapsedTicks, 1.0F, 1.0F);
+            } else if (ModList.get().isLoaded("herobrine_vessels") && HerobrineVessels.Client.isInfectedCorpse(entity)) {
                 this.applyAnimationFromStart(LivingAnimations.LAYING_DEATH_DEAD, deathElapsedTicks, 1.0F, 1.0F);
             } else {
                 this.applyAnimationFromStart(LivingAnimations.DEATH, deathElapsedTicks, 1.0F, 1.0F);

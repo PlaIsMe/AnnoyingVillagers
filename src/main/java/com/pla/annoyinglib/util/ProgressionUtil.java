@@ -1,6 +1,8 @@
 package com.pla.annoyinglib.util;
 
+import com.pla.annoyinglib.AnnoyingLib;
 import com.pla.annoyinglib.clazz.Difficulty;
+import com.pla.annoyinglib.network.ClientboundProgression;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
@@ -8,6 +10,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.dimension.end.EndDragonFight;
+import net.minecraftforge.network.PacketDistributor;
 
 public final class ProgressionUtil {
     private ProgressionUtil() {
@@ -36,17 +39,34 @@ public final class ProgressionUtil {
     }
 
     public static boolean setDifficulty(MinecraftServer server, Difficulty difficulty) {
-        return ProgressionData.get(server).setDifficulty(difficulty);
+        ProgressionData data = ProgressionData.get(server);
+        Difficulty previous = data.getDifficulty();
+        boolean changed = data.setDifficulty(difficulty);
+        if (previous != difficulty) broadcastDifficulty(server, difficulty);
+        return changed;
     }
 
     public static void increaseDifficulty(MinecraftServer server, Difficulty difficulty) {
-        ProgressionData.get(server).increaseDifficulty(difficulty);
+        if (ProgressionData.get(server).increaseDifficulty(difficulty)) {
+            broadcastDifficulty(server, difficulty);
+        }
+    }
+
+    public static void sendDifficulty(ServerPlayer player) {
+        AnnoyingLib.PACKET_HANDLER.send(PacketDistributor.PLAYER.with(() -> player),
+                new ClientboundProgression(getDifficulty(player.server)));
+    }
+
+    private static void broadcastDifficulty(MinecraftServer server, Difficulty difficulty) {
+        ClientboundProgression message = new ClientboundProgression(difficulty);
+        for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+            AnnoyingLib.PACKET_HANDLER.send(PacketDistributor.PLAYER.with(() -> player), message);
+        }
     }
 
     private static void increaseHistoricalDifficulty(MinecraftServer server, Difficulty difficulty) {
-        ProgressionData data = ProgressionData.get(server);
-        if (!data.isManualDifficulty()) {
-            data.increaseDifficulty(difficulty);
+        if (!ProgressionData.get(server).isManualDifficulty()) {
+            increaseDifficulty(server, difficulty);
         }
     }
 

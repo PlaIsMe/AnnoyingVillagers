@@ -36,6 +36,7 @@ public final class ProgressionEvent {
     public static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
             ProgressionUtil.reconcileHistoricalProgression(player);
+            ProgressionUtil.sendDifficulty(player);
         }
     }
 

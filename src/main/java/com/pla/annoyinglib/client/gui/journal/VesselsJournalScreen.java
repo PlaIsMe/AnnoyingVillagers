@@ -1,5 +1,6 @@
 package com.pla.annoyinglib.client.gui.journal;
 
+import com.pla.annoyinglib.clazz.Difficulty;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
@@ -12,13 +13,14 @@ import java.util.List;
 
 final class VesselsJournalScreen extends Screen {
     private record Slide(ResourceLocation image, Component caption) {
-        Slide(String key) {
-            this(JournalFragment.texture("vessels/" + key), FactionJournalScreen.label("vessels." + key));
+        Slide(String key, Object... args) {
+            this(JournalFragment.texture("vessels/" + key), FactionJournalScreen.label("vessels." + key, args));
         }
     }
 
-    private static final List<Slide> SLIDES = List.of(new Slide("watcher"), new Slide("clone"), new Slide("ritual"),
-            new Slide("invasion"), new Slide("challenge"), new Slide("realm"));
+    private static final List<Slide> SLIDES = List.of(new Slide("watcher"),
+            new Slide("clone", JournalProgression.label(Difficulty.MEDIUM)), new Slide("ritual"),
+            new Slide("invasion", JournalProgression.label(Difficulty.HARD)), new Slide("challenge"), new Slide("realm"));
     private static final int GOLD = 0xffedce96;
     private final Screen journal;
     private int current, left, top, imageWidth, imageHeight, captionHeight;
@@ -109,5 +111,5 @@ final class VesselsJournalScreen extends Screen {
     }
 
     @Override public void onClose() { minecraft.setScreen(journal); }
-    @Override public boolean isPauseScreen() { return false; }
+    @Override public boolean isPauseScreen() { return journal.isPauseScreen(); }
 }

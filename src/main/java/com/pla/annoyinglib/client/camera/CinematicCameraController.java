@@ -41,12 +41,17 @@ public final class CinematicCameraController {
 
     /** A user skip releases input, but keeps the original scene clock until it expires. */
     private static void dismiss() {
+        if (current != null && current.path != null) current.path.dismissed();
         if (current != null && current.request.refocusable() && !current.selfTeleport
                 && !current.request.subjectUuid().equals(current.player.getUUID())) {
-            dismissed.put(current.request.subjectUuid(), current);
-            while (dismissed.size() > 16) dismissed.remove(dismissed.keySet().iterator().next());
+            remember(current);
         }
         cancel();
+    }
+
+    private static void remember(CinematicScreen scene) {
+        dismissed.put(scene.request.subjectUuid(), scene);
+        while (dismissed.size() > 16) dismissed.remove(dismissed.keySet().iterator().next());
     }
 
     private static boolean validResume(CinematicScreen scene) {
@@ -56,24 +61,26 @@ public final class CinematicCameraController {
                 || !scene.level.hasChunkAt(BlockPos.containing(scene.request.focus()))) return false;
         Entity subject = scene.resolveSubject();
         return subject == null ? !scene.sawSubject && scene.request.subjectId() < 0
-                : subject.isAlive() && subject.getUUID().equals(scene.request.subjectUuid());
+                : scene.validSubject(subject);
     }
 
     private static CinematicScreen aimedScene() {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || mc.level == null || mc.screen != null || mc.player.isSpectator()
+        if (mc.player == null || mc.level == null || mc.screen != null
                 || !mc.player.isAlive() || mc.player.hurtTime > 0) return null;
         CinematicScreen best = null;
-        double bestDot = .985;
+        double bestDot = -1;
         for (CinematicScreen scene : dismissed.values()) {
+            if (mc.player.isSpectator() && !scene.allowSpectator) continue;
             if (!validResume(scene)) continue;
             Entity entity = scene.resolveSubject();
             Vec3 target = entity == null ? scene.request.focus() : entity.getEyePosition();
             target = new Vec3(target.x, Math.max(target.y, scene.request.focus().y), target.z);
+            if (scene.path != null) target = scene.path.refocusTarget(scene.request, target);
             Vec3 eye = mc.player.getEyePosition(), delta = target.subtract(eye);
             if (delta.lengthSqr() > 64 * 64 || delta.lengthSqr() < .01) continue;
             double dot = mc.player.getViewVector(1).dot(delta.normalize());
-            if (dot <= bestDot) continue;
+            if (dot <= bestDot || dot < (scene.path == null ? .985 : scene.path.refocusMinimumDot())) continue;
             var hit = mc.level.clip(new ClipContext(eye, target, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, mc.player));
             if (hit.getType() != HitResult.Type.MISS && hit.getLocation().distanceToSqr(target) > 2.25) continue;
             best = scene; bestDot = dot;
@@ -101,10 +108,13 @@ public final class CinematicCameraController {
 
     @SubscribeEvent public static void refocusHint(RenderGuiEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.options.hideGui || aimedScene() == null) return;
-        event.getGuiGraphics().drawCenteredString(mc.font, Component.translatable("gui.annoyinglib.refocus_cinematic",
-                AnnoyingLibModKeyMappings.REFOCUS_CINEMATIC.getTranslatedKeyMessage()),
-                mc.getWindow().getGuiScaledWidth() / 2, mc.getWindow().getGuiScaledHeight() - 55, 0xD6CEE5);
+        CinematicScreen scene = aimedScene();
+        if (mc.options.hideGui || scene == null) return;
+        Component hint = Component.translatable("gui.annoyinglib.refocus_cinematic",
+                AnnoyingLibModKeyMappings.REFOCUS_CINEMATIC.getTranslatedKeyMessage());
+        int center = mc.getWindow().getGuiScaledWidth() / 2;
+        int y = mc.getWindow().getGuiScaledHeight() - 55;
+        event.getGuiGraphics().drawCenteredString(mc.font, hint, center, y, 0xD6CEE5);
     }
 
     public static boolean hasScene(UUID subject) {
@@ -125,6 +135,22 @@ public final class CinematicCameraController {
     public interface ShotPath {
         ShotFrame frame(ClientboundCinematicCamera request, long elapsedMillis);
 
+        /** A local 3D presentation can share lifecycle/refocus without moving the live world camera. */
+        default boolean localScene() { return false; }
+        /** Hybrid presentations may composite a local stage over an authored live-world camera. */
+        default boolean controlsWorldCamera() { return !localScene(); }
+        default boolean hidesViewer() { return false; }
+        default int returnTicks() { return 24; }
+        default double cameraFov(long elapsedMillis) { return 0; }
+        default double refocusMinimumDot() { return .985; }
+        default void dismissed() {}
+        default int elapsedTicksOnEntry(ClientboundCinematicCamera request) { return 0; }
+        default float letterboxFraction() { return .085F; }
+        default void renderScene(GuiGraphics graphics, long elapsedMillis, float partialTick, float weight) {}
+
+        default boolean acceptsDyingSubject(Entity subject) { return false; }
+        default Vec3 refocusTarget(ClientboundCinematicCamera request, Vec3 fallback) { return fallback; }
+
         /** Optional remaining scene length, including the return, when the subject first appears. */
         default int durationFromSubjectTicks(ClientboundCinematicCamera request) { return 0; }
     }
@@ -140,6 +166,38 @@ public final class CinematicCameraController {
 
     public static void startIncludingSpectators(ClientboundCinematicCamera message, @Nullable ShotPath path) {
         start(message, false, Vec3.ZERO, true, path);
+    }
+
+    /** Offers an event on its original clock. With autoStart=false, only eligible external scenes
+     * are retained for refocus; no screen, camera, voice or gameplay state is changed. */
+    public static boolean offer(ClientboundCinematicCamera message, boolean allowSpectator,
+                                @Nullable ShotPath path, boolean autoStart) {
+        if (autoStart) {
+            start(message, false, Vec3.ZERO, allowSpectator, path);
+            return active() && current.request == message;
+        }
+        Minecraft client = Minecraft.getInstance();
+        if (client.level == null || client.player == null
+                || !client.level.dimension().location().equals(message.dimension())
+                || !Double.isFinite(message.focus().x) || !Double.isFinite(message.focus().y)
+                || !Double.isFinite(message.focus().z) || !Float.isFinite(message.facingYaw())
+                || client.player.distanceToSqr(message.focus()) > 64 * 64
+                || !client.level.hasChunkAt(BlockPos.containing(message.focus()))
+                || !client.player.isAlive() || !allowSpectator && client.player.isSpectator()) return false;
+        if (!message.refocusable() || message.subjectUuid().equals(client.player.getUUID())) return true;
+        CinematicScreen scene = new CinematicScreen(message, false, Vec3.ZERO, allowSpectator, path);
+        Entity subject = scene.resolveSubject();
+        if (subject != null) {
+            if (!scene.validSubject(subject)) return false;
+            scene.sawSubject = true;
+            scene.trackedSubject = subject;
+            if (path != null) {
+                int remaining = path.durationFromSubjectTicks(message);
+                if (remaining > 0) scene.duration = Math.min(scene.duration, remaining * 50L);
+            }
+        }
+        remember(scene);
+        return true;
     }
 
     /** Two local shots across a player teleport. A skipped departure also skips the arrival. */
@@ -193,7 +251,7 @@ public final class CinematicCameraController {
 
     @Nullable
     public static CameraPose camera(Vec3 vanillaPosition, float vanillaYaw, float vanillaPitch) {
-        return active() ? current.cameraPose(vanillaPosition, vanillaYaw, vanillaPitch) : null;
+        return active() && current.controlsWorldCamera() ? current.cameraPose(vanillaPosition, vanillaYaw, vanillaPitch) : null;
     }
 
     @SubscribeEvent
@@ -206,20 +264,27 @@ public final class CinematicCameraController {
     public static void hand(RenderHandEvent event) { if (active()) event.setCanceled(true); }
 
     @SubscribeEvent
+    public static void viewer(net.minecraftforge.client.event.RenderPlayerEvent.Pre event) {
+        if (active() && current.path != null && current.path.hidesViewer()
+                && event.getEntity() == Minecraft.getInstance().player) event.setCanceled(true);
+    }
+
+    @SubscribeEvent
     public static void outline(RenderHighlightEvent.Block event) { if (active()) event.setCanceled(true); }
 
     @SubscribeEvent
     public static void fov(ViewportEvent.ComputeFov event) {
-        if (active() && event.usedConfiguredFov()) {
+        if (active() && current.controlsWorldCamera() && event.usedConfiguredFov()) {
             var framing = current.framing();
-            double target = framing != null && framing.fov() > 0 ? framing.fov() : event.getFOV() * .78D;
+            double custom = current.path == null ? 0 : current.path.cameraFov(current.elapsed());
+            double target = custom > 0 ? custom : framing != null && framing.fov() > 0 ? framing.fov() : event.getFOV() * .78D;
             event.setFOV(Mth.lerp(current.weight(), event.getFOV(), target));
         }
     }
 
     @SubscribeEvent
     public static void cameraAngles(ViewportEvent.ComputeCameraAngles event) {
-        if (active()) {
+        if (active() && current.controlsWorldCamera()) {
             var framing = current.framing();
             if (framing != null) event.setRoll(Mth.lerp(current.weight(), event.getRoll(), framing.roll()));
         }
@@ -255,7 +320,7 @@ public final class CinematicCameraController {
             this.path = path;
             Minecraft client = Minecraft.getInstance();
             level = client.level;
-            startedTick = level.getGameTime();
+            startedTick = level.getGameTime() - (path == null ? 0 : Math.max(0, path.elapsedTicksOnEntry(request)));
             player = client.player;
             var camera = client.gameRenderer.getMainCamera();
             Vec3 start = camera.getPosition().add(cameraOffset);
@@ -273,14 +338,23 @@ public final class CinematicCameraController {
                     + Minecraft.getInstance().getFrameTime()) * 50.0D));
         }
 
-        private float entering() { return approach == 0 ? 1.0F : smooth((Util.getMillis() - entered) / (double) approach); }
+        private float entering() { return localScene() || approach == 0 ? 1.0F : smooth((Util.getMillis() - entered) / (double) approach); }
 
-        private float returning() { return smooth((elapsed() - duration + Math.min(1200, duration * 0.24D)) / Math.min(1200, duration * 0.24D)); }
+        private float returning() {
+            double span = Math.min(path == null ? 1200 : Math.max(0, path.returnTicks()) * 50D, duration * .24D);
+            return span == 0 ? 0 : smooth((elapsed() - duration + span) / span);
+        }
 
         private float weight() { return entering() * (1.0F - returning()); }
+        private boolean localScene() { return path != null && path.localScene(); }
+        private boolean controlsWorldCamera() { return path == null || path.controlsWorldCamera(); }
 
         @Override
         public void tick() {
+            if (player.hurtTime > 0 && request.refocusable()) {
+                dismiss();
+                return;
+            }
             if (Minecraft.getInstance().level != level || Minecraft.getInstance().player != player
                     || !player.isAlive() || !allowSpectator && player.isSpectator() || player.hurtTime > 0
                     || player.distanceToSqr(request.focus()) > 72 * 72
@@ -293,13 +367,18 @@ public final class CinematicCameraController {
             Entity subject = resolveSubject();
             trackedSubject = subject;
             if (subject != null) {
-                if (!request.subjectUuid().equals(subject.getUUID()) || !subject.isAlive()) { cancel(); return; }
+                if (!validSubject(subject)) { cancel(); return; }
                 if (!sawSubject && path != null) {
                     int remaining = path.durationFromSubjectTicks(request);
                     if (remaining > 0) duration = Math.min(duration, elapsed() + remaining * 50L);
                 }
                 sawSubject = true;
             } else if (sawSubject || request.subjectId() >= 0 && elapsed() > Math.max(1500L, approach + 1500L)) cancel();
+        }
+
+        private boolean validSubject(Entity subject) {
+            return subject.getUUID().equals(request.subjectUuid()) && !subject.isRemoved()
+                    && (subject.isAlive() || path != null && path.acceptsDyingSubject(subject));
         }
 
         private Entity trackedSubject;
@@ -404,7 +483,8 @@ public final class CinematicCameraController {
         @Override public boolean isPauseScreen() { return false; }
 
         @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-            int bar = Math.round(height * 0.085F * weight());
+            if (path != null) path.renderScene(graphics, elapsed(), partialTick, weight());
+            int bar = Math.round(height * (path == null ? .085F : path.letterboxFraction()) * weight());
             graphics.fill(0, 0, width, bar, 0xFF08070D);
             graphics.fill(0, height - bar, width, height, 0xFF08070D);
             graphics.drawCenteredString(font, Component.translatable("screen.annoyinglib.cinematic.controls"),

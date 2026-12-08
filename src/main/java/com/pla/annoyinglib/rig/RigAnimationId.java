@@ -392,7 +392,10 @@ public enum RigAnimationId {
     HEROBRINE_GOD_DROP_BLACK_HOLE,
     GOD_STRANGE_ABILITY,
     BEING_STRANGE,
-    HEROBRINE_GOD_TALKING;
+    HEROBRINE_GOD_TALKING,
+    ELITE_PHASE_WORLD,
+    ELITE_PHASE_SPIRIT,
+    ELITE_PHASE_SUPPORT;
 
     private static final RigAnimationId[] VALUES = values();
 

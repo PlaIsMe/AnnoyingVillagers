@@ -1,4 +1,5 @@
 package com.pla.annoyinglib;
+import com.pla.annoyinglib.loot.EndCityTotemLootModifier;
 import com.pla.annoyinglib.init.AnnoyingLibModSounds;
 import com.pla.annoyinglib.init.AnnoyingLibModEntities;
 import com.pla.annoyinglib.init.AnnoyingLibModItems;
@@ -47,12 +48,13 @@ public class AnnoyingLib {
     public static final Logger LOGGER = LogManager.getLogger(AnnoyingLib.class);
     public static final String MODID = "annoyinglib";
     public static final SimpleChannel PACKET_HANDLER = NetworkRegistry
-            .newSimpleChannel(ResourceLocation.fromNamespaceAndPath(AnnoyingLib.MODID, "main"), () -> "15", "15"::equals, "15"::equals);
+            .newSimpleChannel(ResourceLocation.fromNamespaceAndPath(AnnoyingLib.MODID, "main"), () -> "18", "18"::equals, "18"::equals);
     private static int messageID = 0;
 
     public AnnoyingLib(FMLJavaModLoadingContext context) {
         IEventBus modEventBus = context.getModEventBus();
         modEventBus.addListener(this::commonSetup);
+        EndCityTotemLootModifier.REGISTRY.register(modEventBus);
         StructureWorldgen.register(modEventBus);
 
         AnnoyingLibModBlocks.REGISTRY.register(modEventBus);
@@ -151,6 +153,9 @@ public class AnnoyingLib {
                     ClientboundGroundFracture::decode,
                     ClientboundGroundFracture::handle
             );
+            AnnoyingLib.PACKET_HANDLER.registerMessage(AnnoyingLib.messageID++, ClientboundProgression.class,
+                    ClientboundProgression::encode, ClientboundProgression::decode,
+                    ClientboundProgression::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
 
         }
     }

@@ -1,5 +1,7 @@
 package com.pla.annoyinglib.client.animation;
 
+import com.pla.annoyinglib.client.animation.rig_animation.living.ElitePhaseAnimations;
+
 import com.pla.annoyinglib.client.animation.rig_animation.axe.*;
 import com.pla.annoyinglib.client.animation.rig_animation.basic_attack.BasicAttackAnimations1;
 import com.pla.annoyinglib.client.animation.rig_animation.basic_attack.BasicAttackAnimations2;
@@ -379,6 +381,9 @@ public final class RigAnimationResolver {
             case CREATIVE_FLY_BACKWARD -> NullAnimations1.NULL_WALK;
             case CREATIVE_FLY_FORWARD -> NullAnimations1.NULL_RUN;
             case HEROBRINE_GOD_TALKING -> HerobrineGodAnimations.HEROBRINE_GOD_TALKING;
+            case ELITE_PHASE_WORLD -> ElitePhaseAnimations.WORLD;
+            case ELITE_PHASE_SPIRIT -> ElitePhaseAnimations.SPIRIT;
+            case ELITE_PHASE_SUPPORT -> ElitePhaseAnimations.SUPPORT;
             case GOD_IDLE -> HerobrineGodAnimations.GOD_IDLE;
             case HEROBRINE_GOD_INIT -> HerobrineGodAnimations.HEROBRINE_GOD_INIT;
             case HEROBRINE_GOD_SWING_HANDS -> HerobrineGodAnimations.HEROBRINE_GOD_SWING_HANDS;
