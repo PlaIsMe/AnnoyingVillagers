@@ -225,6 +225,8 @@ public final class RigAnimationResolver {
             case POINT_LEFT_HAND_TOWARD -> LivingAnimations.POINT_LEFT_HAND_TOWARD;
             case POINT_LEFT_HAND_MIDDLE -> LivingAnimations.POINT_LEFT_HAND_MIDDLE;
             case POINT_LEFT_HAND_UP -> LivingAnimations.POINT_LEFT_HAND_UP;
+            case CAST_BACK -> LivingAnimations.CAST_BACK;
+            case CAST_TOP -> LivingAnimations.CAST_TOP;
             case DIG_MAINHAND -> LivingAnimations.DIG_MAINHAND;
             case USE_MAINHAND -> LivingAnimations.USE_MAINHAND;
 
@@ -384,6 +386,7 @@ public final class RigAnimationResolver {
             case ELITE_PHASE_WORLD -> ElitePhaseAnimations.WORLD;
             case ELITE_PHASE_SPIRIT -> ElitePhaseAnimations.SPIRIT;
             case ELITE_PHASE_SUPPORT -> ElitePhaseAnimations.SUPPORT;
+            case WARDEN_CONSUMED_ELITE -> WardenEatingAnimations.VICTIM;
             case GOD_IDLE -> HerobrineGodAnimations.GOD_IDLE;
             case HEROBRINE_GOD_INIT -> HerobrineGodAnimations.HEROBRINE_GOD_INIT;
             case HEROBRINE_GOD_SWING_HANDS -> HerobrineGodAnimations.HEROBRINE_GOD_SWING_HANDS;

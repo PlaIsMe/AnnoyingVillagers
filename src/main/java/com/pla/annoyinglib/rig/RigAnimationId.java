@@ -395,7 +395,10 @@ public enum RigAnimationId {
     HEROBRINE_GOD_TALKING,
     ELITE_PHASE_WORLD,
     ELITE_PHASE_SPIRIT,
-    ELITE_PHASE_SUPPORT;
+    ELITE_PHASE_SUPPORT,
+    WARDEN_CONSUMED_ELITE,
+    CAST_BACK,
+    CAST_TOP;
 
     private static final RigAnimationId[] VALUES = values();
 

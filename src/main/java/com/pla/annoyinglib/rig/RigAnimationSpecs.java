@@ -698,6 +698,8 @@ public final class RigAnimationSpecs {
                     }
                 })));
         put(RigAnimationSpec.nonDamaging(RigAnimationId.POINT_LEFT_HAND_UP, 10, RigAnimationPlaybackType.LEFT_HAND));
+        put(RigAnimationSpec.nonDamaging(RigAnimationId.CAST_BACK, 100, RigAnimationPlaybackType.UPPER_BODY));
+        put(RigAnimationSpec.nonDamaging(RigAnimationId.CAST_TOP, 100, RigAnimationPlaybackType.BOTH_HAND));
 
         put(RigAnimationSpec.nonDamaging(RigAnimationId.HOOK_GUN, 23));
         put(RigAnimationSpec.nonDamaging(RigAnimationId.LEFT_HAND_HOOK, 20, RigAnimationPlaybackType.LEFT_HAND));
@@ -1312,6 +1314,7 @@ public final class RigAnimationSpecs {
         put(RigAnimationSpec.nonDamaging(RigAnimationId.ELITE_PHASE_WORLD, ELITE_PHASE_SCENE_TICKS));
         put(RigAnimationSpec.nonDamaging(RigAnimationId.ELITE_PHASE_SPIRIT, ELITE_PHASE_SCENE_TICKS));
         put(RigAnimationSpec.nonDamaging(RigAnimationId.ELITE_PHASE_SUPPORT, ELITE_PHASE_SCENE_TICKS));
+        put(RigAnimationSpec.nonDamaging(RigAnimationId.WARDEN_CONSUMED_ELITE, 208));
         put(RigAnimationSpec.nonDamaging(RigAnimationId.GOD_IDLE, 53));
         put(RigAnimationSpec.nonDamaging(RigAnimationId.HEROBRINE_GOD_INIT, 20).withVerticalMotion());
         put(RigAnimationSpec.nonDamaging(RigAnimationId.HEROBRINE_GOD_SWING_HANDS, 53));

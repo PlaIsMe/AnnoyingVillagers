@@ -1248,6 +1248,295 @@ public class LivingAnimations {
 			))
 			.build();
 
+	public static final AnimationDefinition CAST_BACK = AnimationDefinition.Builder.withLength(5.0F)
+		.addAnimation("body", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+			new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(0.35F, KeyframeAnimations.degreeVec(-13.996F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(1.0F, KeyframeAnimations.degreeVec(-28.434F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(5.0F, KeyframeAnimations.degreeVec(-28.434F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR)
+		))
+		.addAnimation("body", new AnimationChannel(AnimationChannel.Targets.POSITION,
+			new Keyframe(0.0F, KeyframeAnimations.posVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(0.35F, KeyframeAnimations.posVec(0.0F, -0.187F, 1.493F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(0.65F, KeyframeAnimations.posVec(0.0F, -0.452F, 2.304F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(1.0F, KeyframeAnimations.posVec(0.0F, -0.752F, 2.939F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(5.0F, KeyframeAnimations.posVec(0.0F, -0.752F, 2.939F), AnimationChannel.Interpolations.LINEAR)
+		))
+		.addAnimation("head", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+			new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(0.35F, KeyframeAnimations.degreeVec(-13.996F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(1.0F, KeyframeAnimations.degreeVec(-28.434F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(5.0F, KeyframeAnimations.degreeVec(-28.434F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR)
+		))
+		.addAnimation("head", new AnimationChannel(AnimationChannel.Targets.POSITION,
+			new Keyframe(0.0F, KeyframeAnimations.posVec(0.0F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(0.35F, KeyframeAnimations.posVec(0.0F, -0.187F, 1.493F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(0.65F, KeyframeAnimations.posVec(0.0F, -0.452F, 2.304F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(1.0F, KeyframeAnimations.posVec(0.0F, -0.752F, 2.939F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(5.0F, KeyframeAnimations.posVec(0.0F, -0.752F, 2.939F), AnimationChannel.Interpolations.LINEAR)
+		))
+		.addAnimation("right_arm", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+			new Keyframe(0.0F, KeyframeAnimations.degreeVec(-21.524F, 11.57F, 15.215F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(0.35F, KeyframeAnimations.degreeVec(-25.55F, 19.233F, 20.638F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(0.65F, KeyframeAnimations.degreeVec(-12.441F, 41.471F, 19.566F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(1.0F, KeyframeAnimations.degreeVec(15.486F, 54.179F, 40.932F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(1.1F, KeyframeAnimations.degreeVec(14.677F, 50.59F, 39.911F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(1.2F, KeyframeAnimations.degreeVec(15.281F, 53.341F, 40.678F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(1.65F, KeyframeAnimations.degreeVec(15.435F, 53.973F, 40.869F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(1.75F, KeyframeAnimations.degreeVec(14.651F, 50.459F, 39.877F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(1.9F, KeyframeAnimations.degreeVec(15.392F, 53.8F, 40.816F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(2.0F, KeyframeAnimations.degreeVec(14.531F, 49.853F, 39.722F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(2.1F, KeyframeAnimations.degreeVec(15.302F, 53.427F, 40.704F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(2.25F, KeyframeAnimations.degreeVec(14.558F, 49.99F, 39.756F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(2.35F, KeyframeAnimations.degreeVec(15.422F, 53.924F, 40.854F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(2.5F, KeyframeAnimations.degreeVec(14.726F, 50.83F, 39.975F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(2.65F, KeyframeAnimations.degreeVec(14.833F, 51.344F, 40.112F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(2.9F, KeyframeAnimations.degreeVec(14.707F, 50.738F, 39.95F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(3.0F, KeyframeAnimations.degreeVec(15.315F, 53.481F, 40.72F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(3.15F, KeyframeAnimations.degreeVec(14.679F, 50.6F, 39.914F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(3.25F, KeyframeAnimations.degreeVec(15.559F, 54.466F, 41.021F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(3.4F, KeyframeAnimations.degreeVec(14.757F, 50.979F, 40.014F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(3.5F, KeyframeAnimations.degreeVec(15.634F, 54.759F, 41.114F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(3.6F, KeyframeAnimations.degreeVec(14.727F, 50.832F, 39.975F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(3.75F, KeyframeAnimations.degreeVec(15.507F, 54.262F, 40.958F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(3.85F, KeyframeAnimations.degreeVec(14.677F, 50.586F, 39.91F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(3.95F, KeyframeAnimations.degreeVec(15.277F, 53.322F, 40.673F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(4.4F, KeyframeAnimations.degreeVec(15.432F, 53.961F, 40.865F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(4.5F, KeyframeAnimations.degreeVec(14.669F, 50.549F, 39.901F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(4.65F, KeyframeAnimations.degreeVec(15.402F, 53.838F, 40.828F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(4.75F, KeyframeAnimations.degreeVec(14.536F, 49.88F, 39.728F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(4.85F, KeyframeAnimations.degreeVec(15.286F, 53.359F, 40.684F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(5.0F, KeyframeAnimations.degreeVec(14.549F, 49.945F, 39.745F), AnimationChannel.Interpolations.LINEAR)
+		))
+		.addAnimation("right_arm", new AnimationChannel(AnimationChannel.Targets.POSITION,
+			new Keyframe(0.0F, KeyframeAnimations.posVec(-0.147F, -0.227F, -0.309F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(0.35F, KeyframeAnimations.posVec(-0.248F, -0.412F, 0.629F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(1.0F, KeyframeAnimations.posVec(-0.685F, -0.889F, 1.359F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(5.0F, KeyframeAnimations.posVec(-0.634F, -0.916F, 1.407F), AnimationChannel.Interpolations.LINEAR)
+		))
+		.addAnimation("right_hand", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+			new Keyframe(0.0F, KeyframeAnimations.degreeVec(-49.12F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(0.35F, KeyframeAnimations.degreeVec(-29.907F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(0.65F, KeyframeAnimations.degreeVec(-26.093F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(1.0F, KeyframeAnimations.degreeVec(-17.339F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(5.0F, KeyframeAnimations.degreeVec(-17.339F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR)
+		))
+		.addAnimation("right_hand", new AnimationChannel(AnimationChannel.Targets.POSITION,
+			new Keyframe(0.0F, KeyframeAnimations.posVec(0.0F, -0.185F, 0.375F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(1.0F, KeyframeAnimations.posVec(0.0F, -0.027F, 0.149F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(5.0F, KeyframeAnimations.posVec(0.0F, -0.027F, 0.149F), AnimationChannel.Interpolations.LINEAR)
+		))
+		.addAnimation("right_tool", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+			new Keyframe(0.0F, KeyframeAnimations.degreeVec(2.74F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR)
+		))
+		.addAnimation("right_tool", new AnimationChannel(AnimationChannel.Targets.POSITION,
+			new Keyframe(0.0F, KeyframeAnimations.posVec(0.0F, 0.048F, 0.514F), AnimationChannel.Interpolations.LINEAR)
+		))
+		.addAnimation("left_arm", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+			new Keyframe(0.0F, KeyframeAnimations.degreeVec(-21.524F, -11.57F, -15.215F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(0.35F, KeyframeAnimations.degreeVec(-25.55F, -19.233F, -20.638F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(0.65F, KeyframeAnimations.degreeVec(-12.441F, -41.471F, -19.566F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(1.0F, KeyframeAnimations.degreeVec(16.273F, -57.045F, -41.886F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(1.1F, KeyframeAnimations.degreeVec(15.003F, -52.129F, -40.329F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(1.25F, KeyframeAnimations.degreeVec(15.829F, -55.493F, -41.352F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(1.35F, KeyframeAnimations.degreeVec(15.1F, -52.564F, -40.452F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(1.4F, KeyframeAnimations.degreeVec(16.039F, -56.248F, -41.606F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(1.55F, KeyframeAnimations.degreeVec(15.193F, -52.966F, -40.568F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(1.65F, KeyframeAnimations.degreeVec(16.183F, -56.745F, -41.779F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(1.75F, KeyframeAnimations.degreeVec(14.968F, -51.97F, -40.284F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(1.9F, KeyframeAnimations.degreeVec(16.122F, -56.535F, -41.705F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(2.0F, KeyframeAnimations.degreeVec(14.784F, -51.113F, -40.05F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(2.1F, KeyframeAnimations.degreeVec(15.982F, -56.046F, -41.537F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(2.25F, KeyframeAnimations.degreeVec(14.825F, -51.308F, -40.102F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(2.35F, KeyframeAnimations.degreeVec(16.168F, -56.693F, -41.76F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(2.5F, KeyframeAnimations.degreeVec(15.084F, -52.491F, -40.431F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(2.6F, KeyframeAnimations.degreeVec(16.154F, -56.644F, -41.743F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(2.7F, KeyframeAnimations.degreeVec(15.182F, -52.921F, -40.555F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(2.85F, KeyframeAnimations.degreeVec(15.947F, -55.921F, -41.494F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(2.9F, KeyframeAnimations.degreeVec(15.047F, -52.327F, -40.384F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(3.0F, KeyframeAnimations.degreeVec(16.002F, -56.118F, -41.562F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(3.15F, KeyframeAnimations.degreeVec(15.008F, -52.152F, -40.335F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(3.25F, KeyframeAnimations.degreeVec(16.388F, -57.423F, -42.022F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(3.4F, KeyframeAnimations.degreeVec(15.131F, -52.699F, -40.49F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(3.5F, KeyframeAnimations.degreeVec(16.508F, -57.805F, -42.164F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(3.6F, KeyframeAnimations.degreeVec(15.083F, -52.489F, -40.43F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(3.75F, KeyframeAnimations.degreeVec(16.306F, -57.154F, -41.925F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(3.85F, KeyframeAnimations.degreeVec(15.002F, -52.126F, -40.328F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(4.0F, KeyframeAnimations.degreeVec(15.875F, -55.662F, -41.408F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(4.1F, KeyframeAnimations.degreeVec(15.084F, -52.494F, -40.432F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(4.15F, KeyframeAnimations.degreeVec(16.017F, -56.169F, -41.579F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(4.3F, KeyframeAnimations.degreeVec(15.189F, -52.948F, -40.563F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(4.4F, KeyframeAnimations.degreeVec(16.178F, -56.727F, -41.773F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(4.5F, KeyframeAnimations.degreeVec(14.996F, -52.097F, -40.32F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(4.65F, KeyframeAnimations.degreeVec(16.136F, -56.584F, -41.723F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(4.75F, KeyframeAnimations.degreeVec(14.792F, -51.151F, -40.06F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(4.85F, KeyframeAnimations.degreeVec(15.956F, -55.955F, -41.506F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(5.0F, KeyframeAnimations.degreeVec(14.812F, -51.244F, -40.085F), AnimationChannel.Interpolations.LINEAR)
+		))
+		.addAnimation("left_arm", new AnimationChannel(AnimationChannel.Targets.POSITION,
+			new Keyframe(0.0F, KeyframeAnimations.posVec(0.147F, -0.227F, -0.309F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(0.35F, KeyframeAnimations.posVec(0.248F, -0.412F, 0.629F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(1.0F, KeyframeAnimations.posVec(0.721F, -0.87F, 1.329F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(1.75F, KeyframeAnimations.posVec(0.658F, -0.903F, 1.383F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(1.9F, KeyframeAnimations.posVec(0.715F, -0.873F, 1.334F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(2.0F, KeyframeAnimations.posVec(0.648F, -0.909F, 1.393F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(2.1F, KeyframeAnimations.posVec(0.709F, -0.877F, 1.339F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(2.25F, KeyframeAnimations.posVec(0.65F, -0.908F, 1.391F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(3.25F, KeyframeAnimations.posVec(0.726F, -0.867F, 1.325F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(3.4F, KeyframeAnimations.posVec(0.667F, -0.899F, 1.375F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(3.5F, KeyframeAnimations.posVec(0.731F, -0.864F, 1.321F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(3.6F, KeyframeAnimations.posVec(0.664F, -0.9F, 1.377F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(3.75F, KeyframeAnimations.posVec(0.723F, -0.869F, 1.328F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(4.5F, KeyframeAnimations.posVec(0.66F, -0.903F, 1.382F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(4.65F, KeyframeAnimations.posVec(0.716F, -0.873F, 1.333F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(4.75F, KeyframeAnimations.posVec(0.648F, -0.909F, 1.393F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(4.85F, KeyframeAnimations.posVec(0.707F, -0.877F, 1.34F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(5.0F, KeyframeAnimations.posVec(0.649F, -0.908F, 1.392F), AnimationChannel.Interpolations.LINEAR)
+		))
+		.addAnimation("left_hand", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+			new Keyframe(0.0F, KeyframeAnimations.degreeVec(-49.12F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(0.35F, KeyframeAnimations.degreeVec(-29.906F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(0.65F, KeyframeAnimations.degreeVec(-26.092F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(1.0F, KeyframeAnimations.degreeVec(-17.338F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(5.0F, KeyframeAnimations.degreeVec(-17.338F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR)
+		))
+		.addAnimation("left_hand", new AnimationChannel(AnimationChannel.Targets.POSITION,
+			new Keyframe(0.0F, KeyframeAnimations.posVec(0.0F, -0.185F, 0.375F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(1.0F, KeyframeAnimations.posVec(0.0F, -0.027F, 0.149F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(5.0F, KeyframeAnimations.posVec(0.0F, -0.027F, 0.149F), AnimationChannel.Interpolations.LINEAR)
+		))
+		.addAnimation("left_tool", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+			new Keyframe(0.0F, KeyframeAnimations.degreeVec(2.74F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR)
+		))
+		.addAnimation("left_tool", new AnimationChannel(AnimationChannel.Targets.POSITION,
+			new Keyframe(0.0F, KeyframeAnimations.posVec(0.0F, 0.048F, 0.514F), AnimationChannel.Interpolations.LINEAR)
+		))
+		.build();
+
+	public static final AnimationDefinition CAST_TOP = AnimationDefinition.Builder.withLength(5.0F)
+		.addAnimation("right_arm", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+			new Keyframe(0.0F, KeyframeAnimations.degreeVec(-13.189F, 51.473F, -0.106F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(0.2F, KeyframeAnimations.degreeVec(-14.042F, 54.746F, 5.024F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(0.85F, KeyframeAnimations.degreeVec(-29.021F, 70.2F, 33.122F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(1.15F, KeyframeAnimations.degreeVec(-47.323F, 75.827F, 34.964F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(1.2F, KeyframeAnimations.degreeVec(-58.936F, 76.777F, 25.703F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(1.35F, KeyframeAnimations.degreeVec(-105.117F, 74.579F, -14.892F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(1.5F, KeyframeAnimations.degreeVec(-131.302F, 66.983F, -35.415F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(1.7F, KeyframeAnimations.degreeVec(-148.607F, 54.363F, -44.871F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(1.85F, KeyframeAnimations.degreeVec(-156.872F, 44.386F, -46.871F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(2.3F, KeyframeAnimations.degreeVec(-175.68F, 14.507F, -43.252F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(2.4F, KeyframeAnimations.degreeVec(-171.422F, 9.665F, -41.862F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(2.5F, KeyframeAnimations.degreeVec(-176.726F, 12.168F, -42.561F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(2.6F, KeyframeAnimations.degreeVec(-171.589F, 9.676F, -41.877F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(2.65F, KeyframeAnimations.degreeVec(-175.013F, 11.288F, -42.303F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(2.75F, KeyframeAnimations.degreeVec(-171.109F, 9.38F, -41.822F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(3.0F, KeyframeAnimations.degreeVec(-174.455F, 10.87F, -42.215F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(3.4F, KeyframeAnimations.degreeVec(-174.421F, 10.876F, -42.212F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(3.5F, KeyframeAnimations.degreeVec(-171.528F, 9.545F, -41.865F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(3.6F, KeyframeAnimations.degreeVec(-174.773F, 11.13F, -42.266F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(3.65F, KeyframeAnimations.degreeVec(-171.765F, 9.723F, -41.895F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(3.75F, KeyframeAnimations.degreeVec(-176.464F, 12.004F, -42.517F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(3.85F, KeyframeAnimations.degreeVec(-171.547F, 9.703F, -41.875F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(3.9F, KeyframeAnimations.degreeVec(-175.555F, 11.643F, -42.388F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(4.0F, KeyframeAnimations.degreeVec(-169.924F, 8.942F, -41.707F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(4.1F, KeyframeAnimations.degreeVec(-175.622F, 11.707F, -42.401F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(4.15F, KeyframeAnimations.degreeVec(-171.331F, 9.637F, -41.853F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(4.25F, KeyframeAnimations.degreeVec(-176.937F, 12.304F, -42.597F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(4.35F, KeyframeAnimations.degreeVec(-171.435F, 9.64F, -41.862F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(4.4F, KeyframeAnimations.degreeVec(-175.245F, 11.447F, -42.34F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(4.5F, KeyframeAnimations.degreeVec(-170.692F, 9.222F, -41.78F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(4.6F, KeyframeAnimations.degreeVec(-174.977F, 11.221F, -42.294F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(4.75F, KeyframeAnimations.degreeVec(-175.022F, 11.168F, -42.294F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(5.0F, KeyframeAnimations.degreeVec(-173.334F, 10.323F, -42.07F), AnimationChannel.Interpolations.LINEAR)
+		))
+		.addAnimation("right_arm", new AnimationChannel(AnimationChannel.Targets.POSITION,
+			new Keyframe(0.0F, KeyframeAnimations.posVec(-0.418F, 0.005F, -0.83F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(0.6F, KeyframeAnimations.posVec(-0.8F, -0.094F, -0.961F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(1.15F, KeyframeAnimations.posVec(-1.086F, 0.098F, -1.036F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(1.65F, KeyframeAnimations.posVec(-0.885F, 0.73F, -0.957F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(2.2F, KeyframeAnimations.posVec(-0.559F, 1.147F, -0.428F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(2.4F, KeyframeAnimations.posVec(-0.468F, 1.165F, -0.241F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(5.0F, KeyframeAnimations.posVec(-0.473F, 1.168F, -0.243F), AnimationChannel.Interpolations.LINEAR)
+		))
+		.addAnimation("right_hand", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+			new Keyframe(0.0F, KeyframeAnimations.degreeVec(-18.752F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(1.15F, KeyframeAnimations.degreeVec(-26.118F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(2.35F, KeyframeAnimations.degreeVec(-6.37F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(5.0F, KeyframeAnimations.degreeVec(-6.37F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR)
+		))
+		.addAnimation("right_hand", new AnimationChannel(AnimationChannel.Targets.POSITION,
+			new Keyframe(0.0F, KeyframeAnimations.posVec(0.0F, -0.032F, 0.161F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(1.15F, KeyframeAnimations.posVec(0.0F, -0.058F, 0.22F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(2.35F, KeyframeAnimations.posVec(0.0F, -0.005F, 0.056F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(5.0F, KeyframeAnimations.posVec(0.0F, -0.005F, 0.056F), AnimationChannel.Interpolations.LINEAR)
+		))
+		.addAnimation("right_tool", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+			new Keyframe(0.0F, KeyframeAnimations.degreeVec(2.74F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR)
+		))
+		.addAnimation("right_tool", new AnimationChannel(AnimationChannel.Targets.POSITION,
+			new Keyframe(0.0F, KeyframeAnimations.posVec(0.0F, 0.048F, 0.514F), AnimationChannel.Interpolations.LINEAR)
+		))
+		.addAnimation("left_arm", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+			new Keyframe(0.0F, KeyframeAnimations.degreeVec(-13.189F, -51.473F, 0.106F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(0.2F, KeyframeAnimations.degreeVec(-14.043F, -54.746F, -5.024F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(0.85F, KeyframeAnimations.degreeVec(-29.021F, -70.2F, -33.122F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(1.15F, KeyframeAnimations.degreeVec(-47.324F, -75.827F, -34.963F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(1.35F, KeyframeAnimations.degreeVec(-104.382F, -73.971F, 14.714F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(1.5F, KeyframeAnimations.degreeVec(-129.248F, -66.046F, 34.371F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(1.7F, KeyframeAnimations.degreeVec(-145.713F, -53.115F, 43.595F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(1.85F, KeyframeAnimations.degreeVec(-153.591F, -42.919F, 45.67F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(2.3F, KeyframeAnimations.degreeVec(-171.52F, -12.294F, 42.6F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(2.65F, KeyframeAnimations.degreeVec(-174.357F, -10.839F, 42.203F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(2.75F, KeyframeAnimations.degreeVec(-171.627F, -9.585F, 41.876F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(2.9F, KeyframeAnimations.degreeVec(-171.81F, -9.735F, 41.899F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(3.0F, KeyframeAnimations.degreeVec(-176.397F, -11.962F, 42.506F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(3.1F, KeyframeAnimations.degreeVec(-171.58F, -9.712F, 41.878F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(3.15F, KeyframeAnimations.degreeVec(-175.536F, -11.627F, 42.385F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(3.25F, KeyframeAnimations.degreeVec(-169.944F, -8.949F, 41.709F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(3.35F, KeyframeAnimations.degreeVec(-175.616F, -11.704F, 42.4F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(3.4F, KeyframeAnimations.degreeVec(-171.32F, -9.632F, 41.852F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(3.5F, KeyframeAnimations.degreeVec(-176.967F, -12.323F, 42.602F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(3.6F, KeyframeAnimations.degreeVec(-171.412F, -9.635F, 41.86F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(3.65F, KeyframeAnimations.degreeVec(-175.285F, -11.474F, 42.346F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(3.75F, KeyframeAnimations.degreeVec(-170.62F, -9.194F, 41.773F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(3.85F, KeyframeAnimations.degreeVec(-175.028F, -11.254F, 42.302F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(4.0F, KeyframeAnimations.degreeVec(-175.127F, -11.225F, 42.309F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(4.1F, KeyframeAnimations.degreeVec(-172.614F, -10.011F, 41.985F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(4.65F, KeyframeAnimations.degreeVec(-172.065F, -9.814F, 41.926F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(4.75F, KeyframeAnimations.degreeVec(-176.003F, -11.723F, 42.442F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(4.85F, KeyframeAnimations.degreeVec(-171.783F, -9.771F, 41.899F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(4.9F, KeyframeAnimations.degreeVec(-175.402F, -11.522F, 42.362F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(5.0F, KeyframeAnimations.degreeVec(-170.104F, -9.006F, 41.724F), AnimationChannel.Interpolations.LINEAR)
+		))
+		.addAnimation("left_arm", new AnimationChannel(AnimationChannel.Targets.POSITION,
+			new Keyframe(0.0F, KeyframeAnimations.posVec(0.418F, 0.005F, -0.831F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(0.6F, KeyframeAnimations.posVec(0.801F, -0.094F, -0.962F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(1.15F, KeyframeAnimations.posVec(1.086F, 0.098F, -1.036F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(1.65F, KeyframeAnimations.posVec(0.862F, 0.728F, -0.955F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(2.2F, KeyframeAnimations.posVec(0.539F, 1.143F, -0.414F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(2.35F, KeyframeAnimations.posVec(0.472F, 1.167F, -0.242F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(5.0F, KeyframeAnimations.posVec(0.463F, 1.164F, -0.237F), AnimationChannel.Interpolations.LINEAR)
+		))
+		.addAnimation("left_hand", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+			new Keyframe(0.0F, KeyframeAnimations.degreeVec(-18.751F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(1.15F, KeyframeAnimations.degreeVec(-26.118F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(2.35F, KeyframeAnimations.degreeVec(-6.37F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(5.0F, KeyframeAnimations.degreeVec(-6.37F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR)
+		))
+		.addAnimation("left_hand", new AnimationChannel(AnimationChannel.Targets.POSITION,
+			new Keyframe(0.0F, KeyframeAnimations.posVec(0.0F, -0.032F, 0.161F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(1.15F, KeyframeAnimations.posVec(0.0F, -0.058F, 0.22F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(2.35F, KeyframeAnimations.posVec(0.0F, -0.005F, 0.056F), AnimationChannel.Interpolations.LINEAR),
+			new Keyframe(5.0F, KeyframeAnimations.posVec(0.0F, -0.005F, 0.056F), AnimationChannel.Interpolations.LINEAR)
+		))
+		.addAnimation("left_tool", new AnimationChannel(AnimationChannel.Targets.ROTATION,
+			new Keyframe(0.0F, KeyframeAnimations.degreeVec(2.74F, 0.0F, 0.0F), AnimationChannel.Interpolations.LINEAR)
+		))
+		.addAnimation("left_tool", new AnimationChannel(AnimationChannel.Targets.POSITION,
+			new Keyframe(0.0F, KeyframeAnimations.posVec(0.0F, 0.048F, 0.514F), AnimationChannel.Interpolations.LINEAR)
+		))
+		.build();
+
 	public static final AnimationDefinition POINT_LEFT_HAND_TOWARD = AnimationDefinition.Builder.withLength(0.4F)
 			.addAnimation("right_arm", new AnimationChannel(AnimationChannel.Targets.ROTATION,
 					new Keyframe(0.0F, KeyframeAnimations.degreeVec(0.051F, 0.178F, 0.228F), AnimationChannel.Interpolations.LINEAR)

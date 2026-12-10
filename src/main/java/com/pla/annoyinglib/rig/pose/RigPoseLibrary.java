@@ -31,10 +31,12 @@ public final class RigPoseLibrary {
 
     public static boolean hasMotion(RigAnimationId animationId) {
         RigPoseClip clip = CLIPS.get(animationId);
-        return clip != null && clip.has(RigColliderAnchor.BODY);
+        return animationId != RigAnimationId.CAST_BACK && clip != null && clip.has(RigColliderAnchor.BODY);
     }
 
     public static Vec3 modelMotion(RigAnimationId animationId, float elapsedTicks) {
+        // CAST_BACK leans the torso locally. Its offsets never translate the legs or the entity.
+        if (animationId == RigAnimationId.CAST_BACK) return Vec3.ZERO;
         RigPoseClip clip = CLIPS.get(animationId);
         if (clip == null) return Vec3.ZERO;
         RigPoseClip.Pose body = clip.sample(RigColliderAnchor.BODY, elapsedTicks);

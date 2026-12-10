@@ -142,6 +142,8 @@ public final class CinematicCameraController {
         default boolean hidesViewer() { return false; }
         default int returnTicks() { return 24; }
         default double cameraFov(long elapsedMillis) { return 0; }
+        /** NaN retains the existing camera roll; authored paths may supply an absolute angle. */
+        default double cameraRoll(long elapsedMillis) { return Double.NaN; }
         default double refocusMinimumDot() { return .985; }
         default void dismissed() {}
         default int elapsedTicksOnEntry(ClientboundCinematicCamera request) { return 0; }
@@ -193,7 +195,7 @@ public final class CinematicCameraController {
             scene.trackedSubject = subject;
             if (path != null) {
                 int remaining = path.durationFromSubjectTicks(message);
-                if (remaining > 0) scene.duration = Math.min(scene.duration, remaining * 50L);
+                if (remaining > 0) scene.duration = Math.min(scene.duration, scene.elapsed() + remaining * 50L);
             }
         }
         remember(scene);
@@ -286,7 +288,9 @@ public final class CinematicCameraController {
     public static void cameraAngles(ViewportEvent.ComputeCameraAngles event) {
         if (active() && current.controlsWorldCamera()) {
             var framing = current.framing();
-            if (framing != null) event.setRoll(Mth.lerp(current.weight(), event.getRoll(), framing.roll()));
+            double custom = current.path == null ? Double.NaN : current.path.cameraRoll(current.elapsed());
+            if (Double.isFinite(custom)) event.setRoll(Mth.lerp(current.weight(), event.getRoll(), (float)custom));
+            else if (framing != null) event.setRoll(Mth.lerp(current.weight(), event.getRoll(), framing.roll()));
         }
     }
 
