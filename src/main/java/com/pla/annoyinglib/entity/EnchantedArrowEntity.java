@@ -1,5 +1,7 @@
 package com.pla.annoyinglib.entity;
 
+import net.minecraft.core.particles.ColorParticleOption;
+
 import com.pla.annoyinglib.init.AnnoyingLibModItems;
 import com.pla.annoyinglib.init.AnnoyingLibModEntities;
 import com.pla.annoyinglib.util.GlintColorHelper;
@@ -42,9 +44,9 @@ public class EnchantedArrowEntity extends Arrow {
     }
 
     @Override
-    protected void defineSynchedData() {
-        super.defineSynchedData();
-        this.entityData.define(COLOR_GLINT, GlintColorHelper.NONE);
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(COLOR_GLINT, GlintColorHelper.NONE);
     }
 
     public void setColorGlint(int mode) {
@@ -89,11 +91,11 @@ public class EnchantedArrowEntity extends Arrow {
 
         for (int i = 0; i < amount; i++) {
             this.level().addParticle(
-                    ParticleTypes.ENTITY_EFFECT,
+                    ColorParticleOption.create(ParticleTypes.ENTITY_EFFECT, (float) rgb.x, (float) rgb.y, (float) rgb.z),
                     this.getRandomX(0.5D),
                     this.getRandomY(),
                     this.getRandomZ(0.5D),
-                    rgb.x, rgb.y, rgb.z
+                    0, 0, 0
             );
         }
     }

@@ -1,12 +1,11 @@
 package com.pla.annoyinglib.bossbar;
 
-import com.pla.annoyinglib.AnnoyingLib;
 import com.pla.annoyinglib.network.ClientboundBossBarStyle;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
-import net.minecraftforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.PacketDistributor;
 import java.util.List;
 import java.util.Objects;
 
@@ -104,7 +103,6 @@ public class StyledBossBar extends ServerBossEvent {
     }
 
     private void send(ServerPlayer player, boolean remove) {
-        AnnoyingLib.PACKET_HANDLER.send(PacketDistributor.PLAYER.with(() -> player),
-                new ClientboundBossBarStyle(getId(), remove ? null : style, mode, subtitle, phase));
+        PacketDistributor.sendToPlayer(player, new ClientboundBossBarStyle(getId(), remove ? null : style, mode, subtitle, phase));
     }
 }

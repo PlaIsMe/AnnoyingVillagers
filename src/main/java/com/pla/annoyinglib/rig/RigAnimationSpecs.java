@@ -2,7 +2,7 @@ package com.pla.annoyinglib.rig;
 import com.pla.annoyinglib.util.SharedWeaponHooks;
 import com.pla.annoyinglib.compat.PlayerNpcFactions;
 import com.pla.annoyinglib.compat.CreatureEvolution;
-import net.minecraftforge.fml.ModList;
+import net.neoforged.fml.ModList;
 import com.pla.annoyinglib.compat.HerobrineVessels;
 import com.pla.annoyinglib.clazz.TridentMode;
 import com.pla.annoyinglib.entity.*;

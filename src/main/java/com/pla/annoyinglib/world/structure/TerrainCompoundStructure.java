@@ -1,6 +1,7 @@
 package com.pla.annoyinglib.world.structure;
 
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.HashMap;
 import java.util.Map;
@@ -14,7 +15,7 @@ import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureType;
 
 public class TerrainCompoundStructure extends Structure {
-    public static final Codec<TerrainCompoundStructure> CODEC = RecordCodecBuilder.create(i -> i.group(
+    public static final MapCodec<TerrainCompoundStructure> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
             settingsCodec(i), LayoutSpec.CODEC.fieldOf("layout").forGetter(s -> s.layout)
     ).apply(i, TerrainCompoundStructure::new));
     private final LayoutSpec layout;

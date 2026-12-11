@@ -1,5 +1,9 @@
 package com.pla.annoyinglib.client.camera;
 
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+
+import net.neoforged.fml.common.EventBusSubscriber;
+
 import com.pla.annoyinglib.AnnoyingLib;
 import com.pla.annoyinglib.network.ClientboundCinematicCamera;
 import net.minecraft.Util;
@@ -15,26 +19,24 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
-import net.minecraftforge.client.event.RenderGuiEvent;
-import net.minecraftforge.client.event.RenderHandEvent;
-import net.minecraftforge.client.event.RenderHighlightEvent;
-import net.minecraftforge.client.event.ViewportEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.RenderGuiEvent;
+import net.neoforged.neoforge.client.event.RenderHandEvent;
+import net.neoforged.neoforge.client.event.RenderHighlightEvent;
+import net.neoforged.neoforge.client.event.ViewportEvent;
+import net.neoforged.bus.api.SubscribeEvent;
 import org.jetbrains.annotations.Nullable;
 import org.lwjgl.glfw.GLFW;
 import java.util.UUID;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import com.pla.annoyinglib.init.AnnoyingLibModKeyMappings;
-import net.minecraftforge.event.TickEvent;
 import com.pla.annoyinglib.client.speech.MobSpeechClient;
 import com.pla.annoyinglib.client.speech.SpeechTrack;
 
 /** Short, cancellable local shot; camera options and player position/rotation are never changed. */
-@Mod.EventBusSubscriber(modid = AnnoyingLib.MODID, value = Dist.CLIENT)
+@EventBusSubscriber(modid = AnnoyingLib.MODID, value = Dist.CLIENT)
 public final class CinematicCameraController {
     private static CinematicScreen current;
     private static final Map<UUID, CinematicScreen> dismissed = new LinkedHashMap<>();
@@ -88,8 +90,8 @@ public final class CinematicCameraController {
         return best;
     }
 
-    @SubscribeEvent public static void refocusTick(TickEvent.ClientTickEvent event) {
-        if (event.phase != TickEvent.Phase.END) return;
+    @SubscribeEvent public static void refocusTick(ClientTickEvent.Post event) {
+
         dismissed.values().removeIf(scene -> !validResume(scene));
         while (AnnoyingLibModKeyMappings.REFOCUS_CINEMATIC.consumeClick()) {
             CinematicScreen scene = aimedScene();
@@ -266,7 +268,7 @@ public final class CinematicCameraController {
     public static void hand(RenderHandEvent event) { if (active()) event.setCanceled(true); }
 
     @SubscribeEvent
-    public static void viewer(net.minecraftforge.client.event.RenderPlayerEvent.Pre event) {
+    public static void viewer(net.neoforged.neoforge.client.event.RenderPlayerEvent.Pre event) {
         if (active() && current.path != null && current.path.hidesViewer()
                 && event.getEntity() == Minecraft.getInstance().player) event.setCanceled(true);
     }
@@ -339,7 +341,7 @@ public final class CinematicCameraController {
         // A tick-only clock makes position, rotation and FOV visibly step during the return.
         private long elapsed() {
             return Math.max(0, Math.round((level.getGameTime() - startedTick
-                    + Minecraft.getInstance().getFrameTime()) * 50.0D));
+                    + Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false)) * 50.0D));
         }
 
         private float entering() { return localScene() || approach == 0 ? 1.0F : smooth((Util.getMillis() - entered) / (double) approach); }
@@ -418,7 +420,7 @@ public final class CinematicCameraController {
                     .add(side.scale(Mth.lerp(drift, -0.8D, 0.8D))).add(0, 0.9D, 0);
             var framing = framing();
             if (framing != null && trackedSubject != null) {
-                Vec3 subject = trackedSubject.getPosition(Minecraft.getInstance().getFrameTime());
+                Vec3 subject = trackedSubject.getPosition(Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false));
                 focus = subject.add(0, framing.focusHeight(), 0).add(side.scale(framing.focusSide())).add(forward.scale(framing.focusForward()));
                 shot = subject.add(forward.scale(framing.distance())).add(side.scale(framing.side()))
                         .add(0, framing.focusHeight() + framing.height(), 0);
@@ -449,7 +451,7 @@ public final class CinematicCameraController {
             // anchored above its portal instead of clipping the camera into that ground.
             // A cut uses the shrine-side shot clipping until the camera starts returning.
             if (approach != 0 || exit > 0) {
-                position = clip(selfTeleport ? request.focus() : player.getEyePosition(Minecraft.getInstance().getFrameTime()), position);
+                position = clip(selfTeleport ? request.focus() : player.getEyePosition(Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false)), position);
             }
             float shotYaw = initialYaw + Mth.wrapDegrees(targetYaw - initialYaw) * entry;
             float shotPitch = Mth.lerp(entry, initialPitch, targetPitch);
@@ -485,6 +487,10 @@ public final class CinematicCameraController {
         @Override public void onClose() { dismiss(); }
         @Override public void removed() { if (current == this) current = null; }
         @Override public boolean isPauseScreen() { return false; }
+
+        @Override public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+            // The world and cinematic overlays provide the full screen.
+        }
 
         @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
             if (path != null) path.renderScene(graphics, elapsed(), partialTick, weight());

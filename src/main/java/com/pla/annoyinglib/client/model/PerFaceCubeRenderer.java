@@ -74,12 +74,7 @@ public final class PerFaceCubeRenderer {
             float red, float green, float blue, float alpha,
             float x, float y, float z, float u, float v,
             float nx, float ny, float nz) {
-        buffer.vertex(matrix, x, y, z)
-                .color(red, green, blue, alpha)
-                .uv(u, v)
-                .overlayCoords(packedOverlay)
-                .uv2(packedLight)
-                .normal(normal, nx, ny, nz)
-                .endVertex();
+        var unitNormal = normal.transform(new org.joml.Vector3f(nx, ny, nz)).normalize();
+        buffer.addVertex(matrix, x, y, z).setColor(red, green, blue, alpha).setUv(u, v).setOverlay(packedOverlay).setLight(packedLight).setNormal(unitNormal.x, unitNormal.y, unitNormal.z);
     }
 }

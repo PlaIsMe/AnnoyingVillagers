@@ -1,5 +1,7 @@
 package com.pla.annoyinglib.client.layer;
 
+import net.minecraft.util.FastColor.ARGB32;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.IllagerModel;
@@ -21,6 +23,6 @@ public class IllagerMobVanillaLayer<T extends AbstractIllager, M extends Illager
         ResourceLocation texture = VanillaOverlayTexturePicker.pickIllagerTexture(entity);
         if (texture == null) return;
         VertexConsumer vertexConsumer = buffer.getBuffer(RenderType.eyes(texture));
-        this.getParentModel().renderToBuffer(poseStack, vertexConsumer, packedLight, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
+        this.getParentModel().renderToBuffer(poseStack, vertexConsumer, packedLight, OverlayTexture.NO_OVERLAY, ARGB32.color((int) (255 * (1.0F)), (int) (255 * (1.0F)), (int) (255 * (1.0F)), (int) (255 * (1.0F))));
     }
 }

@@ -1,13 +1,12 @@
 package com.pla.annoyinglib.util;
 
-import com.pla.annoyinglib.AnnoyingLib;
 import com.pla.annoyinglib.network.ClientboundCinematicCamera;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 /** Server-side presentation API. It never teleports, freezes or grants protection to a player. */
 public final class CinematicCamera {
@@ -34,7 +33,7 @@ public final class CinematicCamera {
                 Mth.clamp(approachTicks, 1, Mth.clamp(durationTicks, 30, 1200) / 2), true);
         for (ServerPlayer player : level.players()) {
             if (player.isAlive() && !player.isSpectator() && player.distanceToSqr(focus) <= range * range) {
-                AnnoyingLib.PACKET_HANDLER.send(PacketDistributor.PLAYER.with(() -> player), message);
+                PacketDistributor.sendToPlayer(player, message);
             }
         }
     }

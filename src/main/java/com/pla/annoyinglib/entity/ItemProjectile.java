@@ -1,6 +1,9 @@
 package com.pla.annoyinglib.entity;
 
-import com.google.common.collect.Multimap;
+import com.pla.annoyinglib.util.ItemStackData;
+
+import com.pla.annoyinglib.util.EnchantmentUtil;
+
 import com.pla.annoyinglib.init.AnnoyingLibModEntities;
 import com.pla.annoyinglib.item.FishingRodGrappleUtil;
 import com.pla.annoyinglib.init.AnnoyingLibModSounds;
@@ -10,15 +13,12 @@ import com.pla.annoyinglib.util.HookUtil;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -34,7 +34,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-import net.minecraftforge.network.NetworkHooks;
 
 import org.jetbrains.annotations.NotNull;
 
@@ -161,16 +160,16 @@ public class ItemProjectile extends Projectile implements ItemSupplier {
     }
 
     @Override
-    protected void defineSynchedData() {
-        this.entityData.define(ATTRACTED, false);
-        this.entityData.define(DATA_STACK, ItemStack.EMPTY);
-        this.entityData.define(DATA_DISARM_LAUNCH_MODE, false);
-        this.entityData.define(DATA_DISARM_DROP_AFTER_TICKS, 18);
-        this.entityData.define(DATA_DISARM_MOTION_X, 0.0F);
-        this.entityData.define(DATA_DISARM_MOTION_Y, 0.0F);
-        this.entityData.define(DATA_DISARM_MOTION_Z, 0.0F);
-        this.entityData.define(DATA_HOOK_ATTACHED, false);
-        this.entityData.define(DATA_DISCARD_WHEN_HOOK_LOST, false);
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        builder.define(ATTRACTED, false);
+        builder.define(DATA_STACK, ItemStack.EMPTY);
+        builder.define(DATA_DISARM_LAUNCH_MODE, false);
+        builder.define(DATA_DISARM_DROP_AFTER_TICKS, 18);
+        builder.define(DATA_DISARM_MOTION_X, 0.0F);
+        builder.define(DATA_DISARM_MOTION_Y, 0.0F);
+        builder.define(DATA_DISARM_MOTION_Z, 0.0F);
+        builder.define(DATA_HOOK_ATTACHED, false);
+        builder.define(DATA_DISCARD_WHEN_HOOK_LOST, false);
     }
 
     private boolean isDisarmLaunchMode() {
@@ -605,36 +604,33 @@ public class ItemProjectile extends Projectile implements ItemSupplier {
     private float calculateWeaponDamage(LivingEntity target) {
         ItemStack stack = this.getWeaponStack();
 
-        double damage = 1.0D;
+        double[] damage = {1.0D};
 
-        Multimap<Attribute, AttributeModifier> modifiers =
-                stack.getAttributeModifiers(EquipmentSlot.MAINHAND);
-
-        for (AttributeModifier modifier : modifiers.get(Attributes.ATTACK_DAMAGE)) {
-            if (modifier.getOperation() == AttributeModifier.Operation.ADDITION) {
-                damage += modifier.getAmount();
-            } else if (modifier.getOperation() == AttributeModifier.Operation.MULTIPLY_BASE) {
-                damage += damage * modifier.getAmount();
-            } else if (modifier.getOperation() == AttributeModifier.Operation.MULTIPLY_TOTAL) {
-                damage *= 1.0D + modifier.getAmount();
+        stack.forEachModifier(EquipmentSlot.MAINHAND, (attribute, modifier) -> {
+            if (!attribute.equals(Attributes.ATTACK_DAMAGE)) return;
+            if (modifier.operation() == AttributeModifier.Operation.ADD_VALUE) {
+                damage[0] += modifier.amount();
+            } else if (modifier.operation() == AttributeModifier.Operation.ADD_MULTIPLIED_BASE) {
+                damage[0] += damage[0] * modifier.amount();
+            } else if (modifier.operation() == AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL) {
+                damage[0] *= 1.0D + modifier.amount();
             }
-        }
+        });
 
-        damage += EnchantmentHelper.getDamageBonus(stack, target.getMobType());
+        damage[0] += EnchantmentUtil.getDamageBonus(stack, target);
 
-        return (float) Math.max(1.0D, damage);
+        return (float) Math.max(1.0D, damage[0]);
     }
 
     private void applyWeaponEnchantEffects(LivingEntity owner, LivingEntity target) {
         ItemStack stack = this.getWeaponStack();
 
-        int fireAspect = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.FIRE_ASPECT, stack);
+        int fireAspect = EnchantmentUtil.getLevel(Enchantments.FIRE_ASPECT, stack);
         if (fireAspect > 0) {
-            target.setSecondsOnFire(fireAspect * 4);
+            target.igniteForSeconds(fireAspect * 4);
         }
 
-        EnchantmentHelper.doPostHurtEffects(target, owner);
-        EnchantmentHelper.doPostDamageEffects(owner, target);
+        if (target.level() instanceof ServerLevel serverLevel) EnchantmentHelper.doPostAttackEffects(serverLevel, target, target.damageSources().mobAttack(owner));
     }
 
     private void dropBackToItem() {
@@ -692,7 +688,7 @@ public class ItemProjectile extends Projectile implements ItemSupplier {
         super.addAdditionalSaveData(tag);
         if (attractorId != null) tag.putUUID("Attractor", attractorId);
         if (attractedItem != null) tag.put("AttractedItem", attractedItem.copy());
-        tag.put("WeaponStack", this.getWeaponStack().save(new CompoundTag()));
+        tag.put("WeaponStack", this.getWeaponStack().saveOptional(registryAccess()));
         tag.putBoolean("DisarmLaunchMode", this.entityData.get(DATA_DISARM_LAUNCH_MODE));
         tag.putInt("DisarmDropAfterTicks", this.entityData.get(DATA_DISARM_DROP_AFTER_TICKS));
         tag.putFloat("DisarmMotionX", this.entityData.get(DATA_DISARM_MOTION_X));
@@ -712,7 +708,7 @@ public class ItemProjectile extends Projectile implements ItemSupplier {
             entityData.set(ATTRACTED, true);
         }
         if (tag.contains("WeaponStack", 10)) {
-            this.setWeaponStack(ItemStack.of(tag.getCompound("WeaponStack")));
+            this.setWeaponStack(ItemStackData.parseSaved(registryAccess(), tag.getCompound("WeaponStack")));
         }
         this.entityData.set(DATA_DISARM_LAUNCH_MODE, tag.getBoolean("DisarmLaunchMode"));
 
@@ -736,8 +732,4 @@ public class ItemProjectile extends Projectile implements ItemSupplier {
         this.entityData.set(DATA_DISCARD_WHEN_HOOK_LOST, tag.getBoolean("DiscardWhenHookLost"));
     }
 
-    @Override
-    public @NotNull Packet<ClientGamePacketListener> getAddEntityPacket() {
-        return NetworkHooks.getEntitySpawningPacket(this);
-    }
 }

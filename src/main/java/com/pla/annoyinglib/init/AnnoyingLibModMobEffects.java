@@ -3,15 +3,15 @@ package com.pla.annoyinglib.init;
 import com.pla.annoyinglib.AnnoyingLib;
 import com.pla.annoyinglib.potion.*;
 import net.minecraft.world.effect.MobEffect;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 
 public class AnnoyingLibModMobEffects {
-    public static final DeferredRegister<MobEffect> REGISTRY = DeferredRegister.create(ForgeRegistries.MOB_EFFECTS, AnnoyingLib.MODID);
+    public static final DeferredRegister<MobEffect> REGISTRY = DeferredRegister.create(BuiltInRegistries.MOB_EFFECT, AnnoyingLib.MODID);
 
-    public static final RegistryObject<MobEffect> CAPTIVE = AnnoyingLibModMobEffects.REGISTRY.register("captive", CaptiveMobEffect::new);
+    public static final DeferredHolder<MobEffect, MobEffect> CAPTIVE = AnnoyingLibModMobEffects.REGISTRY.register("captive", CaptiveMobEffect::new);
 
-    public static final RegistryObject<MobEffect> OBEDIENCE = AnnoyingLibModMobEffects.REGISTRY.register("obedience", ObedienceMobEffect::new);
+    public static final DeferredHolder<MobEffect, MobEffect> OBEDIENCE = AnnoyingLibModMobEffects.REGISTRY.register("obedience", ObedienceMobEffect::new);
 }

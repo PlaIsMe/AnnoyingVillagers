@@ -1,6 +1,7 @@
 package com.pla.annoyinglib.world.structure;
 
-import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.ArrayList;
 import java.util.List;
@@ -13,7 +14,7 @@ import net.minecraft.world.level.levelgen.structure.StructureType;
 
 /** One village-family entry, selecting a complete owner-defined compound rather than a loose building. */
 public final class ChoiceCompoundStructure extends Structure {
-    public static final Codec<ChoiceCompoundStructure> CODEC=RecordCodecBuilder.create(i->i.group(
+    public static final MapCodec<ChoiceCompoundStructure> CODEC=RecordCodecBuilder.mapCodec(i->i.group(
             settingsCodec(i),ResourceLocation.CODEC.listOf().fieldOf("layouts").forGetter(s->s.layouts)
     ).apply(i,ChoiceCompoundStructure::new));
     private final List<ResourceLocation> layouts;

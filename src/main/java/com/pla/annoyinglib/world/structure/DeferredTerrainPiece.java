@@ -35,7 +35,7 @@ public final class DeferredTerrainPiece extends StructurePiece {
     }
     public DeferredTerrainPiece(CompoundTag tag) {
         super(StructureWorldgen.DEFERRED_TEMPLATE.get(), tag);
-        part=LayoutSpec.Part.CODEC.parse(NbtOps.INSTANCE,tag.get("Part")).getOrThrow(false,s->{throw new IllegalArgumentException(s);});
+        part=LayoutSpec.Part.CODEC.parse(NbtOps.INSTANCE,tag.get("Part")).getOrThrow(s->{throw new IllegalArgumentException(s);});
         horizontal=BlockPos.of(tag.getLong("Origin"));anchor=BlockPos.of(tag.getLong("Anchor"));rotation=Rotation.valueOf(tag.getString("Rotation"));
         mode=tag.getString("Mode");foundation=tag.getInt("Foundation");forcedFloor=tag.getInt("ForcedFloor");
         maxFloor=tag.contains("MaxFloor")?tag.getInt("MaxFloor"):boundingBox.maxY()-part.size().getY()-part.offset().getY()+part.anchor()-1;
@@ -77,7 +77,7 @@ public final class DeferredTerrainPiece extends StructurePiece {
         resolve(level,generator).postProcess(level,manager,generator,random,clip,chunk,pivot);
     }
     @Override protected void addAdditionalSaveData(StructurePieceSerializationContext context,CompoundTag tag) {
-        tag.put("Part",LayoutSpec.Part.CODEC.encodeStart(NbtOps.INSTANCE,part).getOrThrow(false,s->{throw new IllegalArgumentException(s);}));
+        tag.put("Part",LayoutSpec.Part.CODEC.encodeStart(NbtOps.INSTANCE,part).getOrThrow(s->{throw new IllegalArgumentException(s);}));
         tag.putLong("Origin",horizontal.asLong());tag.putLong("Anchor",anchor.asLong());tag.putString("Rotation",rotation.name());
         tag.putString("Mode",mode);tag.putInt("Foundation",foundation);tag.putInt("ForcedFloor",forcedFloor);
         tag.putInt("MaxFloor",maxFloor);

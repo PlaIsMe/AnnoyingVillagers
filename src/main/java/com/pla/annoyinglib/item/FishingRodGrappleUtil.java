@@ -1,9 +1,12 @@
 package com.pla.annoyinglib.item;
+
+import com.pla.annoyinglib.util.EnchantmentUtil;
+
+import net.minecraft.world.item.enchantment.Enchantments;
 import com.pla.annoyinglib.util.SharedWeaponHooks;
 import com.pla.annoyinglib.compat.VillagerKingdom;
-import net.minecraft.world.item.Items;
 import com.pla.annoyinglib.compat.PlayerNpcFactions;
-import net.minecraftforge.fml.ModList;
+import net.neoforged.fml.ModList;
 import com.pla.annoyinglib.compat.HerobrineVessels;
 import com.pla.annoyinglib.clazz.FishingRodUser;
 import com.pla.annoyinglib.entity.ItemProjectile;
@@ -30,12 +33,11 @@ import net.minecraft.world.item.FishingRodItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ShieldItem;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.common.ToolActions;
+import net.neoforged.neoforge.common.ItemAbilities;
 
 import javax.annotation.Nullable;
 
@@ -155,7 +157,7 @@ public final class FishingRodGrappleUtil {
                         damage = getReturnDamage(hook);
                     }
 
-                    stack.hurtAndBreak(damage, player, brokenPlayer -> brokenPlayer.broadcastBreakEvent(hand));
+                    stack.hurtAndBreak(damage, player, LivingEntity.getSlotForHand(hand));
                 }
 
                 startHookReturn(hook);
@@ -170,7 +172,7 @@ public final class FishingRodGrappleUtil {
                 }
 
                 int damage = hook.retrieve(stack);
-                stack.hurtAndBreak(damage, player, brokenPlayer -> brokenPlayer.broadcastBreakEvent(hand));
+                stack.hurtAndBreak(damage, player, LivingEntity.getSlotForHand(hand));
             }
 
             level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.FISHING_BOBBER_RETRIEVE, SoundSource.NEUTRAL, 1.0F, 0.4F / (level.getRandom().nextFloat() * 0.4F + 0.8F));
@@ -178,8 +180,8 @@ public final class FishingRodGrappleUtil {
         } else {
             level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.FISHING_BOBBER_THROW, SoundSource.NEUTRAL, 0.5F, 0.4F / (level.getRandom().nextFloat() * 0.4F + 0.8F));
             if (!level.isClientSide) {
-                int lureSpeed = EnchantmentHelper.getFishingSpeedBonus(stack);
-                int luck = EnchantmentHelper.getFishingLuckBonus(stack);
+                int lureSpeed = EnchantmentUtil.getLevel(Enchantments.LURE, stack);
+                int luck = EnchantmentUtil.getLevel(Enchantments.LUCK_OF_THE_SEA, stack);
                 FishingHook grappleHook = new FishingHook(player, level, luck, lureSpeed);
                 grappleHook.getPersistentData().putBoolean(KEY_GRAPPLE_HOOK, true);
                 level.addFreshEntity(grappleHook);
@@ -531,7 +533,7 @@ public final class FishingRodGrappleUtil {
 
     public static boolean shouldOffhandFishingRodTakeRightClick(Player player) {
         ItemStack offhand = player.getOffhandItem();
-        return (offhand.getItem() instanceof FishingRodItem || offhand.canPerformAction(ToolActions.FISHING_ROD_CAST))
+        return (offhand.getItem() instanceof FishingRodItem || offhand.canPerformAction(ItemAbilities.FISHING_ROD_CAST))
                 && !player.getCooldowns().isOnCooldown(offhand.getItem());
     }
 
@@ -563,8 +565,8 @@ public final class FishingRodGrappleUtil {
             collectReturningItem = false;
         }
 
-        int lureSpeed = EnchantmentHelper.getFishingSpeedBonus(stack);
-        int luck = EnchantmentHelper.getFishingLuckBonus(stack);
+        int lureSpeed = EnchantmentUtil.getLevel(Enchantments.LURE, stack);
+        int luck = EnchantmentUtil.getLevel(Enchantments.LUCK_OF_THE_SEA, stack);
         FishingHook grappleHook = new FishingHook(player, level, luck, lureSpeed);
         Vec3 castVelocity = grappleHook.getDeltaMovement();
         grappleHook.moveTo(start.x, start.y, start.z, player.getYRot(), player.getXRot());

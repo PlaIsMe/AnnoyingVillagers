@@ -1,5 +1,10 @@
 package com.pla.annoyinglib.client.renderer;
 
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.alchemy.PotionContents;
+import java.util.List;
+import java.util.Optional;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -40,7 +45,7 @@ public class SpriteArrowRenderer extends EntityRenderer<AbstractArrow> {
             int color = arrow.getColor();
             if (color != -1) {
                 pickupItem = Items.TIPPED_ARROW.getDefaultInstance();
-                pickupItem.getOrCreateTag().putInt("CustomPotionColor", color);
+                pickupItem.set(DataComponents.POTION_CONTENTS, new PotionContents(Optional.empty(), Optional.of(color), List.of()));
             }
         }
         renderer.renderStatic(pickupItem, ItemDisplayContext.GROUND, pPackedLight, OverlayTexture.NO_OVERLAY, poseStack, buffer, abstractArrow.level(), abstractArrow.getId());

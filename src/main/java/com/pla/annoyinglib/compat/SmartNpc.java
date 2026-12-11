@@ -1,6 +1,6 @@
 package com.pla.annoyinglib.compat;
 
-import net.minecraftforge.fml.ModList;
+import net.neoforged.fml.ModList;
 import com.pla.smart_npc.entity.PlayerNpcEntity;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.SimpleContainer;
@@ -104,8 +104,8 @@ public class SmartNpc {
             return;
         }
 
-        if (ItemStack.isSameItemSameTags(currentMainHand, playerNpcEntity.getMainWeaponItem())
-                || ItemStack.isSameItemSameTags(currentMainHand, playerNpcEntity.getOffWeaponItem())) {
+        if (ItemStack.isSameItemSameComponents(currentMainHand, playerNpcEntity.getMainWeaponItem())
+                || ItemStack.isSameItemSameComponents(currentMainHand, playerNpcEntity.getOffWeaponItem())) {
             return;
         }
 

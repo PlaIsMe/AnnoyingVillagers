@@ -1,7 +1,6 @@
 package com.pla.annoyinglib.mixin;
 import com.pla.annoyinglib.compat.CreatureEvolution;
-import net.minecraftforge.fml.ModList;
-import net.minecraft.nbt.CompoundTag;
+import net.neoforged.fml.ModList;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.MobSpawnType;
@@ -21,7 +20,7 @@ import java.util.Random;
 @Mixin(value = {Vindicator.class}, remap = true)
 public class VindicatorMixin {
     @Inject(method = "finalizeSpawn", at = @At("RETURN"))
-    private void monsterJoinHerobrineTeam(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData spawnData, @Nullable CompoundTag dataTag, CallbackInfoReturnable<SpawnGroupData> cir) {
+    private void monsterJoinHerobrineTeam(ServerLevelAccessor world, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData spawnData, CallbackInfoReturnable<SpawnGroupData> cir) {
         Vindicator self = (Vindicator) (Object) this;
         if (!self.level().isClientSide() && self.getServer() != null) {
             Random random = new Random();

@@ -155,8 +155,13 @@ public final class FactionJournalScreen extends Screen {
     }
 
     @Override
+    public void renderBackground(GuiGraphics g, int mx, int my, float tick) {
+        // render() draws the backdrop before the journal content.
+    }
+
+    @Override
     public void render(GuiGraphics g, int mx, int my, float tick) {
-        renderBackground(g);
+        renderTransparentBackground(g);
         pointed = null;
         for (Entry entry : entries) {
             if (entry.isMouseOver(mx, my)) {

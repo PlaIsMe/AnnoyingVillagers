@@ -19,8 +19,8 @@ import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
@@ -63,7 +63,7 @@ public final class GroundFractureClient {
 
         boolean smallSlam = radius < 1.5D;
         if (!noSound) {
-            level.playLocalSound(center.x, center.y, center.z, smallSlam ? SoundEvents.PLAYER_ATTACK_KNOCKBACK : SoundEvents.GENERIC_EXPLODE, SoundSource.BLOCKS, smallSlam ? 0.8F : 1.4F, smallSlam ? 1.1F : 0.75F + level.random.nextFloat() * 0.1F, false);
+            level.playLocalSound(center.x, center.y, center.z, smallSlam ? SoundEvents.PLAYER_ATTACK_KNOCKBACK : SoundEvents.GENERIC_EXPLODE.value(), SoundSource.BLOCKS, smallSlam ? 0.8F : 1.4F, smallSlam ? 1.1F : 0.75F + level.random.nextFloat() * 0.1F, false);
             level.playLocalSound(center.x, center.y, center.z, SoundEvents.STONE_BREAK, SoundSource.BLOCKS, 0.9F, 0.75F + level.random.nextFloat() * 0.2F, false);
         }
 
@@ -147,7 +147,7 @@ public final class GroundFractureClient {
                 fracture.setFractureInfo(blockState, translator, rotator, bouncing, lifeTime);
                 level.getChunkSource().getLightEngine().checkBlock(blockPos);
             }
-            if (!noParticle && blockState.shouldSpawnParticlesOnBreak()) createParticle(level, blockPos, blockState);
+            if (!noParticle && blockState.shouldSpawnTerrainParticles()) createParticle(level, blockPos, blockState);
         }
     }
 

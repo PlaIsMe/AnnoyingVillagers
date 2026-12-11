@@ -7,8 +7,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.biome.MobSpawnSettings;
-import net.minecraftforge.common.world.ModifiableBiomeInfo;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.neoforge.common.world.ModifiableBiomeInfo;
+import net.minecraft.core.registries.BuiltInRegistries;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -28,7 +28,7 @@ public final class AVWorldSpawns {
 
     public static void addSpawn(ModifiableBiomeInfo.BiomeInfo.Builder builder, ResourceLocation entityId, int weight, int minCount, int maxCount) {
         if (weight <= 0) return;
-        EntityType<?> rawType = ForgeRegistries.ENTITY_TYPES.getValue(entityId);
+        EntityType<?> rawType = BuiltInRegistries.ENTITY_TYPE.get(entityId);
         if (rawType == null) {
             LOGGER.warn("Spawn config refers to missing entity type: {}", entityId);
             return;

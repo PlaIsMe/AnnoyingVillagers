@@ -1,5 +1,7 @@
 package com.pla.annoyinglib.client.gui.journal;
 
+import net.neoforged.fml.common.EventBusSubscriber;
+
 import com.mojang.blaze3d.platform.NativeImage;
 import com.pla.annoyinglib.AnnoyingLib;
 import net.minecraft.client.Minecraft;
@@ -7,17 +9,16 @@ import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.RegisterClientReloadListenersEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.BitSet;
 
-@Mod.EventBusSubscriber(modid = AnnoyingLib.MODID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = AnnoyingLib.MODID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
 public enum JournalFragment {
     // Cropped artwork positions in the original 1536 x 1024 banner.
     VESSELS("herobrine_vessels", 27, 38, 670, 515),

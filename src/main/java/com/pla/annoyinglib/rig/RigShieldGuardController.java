@@ -9,7 +9,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ShieldItem;
-import net.minecraftforge.fml.ModList;
+import net.neoforged.fml.ModList;
 
 import javax.annotation.Nullable;
 import java.util.HashMap;
@@ -243,9 +243,7 @@ public final class RigShieldGuardController {
 
         shield.hurtAndBreak(
                 1 + Mth.floor(blockedAmount),
-                mob,
-                entity -> entity.broadcastBreakEvent(guardMode.hand)
-        );
+                mob, LivingEntity.getSlotForHand(guardMode.hand));
     }
 
     private enum GuardMode {

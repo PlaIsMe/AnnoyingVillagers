@@ -32,11 +32,11 @@ public final class AnimatedVfxGeometry {
 
     private static void point(VertexConsumer out, Matrix4f pose, Vec3 point, float u, float v,
                               float red, float green, float blue, float alpha) {
-        out.vertex(pose, (float) point.x, (float) point.y, (float) point.z).color(red, green, blue, alpha).uv(u, v).endVertex();
+        out.addVertex(pose, (float) point.x, (float) point.y, (float) point.z).setColor(red, green, blue, alpha).setUv(u, v);
     }
 
     private static void vertex(VertexConsumer out, Matrix4f pose, float x, float y, float u, float v,
                                float red, float green, float blue, float alpha) {
-        out.vertex(pose, x, y, 0).color(red, green, blue, alpha).uv(u, v).endVertex();
+        out.addVertex(pose, x, y, 0).setColor(red, green, blue, alpha).setUv(u, v);
     }
 }

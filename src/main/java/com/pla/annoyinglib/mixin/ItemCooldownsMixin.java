@@ -1,7 +1,7 @@
 package com.pla.annoyinglib.mixin;
 import net.minecraft.world.item.Items;
 import com.pla.annoyinglib.compat.CreatureEvolution;
-import net.minecraftforge.fml.ModList;
+import net.neoforged.fml.ModList;
 import com.pla.annoyinglib.compat.HerobrineVessels;
 import com.pla.annoyinglib.util.VanillaWeaponAbilityUtil;
 import net.minecraft.world.item.Item;

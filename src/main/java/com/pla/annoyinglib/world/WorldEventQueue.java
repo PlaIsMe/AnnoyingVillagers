@@ -1,5 +1,11 @@
 package com.pla.annoyinglib.world;
 
+import net.minecraft.core.HolderLookup;
+
+import net.neoforged.neoforge.event.tick.LevelTickEvent;
+
+import net.neoforged.fml.common.EventBusSubscriber;
+
 import com.pla.annoyinglib.AnnoyingLib;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -7,9 +13,7 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.saveddata.SavedData;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.bus.api.SubscribeEvent;
 
 import java.util.Comparator;
 import java.util.HashMap;
@@ -19,7 +23,7 @@ import java.util.Set;
 import java.util.UUID;
 
 /** Registered, dimension-local countdowns. All queue operations run on the server thread. */
-@Mod.EventBusSubscriber(modid = AnnoyingLib.MODID)
+@EventBusSubscriber(modid = AnnoyingLib.MODID)
 public final class WorldEventQueue extends SavedData {
     public interface Handler {
         /** Called on enqueue and at countdown milestones. Returning false cancels the entry. */
@@ -44,7 +48,7 @@ public final class WorldEventQueue extends SavedData {
     public static Set<ResourceLocation> registeredTypes() { return Set.copyOf(TYPES.keySet()); }
 
     public static WorldEventQueue get(ServerLevel level) {
-        return level.getDataStorage().computeIfAbsent(WorldEventQueue::load, WorldEventQueue::new, "annoyinglib_world_events");
+        return level.getDataStorage().computeIfAbsent(new SavedData.Factory<>(WorldEventQueue::new, (tag, registries) -> WorldEventQueue.load(tag), null), "annoyinglib_world_events");
     }
 
     public Entry find(UUID id) { return entries.get(id); }
@@ -107,8 +111,8 @@ public final class WorldEventQueue extends SavedData {
     }
 
     @SubscribeEvent
-    public static void tick(TickEvent.LevelTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || !(event.level instanceof ServerLevel level)) return;
+    public static void tick(LevelTickEvent.Post event) {
+        if (!(event.getLevel() instanceof ServerLevel level)) return;
         WorldEventQueue queue = get(level);
         while (!queue.wakes.isEmpty() && queue.wakes.peek().at() <= level.getGameTime()) {
             Entry entry = queue.wakes.remove().entry();
@@ -129,7 +133,7 @@ public final class WorldEventQueue extends SavedData {
         return queue;
     }
 
-    @Override public CompoundTag save(CompoundTag tag) {
+    @Override public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         ListTag events = new ListTag();
         for (Wake wake : wakes) {
             Entry entry = wake.entry();

@@ -7,10 +7,10 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.item.crafting.Ingredient;
 import org.jetbrains.annotations.NotNull;
 
-public class RubyGreatswordItem extends SwordItem implements RigCombatProfileProvider {
+public class RubyGreatswordItem extends LegacySwordItem implements RigCombatProfileProvider {
 
     public RubyGreatswordItem() {
-        super(new Tier() {
+        super(new LegacyTier() {
             public int getUses() {
                 return 2561;
             }

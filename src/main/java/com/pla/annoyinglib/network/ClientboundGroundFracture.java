@@ -2,14 +2,23 @@ package com.pla.annoyinglib.network;
 
 import com.pla.annoyinglib.client.engine.ClientPacketHandlers;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.network.NetworkEvent;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-import java.util.function.Supplier;
 
-public record ClientboundGroundFracture(Vec3 location, double radius, boolean noSound, boolean noParticle) {
+public record ClientboundGroundFracture(Vec3 location, double radius, boolean noSound, boolean noParticle) implements CustomPacketPayload {
+
+    public static final Type<ClientboundGroundFracture> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("annoyinglib", "clientbound_ground_fracture"));
+    public static final StreamCodec<FriendlyByteBuf, ClientboundGroundFracture> STREAM_CODEC = StreamCodec.ofMember(ClientboundGroundFracture::encode, ClientboundGroundFracture::decode);
+
+    @Override
+    public Type<ClientboundGroundFracture> type() {
+        return TYPE;
+    }
+
     public static void encode(ClientboundGroundFracture msg, FriendlyByteBuf buf) {
         buf.writeDouble(msg.location.x);
         buf.writeDouble(msg.location.y);
@@ -23,9 +32,8 @@ public record ClientboundGroundFracture(Vec3 location, double radius, boolean no
         return new ClientboundGroundFracture(new Vec3(buf.readDouble(), buf.readDouble(), buf.readDouble()), buf.readDouble(), buf.readBoolean(), buf.readBoolean());
     }
 
-    public static void handle(ClientboundGroundFracture msg, Supplier<NetworkEvent.Context> ctx) {
-        NetworkEvent.Context context = ctx.get();
-        context.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientPacketHandlers.handleGroundFracture(msg)));
-        context.setPacketHandled(true);
+    public static void handle(ClientboundGroundFracture msg, IPayloadContext ctx) {
+        IPayloadContext context = ctx;
+        context.enqueueWork(() -> ClientPacketHandlers.handleGroundFracture(msg));
     }
 }

@@ -2,7 +2,7 @@ package com.pla.annoyinglib.entity.goal;
 import com.pla.annoyinglib.rig.RigCombatPolicy;
 import com.pla.annoyinglib.compat.CreatureEvolution;
 
-import net.minecraftforge.fml.ModList;
+import net.neoforged.fml.ModList;
 import com.pla.annoyinglib.compat.HerobrineVessels;
 import com.pla.annoyinglib.clazz.AVNpc;
 import com.pla.annoyinglib.clazz.DangerousReaction;

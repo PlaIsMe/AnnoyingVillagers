@@ -1,13 +1,14 @@
 package com.pla.annoyinglib.init;
 
+import net.neoforged.fml.common.EventBusSubscriber;
+
 import com.pla.annoyinglib.client.particle.*;
 import com.pla.annoyinglib.client.particle.smoke_wave.SmokeWaveParticle;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+import net.neoforged.bus.api.SubscribeEvent;
 
-@Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+@EventBusSubscriber(bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public class AnnoyingLibModParticles {
 
     @SubscribeEvent

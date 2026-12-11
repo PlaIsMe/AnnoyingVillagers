@@ -1,6 +1,6 @@
 package com.pla.annoyinglib.clazz;
 import com.pla.annoyinglib.compat.PlayerNpcFactions;
-import net.minecraftforge.fml.ModList;
+import net.neoforged.fml.ModList;
 import com.pla.annoyinglib.compat.HerobrineVessels;
 import com.pla.annoyinglib.util.DangerousReactionAnimations;
 import com.pla.annoyinglib.rig.RigAnimationId;

@@ -1,5 +1,5 @@
 package com.pla.annoyinglib.util;
-import net.minecraftforge.fml.ModList;
+import net.neoforged.fml.ModList;
 import com.pla.annoyinglib.compat.VillagerKingdom;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -123,9 +123,7 @@ public class RidingUtil {
                     serverLevel,
                     serverLevel.getCurrentDifficultyAt(entity.blockPosition()),
                     MobSpawnType.MOB_SUMMONED,
-                    null,
-                    null
-            );
+                    null);
             if ((ModList.get().isLoaded("villager_kingdom") && VillagerKingdom.isVillagerScoutEntity(entity)) || (ModList.get().isLoaded("villager_kingdom") && VillagerKingdom.isVillagerScoutCaptainEntity(entity))
                     || (ModList.get().isLoaded("villager_kingdom") && VillagerKingdom.isRedVillagerKnightEntity(entity)) || (ModList.get().isLoaded("villager_kingdom") && VillagerKingdom.isBlueVillagerKnightEntity(entity))
                     || (ModList.get().isLoaded("villager_kingdom") && VillagerKingdom.isGreenVillagerKnightEntity(entity)) || (ModList.get().isLoaded("villager_kingdom") && VillagerKingdom.isPurpleVillagerKnightEntity(entity))) {

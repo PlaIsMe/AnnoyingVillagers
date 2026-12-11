@@ -1,5 +1,7 @@
 package com.pla.annoyinglib.client.layer;
 
+import net.minecraft.util.FastColor.ARGB32;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.HumanoidModel;
@@ -27,6 +29,6 @@ public class HumanoidMobVanillaLayer<T extends LivingEntity, M extends HumanoidM
                 ? RenderType.entityCutoutNoCull(texture)
                 : RenderType.eyes(texture);
         VertexConsumer vertexConsumer = buffer.getBuffer(renderType);
-        this.getParentModel().renderToBuffer(poseStack, vertexConsumer, packedLight, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
+        this.getParentModel().renderToBuffer(poseStack, vertexConsumer, packedLight, OverlayTexture.NO_OVERLAY, ARGB32.color((int) (255 * (1.0F)), (int) (255 * (1.0F)), (int) (255 * (1.0F)), (int) (255 * (1.0F))));
     }
 }

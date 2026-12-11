@@ -1,6 +1,6 @@
 package com.pla.annoyinglib.client.layer;
 
-import net.minecraftforge.fml.ModList;
+import net.neoforged.fml.ModList;
 import com.pla.annoyinglib.compat.HerobrineVessels;
 import com.pla.annoyinglib.AnnoyingLib;
 import com.pla.annoyinglib.init.AnnoyingLibModMobEffects;
@@ -36,7 +36,7 @@ final class VanillaOverlayTexturePicker {
             ResourceLocation texture = HerobrineVessels.Client.herobrineEyes(entity);
             if (texture != null) return texture;
         }
-        if (ObedienceMobEffect.canBeObedientMob(entity) && entity.hasEffect(AnnoyingLibModMobEffects.OBEDIENCE.get())) {
+        if (ObedienceMobEffect.canBeObedientMob(entity) && entity.hasEffect(AnnoyingLibModMobEffects.OBEDIENCE)) {
             if (entity instanceof ZombieVillager) {
                 return ZOMBIE_VILLAGER_EYES;
             }
@@ -55,7 +55,7 @@ final class VanillaOverlayTexturePicker {
 
     @Nullable
     static ResourceLocation pickIllagerTexture(AbstractIllager entity) {
-        return ObedienceMobEffect.canBeObedientMob(entity) && entity.hasEffect(AnnoyingLibModMobEffects.OBEDIENCE.get())
+        return ObedienceMobEffect.canBeObedientMob(entity) && entity.hasEffect(AnnoyingLibModMobEffects.OBEDIENCE)
                 ? ILLAGER_EYES
                 : null;
     }

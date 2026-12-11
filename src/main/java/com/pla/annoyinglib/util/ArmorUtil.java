@@ -43,11 +43,7 @@ public class ArmorUtil {
                 continue;
             }
 
-            if (armor.hurt(durabilityDamagePerPiece, random, serverAttacker)) {
-                armor.shrink(1);
-                armor.setDamageValue(0);
-                target.setItemSlot(slot, ItemStack.EMPTY);
-            }
+            armor.hurtAndBreak(durabilityDamagePerPiece, target, slot);
         }
     }
 }

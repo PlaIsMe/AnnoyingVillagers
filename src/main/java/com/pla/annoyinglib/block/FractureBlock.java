@@ -1,5 +1,7 @@
 package com.pla.annoyinglib.block;
 
+import com.mojang.serialization.MapCodec;
+
 import com.pla.annoyinglib.blockentity.FractureBlockEntity;
 import com.pla.annoyinglib.init.AnnoyingLibModBlockEntities;
 import net.minecraft.core.BlockPos;
@@ -18,6 +20,12 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import javax.annotation.Nullable;
 
 public class FractureBlock extends BaseEntityBlock {
+    public static final MapCodec<FractureBlock> CODEC = simpleCodec(FractureBlock::new);
+
+    @Override
+    protected MapCodec<FractureBlock> codec() {
+        return CODEC;
+    }
     public FractureBlock(Properties properties) {
         // Chunk packets must contain states from Block.BLOCK_STATE_REGISTRY.
         // Per-position animation data belongs in the block entity, not a second StateDefinition.

@@ -1,7 +1,6 @@
 package com.pla.annoyinglib.specialanimation;
-import net.minecraftforge.fml.ModList;
+import net.neoforged.fml.ModList;
 import com.pla.annoyinglib.compat.VillagerKingdom;
-import com.pla.annoyinglib.AnnoyingLib;
 import com.pla.annoyinglib.init.AnnoyingLibModSounds;
 import com.pla.annoyinglib.network.ClientboundSpecialAnimation;
 import com.pla.annoyinglib.rig.RigOrientedBox;
@@ -19,7 +18,7 @@ import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.scores.Team;
-import net.minecraftforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -262,7 +261,7 @@ public final class SpecialAnimationController {
     }
 
     private static void sendAnimation(Mob mob, SpecialAnimationId animationId, int durationTicks) {
-        AnnoyingLib.PACKET_HANDLER.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> mob), new ClientboundSpecialAnimation(mob.getId(), animationId, durationTicks));
+        PacketDistributor.sendToPlayersTrackingEntityAndSelf(mob, new ClientboundSpecialAnimation(mob.getId(), animationId, durationTicks));
     }
 
     private record ActiveAnimationState(Mob mob, SpecialAnimationSpec spec, int startTick) {

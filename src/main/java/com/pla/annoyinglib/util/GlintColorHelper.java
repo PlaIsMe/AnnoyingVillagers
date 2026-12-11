@@ -1,5 +1,7 @@
 package com.pla.annoyinglib.util;
 
+import com.pla.annoyinglib.util.ItemStackData;
+
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.item.ItemStack;
@@ -65,30 +67,22 @@ public final class GlintColorHelper {
         }
 
         if (mode == NONE) {
-            CompoundTag tag = stack.getTag();
+            CompoundTag tag = ItemStackData.read(stack);
             if (tag != null) {
                 tag.remove(TAG_COLOR_GLINT);
             }
             return;
         }
 
-        stack.getOrCreateTag().putString(TAG_COLOR_GLINT, toName(mode));
+        ItemStackData.update(stack, data -> data.putString(TAG_COLOR_GLINT, toName(mode)));
     }
 
     public static void clearColor(ItemStack stack) {
-        if (!stack.hasTag()) {
-            return;
-        }
-
-        stack.getTag().remove(TAG_COLOR_GLINT);
-
-        if (stack.getTag().isEmpty()) {
-            stack.setTag(null);
-        }
+        ItemStackData.remove(stack, TAG_COLOR_GLINT);
     }
 
     public static int getColor(ItemStack stack) {
-        CompoundTag tag = stack.getTag();
+        CompoundTag tag = ItemStackData.read(stack);
         if (tag == null) {
             return NONE;
         }

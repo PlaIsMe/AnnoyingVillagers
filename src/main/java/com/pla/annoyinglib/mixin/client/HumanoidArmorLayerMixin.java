@@ -24,7 +24,7 @@ public abstract class HumanoidArmorLayerMixin<
 
     @Inject(method = "getArmorModelHook", at = @At("HEAD"), remap = false)
     private void av$setForgeArmorTarget(T entity, ItemStack stack, EquipmentSlot slot, A model,
-                                        org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<A> cir) {
+                                        org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<net.minecraft.client.model.Model> cir) {
         // Forge supplies the exact stack that this armor pass is about to render. This
         // also covers player armor and custom RigArmorLayer subclasses.
         ColoredGlintState.setTargetStack(stack, entity);

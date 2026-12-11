@@ -1,5 +1,7 @@
 package com.pla.annoyinglib.util;
 
+import net.minecraft.core.HolderLookup;
+
 import com.pla.annoyinglib.clazz.Difficulty;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.MinecraftServer;
@@ -14,7 +16,7 @@ public class ProgressionData extends SavedData {
     private boolean manualDifficulty;
 
     public static ProgressionData get(MinecraftServer server) {
-        return server.overworld().getDataStorage().computeIfAbsent(ProgressionData::load, ProgressionData::new, DATA_NAME);
+        return server.overworld().getDataStorage().computeIfAbsent(new SavedData.Factory<>(ProgressionData::new, (tag, registries) -> ProgressionData.load(tag), null), DATA_NAME);
     }
 
     public static ProgressionData load(CompoundTag tag) {
@@ -25,7 +27,7 @@ public class ProgressionData extends SavedData {
     }
 
     @Override
-    public CompoundTag save(CompoundTag tag) {
+    public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         tag.putString(DIFFICULTY_TAG, this.difficulty.id());
         tag.putBoolean(MANUAL_DIFFICULTY_TAG, this.manualDifficulty);
         return tag;

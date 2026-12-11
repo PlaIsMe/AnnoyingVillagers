@@ -7,10 +7,10 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.item.crafting.Ingredient;
 import org.jetbrains.annotations.NotNull;
 
-public class DiamondGreatswordItem extends SwordItem implements RigCombatProfileProvider {
+public class DiamondGreatswordItem extends LegacySwordItem implements RigCombatProfileProvider {
 
     public DiamondGreatswordItem() {
-        super(new Tier() {
+        super(new LegacyTier() {
             public int getUses() {
                 return 1561;
             }
@@ -42,4 +42,3 @@ public class DiamondGreatswordItem extends SwordItem implements RigCombatProfile
         return RigCombatStyle.GREATSWORD;
     }
 }
-

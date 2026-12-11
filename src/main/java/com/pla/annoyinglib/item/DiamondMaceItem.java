@@ -7,9 +7,9 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.item.crafting.Ingredient;
 import org.jetbrains.annotations.NotNull;
 
-public class DiamondMaceItem extends SwordItem implements RigCombatProfileProvider {
+public class DiamondMaceItem extends LegacySwordItem implements RigCombatProfileProvider {
     public DiamondMaceItem() {
-        super(new Tier() {
+        super(new LegacyTier() {
             public int getUses() {
                 return 1561;
             }

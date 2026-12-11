@@ -1,5 +1,7 @@
 package com.pla.annoyinglib.blockentity;
 
+import net.minecraft.core.HolderLookup;
+
 import com.pla.annoyinglib.block.FractureBlock;
 import com.pla.annoyinglib.init.AnnoyingLibModBlockEntities;
 import net.minecraft.client.Minecraft;
@@ -16,8 +18,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
@@ -44,8 +46,8 @@ public class FractureBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag) {
-        super.saveAdditional(tag);
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
         if (originalBlockState != null) tag.put("OriginalBlockState", NbtUtils.writeBlockState(originalBlockState));
         tag.putFloat("TranslateX", translate.x());
         tag.putFloat("TranslateY", translate.y());
@@ -60,8 +62,8 @@ public class FractureBlockEntity extends BlockEntity {
     }
 
     @Override
-    public void load(CompoundTag tag) {
-        super.load(tag);
+    public void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
         BlockState original = tag.contains("OriginalBlockState", Tag.TAG_COMPOUND)
                 ? NbtUtils.readBlockState(BuiltInRegistries.BLOCK.asLookup(), tag.getCompound("OriginalBlockState")) : null;
         originalBlockState = original != null && !(original.getBlock() instanceof FractureBlock) ? original : null;
@@ -75,9 +77,9 @@ public class FractureBlockEntity extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag() {
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         // Replay snapshots use chunk block-entity update tags, not just disk saves.
-        return saveWithoutMetadata();
+        return saveWithoutMetadata(registries);
     }
 
     @Override
@@ -99,7 +101,7 @@ public class FractureBlockEntity extends BlockEntity {
             return;
         }
 
-        if (blockEntity.originalBlockState.shouldSpawnParticlesOnBreak() && blockEntity.maxLifeTime - blockEntity.lifeTime < 10) {
+        if (blockEntity.originalBlockState.shouldSpawnTerrainParticles() && blockEntity.maxLifeTime - blockEntity.lifeTime < 10) {
             Particle blockParticle = new TerrainParticle((ClientLevel) level, blockPos.getX(), blockPos.getY(), blockPos.getZ(), 0.0D, 0.0D, 0.0D, blockEntity.originalBlockState, blockPos);
             blockParticle.setParticleSpeed((Math.random() - 0.5D) * 0.3D, Math.random() * 0.5D, (Math.random() - 0.5D) * 0.3D);
             blockParticle.setLifetime(10 + level.random.nextInt(60));

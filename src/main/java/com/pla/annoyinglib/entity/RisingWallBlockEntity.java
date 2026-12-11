@@ -7,8 +7,6 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -21,8 +19,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.network.NetworkHooks;
-import org.jetbrains.annotations.NotNull;
 
 public class RisingWallBlockEntity extends Entity {
     private static final double START_BELOW_TARGET = 1.15D;
@@ -73,11 +69,11 @@ public class RisingWallBlockEntity extends Entity {
     }
 
     @Override
-    protected void defineSynchedData() {
-        this.entityData.define(FINAL_BLOCK_POS, BlockPos.ZERO);
-        this.entityData.define(RENDER_BLOCK_STATE, Blocks.AIR.defaultBlockState());
-        this.entityData.define(START_DELAY_TICKS, 0);
-        this.entityData.define(RISE_TICKS, 10);
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        builder.define(FINAL_BLOCK_POS, BlockPos.ZERO);
+        builder.define(RENDER_BLOCK_STATE, Blocks.AIR.defaultBlockState());
+        builder.define(START_DELAY_TICKS, 0);
+        builder.define(RISE_TICKS, 10);
     }
 
     public BlockPos getFinalBlockPos() {
@@ -229,7 +225,7 @@ public class RisingWallBlockEntity extends Entity {
 
     @Override
     protected void readAdditionalSaveData(CompoundTag tag) {
-        this.setFinalBlockPos(NbtUtils.readBlockPos(tag.getCompound("FinalBlockPos")));
+        this.setFinalBlockPos(NbtUtils.readBlockPos(tag, "FinalBlockPos").orElse(BlockPos.ZERO));
 
         this.setBlockState(NbtUtils.readBlockState(
                 this.level().holderLookup(Registries.BLOCK),
@@ -261,8 +257,4 @@ public class RisingWallBlockEntity extends Entity {
         return false;
     }
 
-    @Override
-    public @NotNull Packet<ClientGamePacketListener> getAddEntityPacket() {
-        return NetworkHooks.getEntitySpawningPacket(this);
-    }
 }

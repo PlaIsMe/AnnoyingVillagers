@@ -1,32 +1,36 @@
 package com.pla.annoyinglib.util;
 
+import net.neoforged.neoforge.event.entity.living.MobDespawnEvent;
+
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+
+import net.neoforged.fml.common.EventBusSubscriber;
+
 import com.pla.annoyinglib.AnnoyingLib;
 import com.pla.annoyinglib.clazz.ForceTickEntity;
 import com.pla.annoyinglib.clazz.PersistentPlayerNpc;
 import com.pla.annoyinglib.config.AnnoyingLibConfig;
+import com.pla.annoyinglib.mixin.MobAccessor;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.TicketType;
+import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.EntityJoinLevelEvent;
-import net.minecraftforge.event.entity.EntityLeaveLevelEvent;
-import net.minecraftforge.event.entity.living.MobSpawnEvent;
-import net.minecraftforge.event.server.ServerStartedEvent;
-import net.minecraftforge.event.server.ServerStoppingEvent;
-import net.minecraftforge.eventbus.api.Event;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
+import net.neoforged.neoforge.event.server.ServerStoppingEvent;
+import net.neoforged.bus.api.SubscribeEvent;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
 /** Configurable ticket ownership for ordinary mobs, independent of player-like sessions. */
-@Mod.EventBusSubscriber(modid = AnnoyingLib.MODID)
+@EventBusSubscriber(modid = AnnoyingLib.MODID)
 public final class ForceTickEntityManager {
     // Shared with PersistentPlayerNpcManager. Keep the established ticket name so both
     // mods' unattended-player checks recognize all AV-owned NPC tickets as non-attendance.
@@ -80,11 +84,15 @@ public final class ForceTickEntityManager {
     }
 
     @SubscribeEvent
-    public static void allowDespawn(MobSpawnEvent.AllowDespawn event) {
-        if (AnnoyingLibConfig.FORCE_TICK_MOBS.get() && eligible(event.getEntity())) {
+    public static void allowDespawn(MobDespawnEvent event) {
+        Mob mob = event.getEntity();
+        if (AnnoyingLibConfig.FORCE_TICK_MOBS.get() && eligible(mob)) {
+            // NeoForge posts this event before checking Peaceful.
+            if (mob.level().getDifficulty() == Difficulty.PEACEFUL
+                    && ((MobAccessor) mob).annoyingLib$shouldDespawnInPeaceful()) return;
             // Do not persist PersistenceRequired: disabling the feature must restore normal
             // distance-despawn rules. Explicit death/recall/discard remains entity-owned.
-            event.setResult(Event.Result.DENY);
+            event.setResult(MobDespawnEvent.Result.DENY);
         }
     }
 
@@ -107,8 +115,8 @@ public final class ForceTickEntityManager {
     }
 
     @SubscribeEvent
-    public static void tick(TickEvent.ServerTickEvent event) {
-        if (event.phase != TickEvent.Phase.END) return;
+    public static void tick(ServerTickEvent.Post event) {
+
         MinecraftServer server = event.getServer();
         Entity pending;
         while ((pending = PENDING_TRACKS.poll()) != null) {

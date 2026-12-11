@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " R ",
+    " R ",
+    " L "
+  ],
+  "key": {
+    "R": {
+      "item": "villager_kingdom:ruby"
+    },
+    "L": {
+      "item": "annoyinglib:ruby_longsword"
+    }
+  },
+  "result": {
+    "id": "annoyinglib:ruby_greatsword",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "villager_kingdom"
+    }
+  ]
+}

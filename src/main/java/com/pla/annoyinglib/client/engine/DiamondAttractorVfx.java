@@ -1,5 +1,9 @@
 package com.pla.annoyinglib.client.engine;
 
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+
+import net.neoforged.fml.common.EventBusSubscriber;
+
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.pla.annoyinglib.AnnoyingLib;
 import com.pla.annoyinglib.client.renderer.AttractorAuraGeometry;
@@ -14,18 +18,16 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
-import net.minecraftforge.client.event.RenderLevelStageEvent;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.neoforged.bus.api.SubscribeEvent;
 import org.joml.Matrix4f;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
 /** Moving yellow-green crescents follow the wielder and sword throughout the cast. */
-@Mod.EventBusSubscriber(modid = AnnoyingLib.MODID, value = Dist.CLIENT)
+@EventBusSubscriber(modid = AnnoyingLib.MODID, value = Dist.CLIENT)
 public final class DiamondAttractorVfx {
     private static final ResourceLocation AURA = ResourceLocation.fromNamespaceAndPath(AnnoyingLib.MODID,
             "textures/vfx/attractor_detail.png");
@@ -49,8 +51,8 @@ public final class DiamondAttractorVfx {
         if (currentLevel != level) { ACTIVE.clear(); currentLevel = level; }
     }
     @SubscribeEvent public static void logout(ClientPlayerNetworkEvent.LoggingOut event) { reset(null); }
-    @SubscribeEvent public static void tick(TickEvent.ClientTickEvent event) {
-        if (event.phase != TickEvent.Phase.END) return;
+    @SubscribeEvent public static void tick(ClientTickEvent.Post event) {
+
         reset(Minecraft.getInstance().level);
         if (currentLevel == null) return;
         ACTIVE.entrySet().removeIf(entry -> {
@@ -75,20 +77,20 @@ public final class DiamondAttractorVfx {
         for (Cast cast : ACTIVE.values()) {
             Entity owner = cast.entity;
             if (owner == null || owner.isRemoved() || owner.distanceToSqr(camera) > 96 * 96) continue;
-            float age = (float) (currentLevel.getGameTime() - cast.start) + event.getPartialTick();
+            float age = (float) (currentLevel.getGameTime() - cast.start) + event.getPartialTick().getGameTimeDeltaPartialTick(false);
             float strength = Mth.clamp(age / 4, 0, 1) * Mth.clamp((32 - age) / 9, 0, 1);
-            Vec3 base = owner.getPosition(event.getPartialTick());
+            Vec3 base = owner.getPosition(event.getPartialTick().getGameTimeDeltaPartialTick(false));
             boolean firstPerson = owner == Minecraft.getInstance().player && Minecraft.getInstance().options.getCameraType().isFirstPerson();
             float yaw = owner instanceof LivingEntity living
-                    ? Mth.rotLerp(event.getPartialTick(), living.yBodyRotO, living.yBodyRot) : owner.getYRot();
+                    ? Mth.rotLerp(event.getPartialTick().getGameTimeDeltaPartialTick(false), living.yBodyRotO, living.yBodyRot) : owner.getYRot();
             Vec3 bodySide = new Vec3(Mth.cos(yaw * Mth.DEG_TO_RAD), 0, Mth.sin(yaw * Mth.DEG_TO_RAD));
             if (!firstPerson) {
                 Vec3 center = base.add(0, owner.getBbHeight() * .52, 0).add(owner.getForward().scale(.12));
                 float radius = Math.max(.7F, owner.getBbHeight() * .59F);
                 aura(out, matrix, center, bodySide, new Vec3(0, 1, 0), radius, age, strength * .8F, owner.getId());
             }
-            Vec3 sword = CommonUtil.getVanillaSwordOrBodyPosition(owner, event.getPartialTick());
-            Vec3 forward = owner.getViewVector(event.getPartialTick()).normalize();
+            Vec3 sword = CommonUtil.getVanillaSwordOrBodyPosition(owner, event.getPartialTick().getGameTimeDeltaPartialTick(false));
+            Vec3 forward = owner.getViewVector(event.getPartialTick().getGameTimeDeltaPartialTick(false)).normalize();
             Vec3 side = new Vec3(-forward.z, 0, forward.x).normalize();
             if (side.lengthSqr() < .001) side = new Vec3(1, 0, 0);
             Vec3 up = side.cross(forward).normalize();
@@ -107,9 +109,8 @@ public final class DiamondAttractorVfx {
                              float radius, float age, float alpha, int seed) {
         Vec3 normal = axisX.cross(axisY).normalize();
         AttractorAuraGeometry.emit((x, y, z, u, v, red, green, blue, opacity) ->
-                out.vertex(pose, (float) (center.x + axisX.x * x + axisY.x * y + normal.x * z),
+                out.addVertex(pose, (float) (center.x + axisX.x * x + axisY.x * y + normal.x * z),
                                 (float) (center.y + axisX.y * x + axisY.y * y + normal.y * z),
-                                (float) (center.z + axisX.z * x + axisY.z * y + normal.z * z))
-                        .color(red, green, blue, opacity).uv(u, v).endVertex(), radius, age, alpha, seed & 255);
+                                (float) (center.z + axisX.z * x + axisY.z * y + normal.z * z)).setColor(red, green, blue, opacity).setUv(u, v), radius, age, alpha, seed & 255);
     }
 }

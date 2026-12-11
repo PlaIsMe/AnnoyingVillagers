@@ -12,7 +12,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -641,9 +640,9 @@ public class BurnNearbyItemGoal extends Goal {
             return false;
         }
 
-        EquipmentSlot slot = LivingEntity.getEquipmentSlotForItem(groundStack);
+        EquipmentSlot slot = mob.getEquipmentSlotForItem(groundStack);
 
-        if (slot.getType() != EquipmentSlot.Type.ARMOR) {
+        if (slot.getType() != EquipmentSlot.Type.HUMANOID_ARMOR) {
             return false;
         }
 
@@ -692,7 +691,7 @@ public class BurnNearbyItemGoal extends Goal {
             ItemStack slotStack = inventory.getItem(i);
 
             if (!slotStack.isEmpty()
-                    && ItemStack.isSameItemSameTags(slotStack, remaining)
+                    && ItemStack.isSameItemSameComponents(slotStack, remaining)
                     && slotStack.getCount() < slotStack.getMaxStackSize()) {
                 int transferable = Math.min(
                         remaining.getCount(),
@@ -763,7 +762,7 @@ public class BurnNearbyItemGoal extends Goal {
                 return true;
             }
 
-            if (ItemStack.isSameItemSameTags(slotStack, incoming)
+            if (ItemStack.isSameItemSameComponents(slotStack, incoming)
                     && slotStack.getCount() < slotStack.getMaxStackSize()) {
                 return true;
             }
@@ -855,9 +854,9 @@ public class BurnNearbyItemGoal extends Goal {
             return false;
         }
 
-        EquipmentSlot slot = LivingEntity.getEquipmentSlotForItem(stack);
+        EquipmentSlot slot = mob.getEquipmentSlotForItem(stack);
 
-        if (slot.getType() != EquipmentSlot.Type.ARMOR) {
+        if (slot.getType() != EquipmentSlot.Type.HUMANOID_ARMOR) {
             return false;
         }
 

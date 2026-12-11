@@ -1,7 +1,7 @@
 package com.pla.annoyinglib.event;
 import com.pla.annoyinglib.compat.PlayerNpcFactions;
 import com.pla.annoyinglib.compat.CreatureEvolution;
-import net.minecraftforge.fml.ModList;
+import net.neoforged.fml.ModList;
 import com.pla.annoyinglib.compat.HerobrineVessels;
 import com.pla.annoyinglib.task.DelayedTask;
 import com.pla.annoyinglib.util.VanillaWeaponAbilityUtil;

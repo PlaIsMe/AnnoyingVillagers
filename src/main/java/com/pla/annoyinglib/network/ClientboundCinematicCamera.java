@@ -2,17 +2,25 @@ package com.pla.annoyinglib.network;
 
 import com.pla.annoyinglib.client.camera.CinematicCameraController;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.network.NetworkEvent;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 import java.util.UUID;
-import java.util.function.Supplier;
 
 public record ClientboundCinematicCamera(ResourceLocation dimension, int subjectId, UUID subjectUuid,
-                                         Vec3 focus, float facingYaw, int durationTicks, int approachTicks, boolean refocusable) {
+                                         Vec3 focus, float facingYaw, int durationTicks, int approachTicks, boolean refocusable) implements CustomPacketPayload {
+
+    public static final Type<ClientboundCinematicCamera> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("annoyinglib", "clientbound_cinematic_camera"));
+    public static final StreamCodec<FriendlyByteBuf, ClientboundCinematicCamera> STREAM_CODEC = StreamCodec.ofMember(ClientboundCinematicCamera::encode, ClientboundCinematicCamera::decode);
+
+    @Override
+    public Type<ClientboundCinematicCamera> type() {
+        return TYPE;
+    }
+
     public ClientboundCinematicCamera(ResourceLocation dimension, int subjectId, UUID subjectUuid, Vec3 focus, float facingYaw, int durationTicks, int approachTicks) {
         this(dimension, subjectId, subjectUuid, focus, facingYaw, durationTicks, approachTicks, false);
     }
@@ -38,9 +46,7 @@ public record ClientboundCinematicCamera(ResourceLocation dimension, int subject
                 new Vec3(buffer.readDouble(), buffer.readDouble(), buffer.readDouble()), buffer.readFloat(), buffer.readVarInt(), buffer.readVarInt(), buffer.readBoolean());
     }
 
-    public static void handle(ClientboundCinematicCamera message, Supplier<NetworkEvent.Context> context) {
-        context.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
-                () -> () -> CinematicCameraController.start(message)));
-        context.get().setPacketHandled(true);
+    public static void handle(ClientboundCinematicCamera message, IPayloadContext context) {
+        context.enqueueWork(() -> CinematicCameraController.start(message));
     }
 }

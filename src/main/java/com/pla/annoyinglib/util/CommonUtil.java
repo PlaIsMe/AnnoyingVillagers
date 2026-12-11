@@ -1,9 +1,10 @@
 package com.pla.annoyinglib.util;
+
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.item.ItemStack;
 import com.pla.annoyinglib.compat.PlayerNpcFactions;
 import com.pla.annoyinglib.compat.CreatureEvolution;
 import com.pla.annoyinglib.compat.HerobrineVessels;
-import com.pla.annoyinglib.AnnoyingLib;
 import com.pla.annoyinglib.clazz.AVNpc;
 import com.pla.annoyinglib.clazz.HookDisarmLaunch;
 import com.pla.annoyinglib.compat.SmartNpc;
@@ -40,9 +41,9 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.network.PacketDistributor;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -164,7 +165,7 @@ public class CommonUtil {
         if (!level.isClientSide && level instanceof ServerLevel serverLevel) {
             Vec3 fractureCenter = new Vec3(center.x, origin.getY(), center.z);
             double fractureRadius = radius;
-            AnnoyingLib.PACKET_HANDLER.send(PacketDistributor.TRACKING_CHUNK.with(() -> serverLevel.getChunkAt(origin)), new ClientboundGroundFracture(fractureCenter, fractureRadius, noSound, noParticle));
+            PacketDistributor.sendToPlayersTrackingChunk(serverLevel, new ChunkPos(origin), new ClientboundGroundFracture(fractureCenter, fractureRadius, noSound, noParticle));
             if (hurtEntities) damageCircleSlamEntities(caster, level, fractureCenter, radius);
         }
 
@@ -284,7 +285,7 @@ public class CommonUtil {
         level.playSound(
                 null,
                 pos,
-                smallSlam ? SoundEvents.PLAYER_ATTACK_KNOCKBACK : SoundEvents.GENERIC_EXPLODE,
+                smallSlam ? SoundEvents.PLAYER_ATTACK_KNOCKBACK : SoundEvents.GENERIC_EXPLODE.value(),
                 SoundSource.BLOCKS,
                 smallSlam ? 0.8F : 1.4F,
                 smallSlam ? 1.1F : 0.75F + level.random.nextFloat() * 0.1F
@@ -609,7 +610,7 @@ public class CommonUtil {
             return false;
         }
 
-        ResourceLocation itemId = ForgeRegistries.ITEMS.getKey(stack.getItem());
+        ResourceLocation itemId = BuiltInRegistries.ITEM.getKey(stack.getItem());
 
         if (itemId == null) {
             return false;
@@ -641,7 +642,7 @@ public class CommonUtil {
         }
 
         EntityType<?> type = entity.getType();
-        ResourceLocation typeId = ForgeRegistries.ENTITY_TYPES.getKey(type);
+        ResourceLocation typeId = BuiltInRegistries.ENTITY_TYPE.getKey(type);
 
         if (typeId == null) {
             return false;

@@ -3,13 +3,22 @@ package com.pla.annoyinglib.network;
 import com.pla.annoyinglib.client.animation.SpecialClientAnimationState;
 import com.pla.annoyinglib.specialanimation.SpecialAnimationId;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.network.NetworkEvent;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-import java.util.function.Supplier;
 
-public record ClientboundSpecialAnimation(int entityId, SpecialAnimationId animationId, int durationTicks) {
+public record ClientboundSpecialAnimation(int entityId, SpecialAnimationId animationId, int durationTicks) implements CustomPacketPayload {
+
+    public static final Type<ClientboundSpecialAnimation> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("annoyinglib", "clientbound_special_animation"));
+    public static final StreamCodec<FriendlyByteBuf, ClientboundSpecialAnimation> STREAM_CODEC = StreamCodec.ofMember(ClientboundSpecialAnimation::encode, ClientboundSpecialAnimation::decode);
+
+    @Override
+    public Type<ClientboundSpecialAnimation> type() {
+        return TYPE;
+    }
+
     public static void encode(ClientboundSpecialAnimation msg, FriendlyByteBuf buf) {
         buf.writeVarInt(msg.entityId);
         buf.writeVarInt(msg.animationId.networkId());
@@ -20,9 +29,8 @@ public record ClientboundSpecialAnimation(int entityId, SpecialAnimationId anima
         return new ClientboundSpecialAnimation(buf.readVarInt(), SpecialAnimationId.fromNetworkId(buf.readVarInt()), buf.readVarInt());
     }
 
-    public static void handle(ClientboundSpecialAnimation msg, Supplier<NetworkEvent.Context> ctx) {
-        NetworkEvent.Context context = ctx.get();
-        context.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> SpecialClientAnimationState.start(msg.entityId(), msg.animationId(), msg.durationTicks())));
-        context.setPacketHandled(true);
+    public static void handle(ClientboundSpecialAnimation msg, IPayloadContext ctx) {
+        IPayloadContext context = ctx;
+        context.enqueueWork(() -> SpecialClientAnimationState.start(msg.entityId(), msg.animationId(), msg.durationTicks()));
     }
 }

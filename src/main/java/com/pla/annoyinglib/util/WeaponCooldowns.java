@@ -3,7 +3,7 @@ package com.pla.annoyinglib.util;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -16,7 +16,7 @@ public final class WeaponCooldowns {
     public static int reset(ServerPlayer player, ItemStack held, boolean all) {
         if(!all&&held.isEmpty())return 0;
         Set<Item> items=new HashSet<>();
-        if(all)for(var entry:ForgeRegistries.ITEMS.getEntries()) {
+        if(all)for(var entry:BuiltInRegistries.ITEM.entrySet()) {
             if(SERIES.contains(entry.getKey().location().getNamespace()))items.add(entry.getValue());
         }
         else items.add(held.getItem());

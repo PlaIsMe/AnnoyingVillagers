@@ -1,8 +1,7 @@
 package com.pla.annoyinglib.util;
 import net.minecraft.world.item.Items;
-import net.minecraftforge.fml.ModList;
+import net.neoforged.fml.ModList;
 import com.pla.annoyinglib.compat.PlayerNpcFactions;
-import com.pla.annoyinglib.AnnoyingLib;
 import com.pla.annoyinglib.init.AnnoyingLibModItems;
 import com.pla.annoyinglib.init.AnnoyingLibModSounds;
 import com.pla.annoyinglib.item.DiamondAttractorSwordItem;
@@ -18,7 +17,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 /** Shared normal-weapon integration for the library rig and combat systems. */
 public final class SharedWeaponHooks {
@@ -50,9 +49,6 @@ public final class SharedWeaponHooks {
     }
 
 
-
-
-
     public static void rigAction5(Mob mob) {
         if (ModList.get().isLoaded("player_npc_factions")) PlayerNpcFactions.rigAction5(mob);
     }
@@ -60,7 +56,7 @@ public final class SharedWeaponHooks {
     public static void rigAction6(Mob mob) {
         if (mob.level() instanceof ServerLevel serverLevel) {
             serverLevel.playSound(null, mob.getX(), mob.getY(), mob.getZ(), AnnoyingLibModSounds.DIAMOND_ATTRACTOR.get(), SoundSource.HOSTILE, 1.0F, 1.0F);
-            com.pla.annoyinglib.AnnoyingLib.PACKET_HANDLER.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> mob), new ClientboundDiamondAttractorFx(mob));
+            PacketDistributor.sendToPlayersTrackingEntityAndSelf(mob, new ClientboundDiamondAttractorFx(mob));
             DiamondAttractorSwordItem.pullWeapons(mob);
         }
     }

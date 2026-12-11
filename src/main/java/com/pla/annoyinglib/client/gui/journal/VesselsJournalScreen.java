@@ -93,8 +93,13 @@ final class VesselsJournalScreen extends Screen {
     }
 
     @Override
+    public void renderBackground(GuiGraphics g, int mx, int my, float tick) {
+        // render() draws the backdrop before the slide and caption.
+    }
+
+    @Override
     public void render(GuiGraphics g, int mx, int my, float tick) {
-        renderBackground(g);
+        renderTransparentBackground(g);
         g.drawCenteredString(font, title, width / 2, 12, 0xffedce96);
         Slide slide = SLIDES.get(current);
         g.blit(slide.image(), left, top, imageWidth, imageHeight, 0, 0, 1280, 720, 1280, 720);

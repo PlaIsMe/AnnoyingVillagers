@@ -1,21 +1,32 @@
 package com.pla.annoyinglib.network;
 
+import net.minecraft.network.chat.ComponentSerialization;
+
 import com.pla.annoyinglib.bossbar.BossBarHead;
 import com.pla.annoyinglib.bossbar.BossBarStyle;
 import com.pla.annoyinglib.bossbar.StyledBossBar;
 import com.pla.annoyinglib.client.gui.StyledBossBarOverlay;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.network.chat.Component;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.network.NetworkEvent;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
 import org.jetbrains.annotations.Nullable;
 import java.util.UUID;
-import java.util.function.Supplier;
 
 /** Metadata only; vanilla owns title, progress, visibility and UUID of the actual boss event. */
 public record ClientboundBossBarStyle(UUID id, @Nullable BossBarStyle style, StyledBossBar.Mode mode,
-                                     Component subtitle, int phase) {
+                                     Component subtitle, int phase) implements CustomPacketPayload {
+
+    public static final Type<ClientboundBossBarStyle> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("annoyinglib", "clientbound_boss_bar_style"));
+    public static final StreamCodec<FriendlyByteBuf, ClientboundBossBarStyle> STREAM_CODEC = StreamCodec.ofMember(ClientboundBossBarStyle::encode, ClientboundBossBarStyle::decode);
+
+    @Override
+    public Type<ClientboundBossBarStyle> type() {
+        return TYPE;
+    }
+
     public static void encode(ClientboundBossBarStyle msg, FriendlyByteBuf buf) {
         buf.writeUUID(msg.id);
         buf.writeBoolean(msg.style != null);
@@ -36,7 +47,7 @@ public record ClientboundBossBarStyle(UUID id, @Nullable BossBarStyle style, Sty
             buf.writeVarInt(h.textureWidth()); buf.writeVarInt(h.textureHeight());
         }
         buf.writeEnum(msg.mode);
-        buf.writeComponent(msg.subtitle);
+        ComponentSerialization.TRUSTED_CONTEXT_FREE_STREAM_CODEC.encode(buf, msg.subtitle);
         buf.writeVarInt(msg.phase);
     }
 
@@ -52,15 +63,13 @@ public record ClientboundBossBarStyle(UUID id, @Nullable BossBarStyle style, Sty
                 buf.readVarInt(), buf.readVarInt(), buf.readVarInt(), buf.readVarInt(), buf.readVarInt()) : null;
         BossBarStyle style = new BossBarStyle(color, head, phases, compact, frame, accent, detail);
         StyledBossBar.Mode mode = buf.readEnum(StyledBossBar.Mode.class);
-        Component subtitle = buf.readComponent();
+        Component subtitle = ComponentSerialization.TRUSTED_CONTEXT_FREE_STREAM_CODEC.decode(buf);
         int phase = buf.readVarInt();
         if (phase < 0 || phase > phases) throw new IllegalArgumentException("Invalid boss bar phase");
         return new ClientboundBossBarStyle(id, style, mode, subtitle, phase);
     }
 
-    public static void handle(ClientboundBossBarStyle msg, Supplier<NetworkEvent.Context> context) {
-        context.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
-                () -> () -> StyledBossBarOverlay.accept(msg)));
-        context.get().setPacketHandled(true);
+    public static void handle(ClientboundBossBarStyle msg, IPayloadContext context) {
+        context.enqueueWork(() -> StyledBossBarOverlay.accept(msg));
     }
 }

@@ -1,6 +1,6 @@
 package com.pla.annoyinglib.specialanimation;
 
-import net.minecraftforge.fml.ModList;
+import net.neoforged.fml.ModList;
 import com.pla.annoyinglib.compat.HerobrineVessels;
 import com.pla.annoyinglib.util.CommonUtil;
 import net.minecraft.server.level.ServerLevel;

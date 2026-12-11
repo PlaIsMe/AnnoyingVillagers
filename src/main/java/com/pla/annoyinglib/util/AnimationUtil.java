@@ -1,6 +1,6 @@
 package com.pla.annoyinglib.util;
 
-import net.minecraftforge.fml.ModList;
+import net.neoforged.fml.ModList;
 import com.pla.annoyinglib.compat.HerobrineVessels;
 import com.pla.annoyinglib.client.animation.rig_animation.aegis_herobrine.AegisHerobrineAnimations1;
 import com.pla.annoyinglib.client.animation.rig_animation.greatsword.GreatswordAnimations1;

@@ -1,4 +1,8 @@
 package com.pla.annoyinglib.event;
+
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
+
+import net.neoforged.fml.common.EventBusSubscriber;
 import com.pla.annoyinglib.compat.PlayerNpcFactions;
 import com.pla.annoyinglib.compat.CreatureEvolution;
 import com.pla.annoyinglib.compat.VillagerKingdom;
@@ -10,15 +14,13 @@ import com.pla.annoyinglib.potion.ObedienceMobEffect;
 import com.pla.annoyinglib.util.CommonUtil;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraftforge.event.entity.living.LivingChangeTargetEvent;
-import net.minecraftforge.event.entity.living.LivingEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
 
 import javax.annotation.Nullable;
 
-@Mod.EventBusSubscriber(modid = AnnoyingLib.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE)
+@EventBusSubscriber(modid = AnnoyingLib.MODID, bus = EventBusSubscriber.Bus.GAME)
 public class MobTargetRedirectEvent {
     public static boolean shouldPreserveRedirectTarget(Mob mob) {
         LivingEntity currentTarget = mob.getTarget();
@@ -67,8 +69,8 @@ public class MobTargetRedirectEvent {
     }
 
     @SubscribeEvent
-    public static void onLivingTick(LivingEvent.LivingTickEvent event) {
-        LivingEntity livingEntity = event.getEntity();
+    public static void onLivingTick(EntityTickEvent.Post event) {
+        if (!(event.getEntity() instanceof LivingEntity livingEntity)) return;
         if (livingEntity instanceof Mob mob) {
             if ((ModList.get().isLoaded("creature_evolution") && CreatureEvolution.isBlueDemonEntity(mob)) || (ModList.get().isLoaded("creature_evolution") && CreatureEvolution.isBbqEntity(mob))) return;
 
@@ -100,14 +102,14 @@ public class MobTargetRedirectEvent {
             return;
         }
 
-        LivingEntity newTarget = event.getNewTarget();
+        LivingEntity newTarget = event.getNewAboutToBeSetTarget();
         if (shouldBlockVillagerKnightJevTarget(mob, newTarget)) {
-            event.setNewTarget(getVillagerKnightJevReplacementTarget(mob, newTarget));
+            event.setNewAboutToBeSetTarget(getVillagerKnightJevReplacementTarget(mob, newTarget));
             return;
         }
 
         if (newTarget != null && ObedienceMobEffect.shouldBlockTarget(mob, newTarget)) {
-            event.setNewTarget(null);
+            event.setNewAboutToBeSetTarget(null);
         }
     }
 }

@@ -93,7 +93,6 @@ public final class ElasticFaceMesh {
     }
     public static void vertex(PoseStack pose, VertexConsumer v, float x, float y, float z, float u, float w,
                               int light, int overlay, float r, float g, float b, float alpha) {
-        v.vertex(pose.last().pose(), x / 16, y / 16, z / 16).color(r, g, b, alpha).uv(u, w)
-                .overlayCoords(overlay).uv2(light).normal(pose.last().normal(), 0, 0, -1).endVertex();
+        v.addVertex(pose.last().pose(), x / 16, y / 16, z / 16).setColor(r, g, b, alpha).setUv(u, w).setOverlay(overlay).setLight(light).setNormal(pose.last(), 0, 0, -1);
     }
 }

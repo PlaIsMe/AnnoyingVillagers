@@ -1,5 +1,9 @@
 package com.pla.annoyinglib.util;
-import net.minecraftforge.fml.ModList;
+
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.ModList;
 import com.pla.annoyinglib.compat.PlayerNpcFactions;
 import com.mojang.authlib.GameProfile;
 import com.pla.annoyinglib.AnnoyingLib;
@@ -19,22 +23,20 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.common.util.FakePlayer;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.EntityJoinLevelEvent;
-import net.minecraftforge.event.entity.EntityLeaveLevelEvent;
-import net.minecraftforge.event.entity.living.LivingDeathEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.event.server.ServerStartedEvent;
-import net.minecraftforge.event.server.ServerStoppingEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.neoforge.common.util.FakePlayer;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
+import net.neoforged.neoforge.event.server.ServerStoppingEvent;
+import net.neoforged.bus.api.SubscribeEvent;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
 /** Owns runtime tickets and tab rows; SavedData owns only identity and restoration coordinates. */
-@Mod.EventBusSubscriber(modid = AnnoyingLib.MODID)
+@EventBusSubscriber(modid = AnnoyingLib.MODID)
 public final class PersistentPlayerNpcManager {
     private static final TicketType<UUID> TICKET = ForceTickEntityManager.TICKET;
     private static final Map<UUID, Session> SESSIONS = new LinkedHashMap<>();
@@ -181,8 +183,8 @@ public final class PersistentPlayerNpcManager {
     }
 
     @SubscribeEvent
-    public static void tick(TickEvent.ServerTickEvent event) {
-        if (stopping || event.phase != TickEvent.Phase.END) return;
+    public static void tick(ServerTickEvent.Post event) {
+        if (stopping) return;
         MinecraftServer server = event.getServer();
         AVNpc pending;
         while ((pending = PENDING_ATTACHMENTS.poll()) != null) {

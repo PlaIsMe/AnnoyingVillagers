@@ -2,11 +2,22 @@ package com.pla.annoyinglib.network;
 
 import com.pla.annoyinglib.client.engine.CameraEngine;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraftforge.network.NetworkEvent;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-import java.util.function.Supplier;
 
-public class CPApplyShake {
+public class CPApplyShake implements CustomPacketPayload {
+
+    public static final Type<CPApplyShake> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("annoyinglib", "cp_apply_shake"));
+    public static final StreamCodec<FriendlyByteBuf, CPApplyShake> STREAM_CODEC = StreamCodec.ofMember(CPApplyShake::encode, CPApplyShake::new);
+
+    @Override
+    public Type<CPApplyShake> type() {
+        return TYPE;
+    }
+
     private final int time;
     private final float strength;
     private final float frequency;
@@ -31,14 +42,13 @@ public class CPApplyShake {
         buf.writeInt(decay_time);
     }
 
-    public void handle(Supplier<NetworkEvent.Context> context) {
-        NetworkEvent.Context ctx = context.get();
+    public void handle(IPayloadContext context) {
+        IPayloadContext ctx = context;
         ctx.enqueueWork(() -> {
             CameraEngine engine = CameraEngine.getInstance();
             if (engine != null) {
                 engine.shakeCamera(strength, time, frequency, decay_time);
             }
         });
-        ctx.setPacketHandled(true);
     }
 }

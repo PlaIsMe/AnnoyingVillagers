@@ -1,5 +1,5 @@
 package com.pla.annoyinglib.rig;
-import net.minecraftforge.fml.ModList;
+import net.neoforged.fml.ModList;
 import com.pla.annoyinglib.compat.PlayerNpcFactions;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.AxeItem;
@@ -901,4 +901,3 @@ public final class RigCombatProfiles {
         return getProfile(RigCombatStyle.UNARMED);
     }
 }
-

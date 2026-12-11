@@ -2,7 +2,7 @@ package com.pla.annoyinglib.client.renderer;
 import net.minecraft.world.item.Items;
 import com.pla.annoyinglib.compat.PlayerNpcFactions;
 import com.pla.annoyinglib.compat.CreatureEvolution;
-import net.minecraftforge.fml.ModList;
+import net.neoforged.fml.ModList;
 import com.pla.annoyinglib.compat.HerobrineVessels;
 import com.pla.annoyinglib.util.GlintColorHelper;
 import net.minecraft.world.entity.LivingEntity;

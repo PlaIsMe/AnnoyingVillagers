@@ -1,6 +1,10 @@
 package com.pla.annoyinglib.event;
+
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+
+import net.neoforged.fml.common.EventBusSubscriber;
 import com.pla.annoyinglib.compat.VillagerKingdom;
-import net.minecraftforge.fml.ModList;
+import net.neoforged.fml.ModList;
 import com.pla.annoyinglib.compat.HerobrineVessels;
 import com.pla.annoyinglib.AnnoyingLib;
 import com.pla.annoyinglib.rig.RigAnimationController;
@@ -16,17 +20,15 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.entity.living.LivingAttackEvent;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
-import net.minecraftforge.event.server.ServerStoppedEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
 
 import java.util.ArrayList;
 import java.util.List;
 
-@Mod.EventBusSubscriber(modid = AnnoyingLib.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE)
+@EventBusSubscriber(modid = AnnoyingLib.MODID, bus = EventBusSubscriber.Bus.GAME)
 public final class RigMobClashBladeEvent {
     private static final double FRONT_DOT_THRESHOLD = 0.0D;
     private static final double CLASH_RECOIL = 0.2D;
@@ -35,14 +37,14 @@ public final class RigMobClashBladeEvent {
     }
 
     @SubscribeEvent(priority = EventPriority.HIGH)
-    public static void onLivingAttack(LivingAttackEvent event) {
+    public static void onLivingAttack(LivingIncomingDamageEvent event) {
         if (!event.isCanceled() && tryClash(event.getEntity(), event.getSource())) event.setCanceled(true);
     }
 
     @SubscribeEvent(priority = EventPriority.HIGH)
-    public static void onLivingHurt(LivingHurtEvent event) {
-        // Some integrations enter actuallyHurt directly, bypassing LivingAttackEvent.
-        if (!event.isCanceled() && tryClash(event.getEntity(), event.getSource())) event.setCanceled(true);
+    public static void onLivingHurt(LivingDamageEvent.Pre event) {
+        // Some integrations enter actuallyHurt directly, bypassing LivingIncomingDamageEvent.
+        if (tryClash(event.getEntity(), event.getSource())) event.setNewDamage(0);
     }
 
     private static boolean tryClash(LivingEntity victim, DamageSource damageSource) {

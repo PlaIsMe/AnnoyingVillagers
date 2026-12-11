@@ -1,4 +1,7 @@
 {
+  "pop": {
+    "sounds": ["minecraft:random/pop"]
+  },
   "sword_whoosh": {
     "sounds": [
       {

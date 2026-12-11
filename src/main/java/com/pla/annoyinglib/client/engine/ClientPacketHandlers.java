@@ -1,12 +1,10 @@
 package com.pla.annoyinglib.client.engine;
-import com.pla.annoyinglib.util.CommonUtil;
 import static com.pla.annoyinglib.rig.RigColliderPreset.BODY;
 import static com.pla.annoyinglib.rig.RigColliderPreset.*;
 import static com.pla.annoyinglib.rig.RigColliderAnchor.*;
-import net.minecraft.core.particles.ParticleTypes;
 import com.pla.annoyinglib.network.ClientboundDiamondAttractorFx;
 import com.pla.annoyinglib.compat.PlayerNpcFactions;
-import net.minecraftforge.fml.ModList;
+import net.neoforged.fml.ModList;
 import com.pla.annoyinglib.compat.CreatureEvolution;
 import com.pla.annoyinglib.client.animation.RigClientAnimationState;
 import com.pla.annoyinglib.network.*;
@@ -14,11 +12,10 @@ import com.pla.annoyinglib.util.ExplosionFxMute;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public final class ClientPacketHandlers {
@@ -44,9 +41,6 @@ public final class ClientPacketHandlers {
         Vec3 velocity = speed == 0.0D ? Vec3.ZERO : randomUnit(rand).scale(speed);
         spawnParticle(level, particle, pos, velocity);
     }
-
-
-
 
 
     public static void handleMuteExplosionAtPos(ClientboundMuteExplosionAtPos msg) {
@@ -77,9 +71,6 @@ public final class ClientPacketHandlers {
     }
 
 
-
-
-
     public static void handleDiamondAttractor(ClientboundDiamondAttractorFx msg) {
         Level level = Minecraft.getInstance().level;
         if (level != null) DiamondAttractorVfx.start(level, msg.entityId());
@@ -92,7 +83,6 @@ public final class ClientPacketHandlers {
         minecraft.player.fallDistance = 0.0F;
         minecraft.player.setPos(msg.x(), msg.y(), msg.z());
     }
-
 
 
 }

@@ -1,15 +1,16 @@
 package com.pla.annoyinglib.client.gui.journal;
 
+import net.neoforged.fml.common.EventBusSubscriber;
+
 import com.pla.annoyinglib.AnnoyingLib;
 import com.pla.annoyinglib.clazz.Difficulty;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.bus.api.SubscribeEvent;
 
-@Mod.EventBusSubscriber(modid = AnnoyingLib.MODID, value = Dist.CLIENT)
+@EventBusSubscriber(modid = AnnoyingLib.MODID, value = Dist.CLIENT)
 public final class JournalProgression {
     private static Difficulty current;
 

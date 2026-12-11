@@ -1,6 +1,12 @@
 package com.pla.annoyinglib.event;
+
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
+
+import net.neoforged.fml.common.EventBusSubscriber;
 import com.pla.annoyinglib.compat.CreatureEvolution;
-import net.minecraftforge.fml.ModList;
+import net.neoforged.fml.ModList;
 import com.pla.annoyinglib.compat.HerobrineVessels;
 import com.pla.annoyinglib.AnnoyingLib;
 import com.pla.annoyinglib.rig.armor.ObsidianArmorController;
@@ -10,14 +16,11 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.event.entity.EntityLeaveLevelEvent;
-import net.minecraftforge.event.entity.living.LivingEquipmentChangeEvent;
-import net.minecraftforge.event.entity.living.LivingEvent;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
+import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent;
+import net.neoforged.bus.api.SubscribeEvent;
 
-@Mod.EventBusSubscriber(modid = AnnoyingLib.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE)
+@EventBusSubscriber(modid = AnnoyingLib.MODID, bus = EventBusSubscriber.Bus.GAME)
 public final class AVChestplateEvent {
     private AVChestplateEvent() {}
 
@@ -33,8 +36,9 @@ public final class AVChestplateEvent {
     }
 
     @SubscribeEvent
-    public static void onLivingTick(LivingEvent.LivingTickEvent event) {
-        ObsidianArmorController.tick(event.getEntity());
+    public static void onLivingTick(EntityTickEvent.Post event) {
+        if (!(event.getEntity() instanceof LivingEntity livingEntity)) return;
+        ObsidianArmorController.tick(livingEntity);
     }
 
     @SubscribeEvent
@@ -43,10 +47,10 @@ public final class AVChestplateEvent {
     }
 
     @SubscribeEvent
-    public static void onLivingDamage(LivingHurtEvent event) {
+    public static void onLivingDamage(LivingDamageEvent.Pre event) {
         LivingEntity wearer = event.getEntity();
         if (!(wearer instanceof Player) || !wearer.isAlive()) return;
-        float finalDamage = event.getAmount();
+        float finalDamage = event.getNewDamage();
         if (finalDamage <= 0.0F) return;
 
         ItemStack blueChest = wearer.getItemBySlot(EquipmentSlot.CHEST);

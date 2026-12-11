@@ -25,8 +25,8 @@ import com.pla.annoyinglib.client.animation.rig_animation.sword.*;
 import com.pla.annoyinglib.client.animation.rig_animation.tachi.*;
 import com.pla.annoyinglib.rig.RigAnimationId;
 import net.minecraft.client.animation.AnimationDefinition;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 
 @OnlyIn(Dist.CLIENT)
 public final class RigAnimationResolver {

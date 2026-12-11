@@ -1,7 +1,7 @@
 package com.pla.annoyinglib.mixin;
 import com.pla.annoyinglib.compat.PlayerNpcFactions;
 import com.pla.annoyinglib.compat.CreatureEvolution;
-import net.minecraftforge.fml.ModList;
+import net.neoforged.fml.ModList;
 import com.pla.annoyinglib.compat.HerobrineVessels;
 import com.pla.annoyinglib.init.AnnoyingLibModDamageTypes;
 import net.minecraft.tags.DamageTypeTags;
@@ -47,7 +47,7 @@ public abstract class PlayerMixin {
     }
 
     @Inject(method = "disableShield", at = @At("HEAD"), cancellable = true)
-    private void annoyingLib$keepEnderAegisUsable(boolean guaranteedDisable, CallbackInfo ci) {
+    private void annoyingLib$keepEnderAegisUsable(CallbackInfo ci) {
         if (ModList.get().isLoaded("herobrine_vessels") && HerobrineVessels.keepAegisUsable((Player)(Object)this)) ci.cancel();
     }
 

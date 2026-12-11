@@ -1,5 +1,7 @@
 package com.pla.annoyinglib.event;
 
+import net.neoforged.fml.common.EventBusSubscriber;
+
 import com.pla.annoyinglib.clazz.HookDisarmLaunch;
 import com.pla.annoyinglib.rig.RigAnimationController;
 import com.pla.annoyinglib.rig.RigAnimationId;
@@ -12,17 +14,16 @@ import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraftforge.event.entity.living.LivingAttackEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
 
-@Mod.EventBusSubscriber(modid = "annoyinglib", bus = Mod.EventBusSubscriber.Bus.FORGE)
+@EventBusSubscriber(modid = "annoyinglib", bus = EventBusSubscriber.Bus.GAME)
 public final class HookSwordEvent {
     private HookSwordEvent() {}
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
-    public static void onLivingAttack(LivingAttackEvent event) {
+    public static void onLivingAttack(LivingIncomingDamageEvent event) {
         if (event.isCanceled()) return;
         if (!(event.getEntity() instanceof Mob defender) || !(defender.level() instanceof ServerLevel serverLevel)) return;
 

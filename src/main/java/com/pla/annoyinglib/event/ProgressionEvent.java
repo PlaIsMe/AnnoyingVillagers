@@ -1,5 +1,13 @@
 package com.pla.annoyinglib.event;
 
+import net.minecraft.world.entity.LivingEntity;
+
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
+
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+
+import net.neoforged.fml.common.EventBusSubscriber;
+
 import com.pla.annoyinglib.AnnoyingLib;
 import com.pla.annoyinglib.clazz.Difficulty;
 import com.pla.annoyinglib.util.ProgressionUtil;
@@ -7,15 +15,12 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.living.LivingDeathEvent;
-import net.minecraftforge.event.entity.living.LivingEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.event.server.ServerStartedEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
+import net.neoforged.bus.api.SubscribeEvent;
 
-@Mod.EventBusSubscriber(modid = AnnoyingLib.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE)
+@EventBusSubscriber(modid = AnnoyingLib.MODID, bus = EventBusSubscriber.Bus.GAME)
 public final class ProgressionEvent {
     private ProgressionEvent() {
     }
@@ -26,8 +31,8 @@ public final class ProgressionEvent {
     }
 
     @SubscribeEvent
-    public static void onServerTick(TickEvent.ServerTickEvent event) {
-        if (event.phase == TickEvent.Phase.END && event.getServer().getTickCount() % 20 == 0) {
+    public static void onServerTick(ServerTickEvent.Post event) {
+        if (event.getServer().getTickCount() % 20 == 0) {
             ProgressionUtil.reconcileDragonFightProgression(event.getServer());
         }
     }
@@ -55,8 +60,9 @@ public final class ProgressionEvent {
     }
 
     @SubscribeEvent
-    public static void onLivingTick(LivingEvent.LivingTickEvent event) {
-        if (event.getEntity() instanceof EnderDragon dragon
+    public static void onLivingTick(EntityTickEvent.Post event) {
+        if (!(event.getEntity() instanceof LivingEntity livingEntity)) return;
+        if (livingEntity instanceof EnderDragon dragon
                 && dragon.dragonDeathTime > 0
                 && dragon.level() instanceof ServerLevel level) {
             ProgressionUtil.increaseDifficulty(level.getServer(), Difficulty.HARD);

@@ -129,7 +129,7 @@ public class InventoryViewerMenu extends AbstractContainerMenu {
     }
 
     private void addEquipmentSlot(Container equipmentInventory, int slotIndex, int x, int y) {
-        addSlot(new EquipmentViewerSlot(equipmentInventory, slotIndex, x, y, EQUIPMENT_SLOTS[slotIndex]));
+        addSlot(new EquipmentViewerSlot(target, equipmentInventory, slotIndex, x, y, EQUIPMENT_SLOTS[slotIndex]));
     }
 
     private static LivingEntity resolveTarget(Inventory playerInventory, int entityId) {
@@ -146,10 +146,12 @@ public class InventoryViewerMenu extends AbstractContainerMenu {
 
     private static class EquipmentViewerSlot extends Slot {
         private final EquipmentSlot equipmentSlot;
+        private final LivingEntity containerOwner;
 
-        private EquipmentViewerSlot(Container container, int slot, int x, int y, EquipmentSlot equipmentSlot) {
+        private EquipmentViewerSlot(LivingEntity containerOwner, Container container, int slot, int x, int y, EquipmentSlot equipmentSlot) {
             super(container, slot, x, y);
             this.equipmentSlot = equipmentSlot;
+            this.containerOwner = containerOwner;
         }
 
         @Override
@@ -157,7 +159,7 @@ public class InventoryViewerMenu extends AbstractContainerMenu {
             if (this.equipmentSlot == EquipmentSlot.MAINHAND || this.equipmentSlot == EquipmentSlot.OFFHAND) {
                 return true;
             }
-            return LivingEntity.getEquipmentSlotForItem(stack) == this.equipmentSlot;
+            return containerOwner.getEquipmentSlotForItem(stack) == this.equipmentSlot;
         }
     }
 
@@ -205,7 +207,7 @@ public class InventoryViewerMenu extends AbstractContainerMenu {
             EquipmentSlot equipmentSlot = EQUIPMENT_SLOTS[slot];
             return equipmentSlot == EquipmentSlot.MAINHAND
                     || equipmentSlot == EquipmentSlot.OFFHAND
-                    || LivingEntity.getEquipmentSlotForItem(stack) == equipmentSlot;
+                    || target.getEquipmentSlotForItem(stack) == equipmentSlot;
         }
 
         private void syncSlot(int slot) {

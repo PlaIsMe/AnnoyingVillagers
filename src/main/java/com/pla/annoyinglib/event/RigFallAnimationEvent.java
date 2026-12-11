@@ -1,18 +1,22 @@
 package com.pla.annoyinglib.event;
 
+import net.minecraft.world.entity.LivingEntity;
+
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
+
+import net.neoforged.fml.common.EventBusSubscriber;
+
 import com.pla.annoyinglib.AnnoyingLib;
 import com.pla.annoyinglib.rig.RigAnimationController;
 import com.pla.annoyinglib.rig.RigAnimationId;
 import com.pla.annoyinglib.rig.RigStunController;
 import net.minecraft.world.entity.Mob;
-import net.minecraftforge.event.entity.living.LivingEvent;
-import net.minecraftforge.event.entity.living.LivingFallEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
+import net.neoforged.bus.api.SubscribeEvent;
 
 /** Mirrors Epic Fight's useful distinction: a fast airborne pose while falling,
  * followed by a short landing reaction when the mob reaches the ground. */
-@Mod.EventBusSubscriber(modid = AnnoyingLib.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE)
+@EventBusSubscriber(modid = AnnoyingLib.MODID, bus = EventBusSubscriber.Bus.GAME)
 public final class RigFallAnimationEvent {
     private static final double FALLING_Y_VELOCITY = -0.55D;
     private static final float MIN_FALL_DISTANCE = 3.0F;
@@ -20,8 +24,9 @@ public final class RigFallAnimationEvent {
     private RigFallAnimationEvent() {}
 
     @SubscribeEvent
-    public static void onLivingTick(LivingEvent.LivingTickEvent event) {
-        if (!(event.getEntity() instanceof Mob mob)
+    public static void onLivingTick(EntityTickEvent.Post event) {
+        if (!(event.getEntity() instanceof LivingEntity livingEntity)) return;
+        if (!(livingEntity instanceof Mob mob)
                 || mob.level().isClientSide
                 || !RigStunController.supports(mob)
                 || !mob.isAlive()

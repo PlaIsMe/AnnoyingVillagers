@@ -3,11 +3,11 @@ package com.pla.annoyinglib.network;
 import com.pla.annoyinglib.client.engine.ClientPacketHandlers;
 import com.pla.annoyinglib.rig.RigAnimationId;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.DistExecutor;
-import net.minecraftforge.network.NetworkEvent;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-import java.util.function.Supplier;
 
 /**
  * Server-authoritative rig animation timing. Trail timing is deliberately sent with the
@@ -15,7 +15,16 @@ import java.util.function.Supplier;
  * first attack-window start through the final attack-window end.
  */
 public record ClientboundRigAnimation(int entityId, RigAnimationId animationId, int durationTicks,
-                                      int trailStartTick, int trailEndTickExclusive) {
+                                      int trailStartTick, int trailEndTickExclusive) implements CustomPacketPayload {
+
+    public static final Type<ClientboundRigAnimation> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("annoyinglib", "clientbound_rig_animation"));
+    public static final StreamCodec<FriendlyByteBuf, ClientboundRigAnimation> STREAM_CODEC = StreamCodec.ofMember(ClientboundRigAnimation::encode, ClientboundRigAnimation::decode);
+
+    @Override
+    public Type<ClientboundRigAnimation> type() {
+        return TYPE;
+    }
+
     public static final int NO_TRAIL_TICK = -1;
 
     public static void encode(ClientboundRigAnimation msg, FriendlyByteBuf buf) {
@@ -36,9 +45,8 @@ public record ClientboundRigAnimation(int entityId, RigAnimationId animationId, 
         );
     }
 
-    public static void handle(ClientboundRigAnimation msg, Supplier<NetworkEvent.Context> ctx) {
-        NetworkEvent.Context c = ctx.get();
-        c.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> ClientPacketHandlers.handleRigAnimation(msg)));
-        c.setPacketHandled(true);
+    public static void handle(ClientboundRigAnimation msg, IPayloadContext ctx) {
+        IPayloadContext c = ctx;
+        c.enqueueWork(() -> ClientPacketHandlers.handleRigAnimation(msg));
     }
 }

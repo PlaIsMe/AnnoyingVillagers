@@ -1,6 +1,8 @@
 package com.pla.annoyinglib.client.model;
 
-import net.minecraftforge.fml.ModList;
+import net.minecraft.util.FastColor.ARGB32;
+
+import net.neoforged.fml.ModList;
 import com.pla.annoyinglib.compat.HerobrineVessels;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -104,17 +106,21 @@ public class ModelRig<T extends Mob> extends HumanoidModel<T> {
     public ElasticFaceMesh.Shape talkingFaceShape() { return talkingFaceShape; }
 
     @Override
-    public void renderToBuffer(PoseStack pose, VertexConsumer vertices, int light, int overlay, float r, float g, float b, float a) {
+    public void renderToBuffer(PoseStack pose, VertexConsumer vertices, int light, int overlay, int color) {
+        float r = ARGB32.red(color) / 255.0F;
+        float g = ARGB32.green(color) / 255.0F;
+        float b = ARGB32.blue(color) / 255.0F;
+        float a = ARGB32.alpha(color) / 255.0F;
         if (talkingFaceShape == null || talkingFaceShape.weight() <= 0 || young || !head.visible) {
-            super.renderToBuffer(pose, vertices, light, overlay, r, g, b, a);
+            super.renderToBuffer(pose, vertices, light, overlay, color);
             return;
         }
         head.visible = false;
-        try { super.renderToBuffer(pose, vertices, light, overlay, r, g, b, a); }
+        try { super.renderToBuffer(pose, vertices, light, overlay, color); }
         finally { head.visible = true; }
         pose.pushPose();
         head.translateAndRotate(pose);
-        talkingHeadShell.render(pose, vertices, light, overlay, r, g, b, a);
+        talkingHeadShell.render(pose, vertices, light, overlay, color);
         if (coveredSpeechProfile != null) CoveredSpeechFace.skin(pose, vertices, coveredSpeechProfile, talkingFaceShape, light, overlay, r, g, b, a);
         else ElasticFaceMesh.skin(pose, vertices, talkingFaceProfile, talkingFaceShape, light, overlay, r, g, b, a);
         pose.popPose();

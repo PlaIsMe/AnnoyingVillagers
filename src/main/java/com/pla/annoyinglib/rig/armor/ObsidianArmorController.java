@@ -1,6 +1,8 @@
 package com.pla.annoyinglib.rig.armor;
 
-import net.minecraftforge.fml.ModList;
+import com.pla.annoyinglib.util.EnchantmentUtil;
+
+import net.neoforged.fml.ModList;
 import com.pla.annoyinglib.compat.HerobrineVessels;
 import com.pla.annoyinglib.init.AnnoyingLibModSounds;
 import com.pla.annoyinglib.rig.LockableRigAttackAnimation;
@@ -15,9 +17,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.MobType;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -187,11 +187,11 @@ public final class ObsidianArmorController {
     public static float armorSpikeDamage(LivingEntity wearer, ObsidianArmorPart part) {
         float baseDamage = part == ObsidianArmorPart.CHESTPLATE ? CHESTPLATE_BASE_DAMAGE : HELMET_BASE_DAMAGE;
         ItemStack armor = wearer.getItemBySlot(part.slot());
-        int protectionLevel = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.ALL_DAMAGE_PROTECTION, armor);
+        int protectionLevel = EnchantmentUtil.getLevel(Enchantments.PROTECTION, armor);
         // Reuse vanilla Sharpness' exact level-to-damage curve, but feed it the
         // Protection level from the armor piece that produced this spike hit.
         float protectionBonus = protectionLevel > 0
-                ? Enchantments.SHARPNESS.getDamageBonus(protectionLevel, MobType.UNDEFINED)
+                ? (0.5F * protectionLevel + 0.5F)
                 : 0.0F;
         return baseDamage + protectionBonus;
     }

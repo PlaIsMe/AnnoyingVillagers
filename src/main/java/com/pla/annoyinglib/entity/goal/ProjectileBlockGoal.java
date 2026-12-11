@@ -1,5 +1,9 @@
 package com.pla.annoyinglib.entity.goal;
 
+import net.minecraft.world.item.alchemy.PotionContents;
+
+import net.minecraft.core.component.DataComponents;
+
 import com.pla.annoyinglib.clazz.AVNpc;
 import com.pla.annoyinglib.rig.RigAnimationController;
 import com.pla.annoyinglib.rig.RigAnimationId;
@@ -18,7 +22,6 @@ import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.projectile.ThrownPotion;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.alchemy.PotionUtils;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
@@ -198,8 +201,8 @@ public class ProjectileBlockGoal extends Goal {
         }
 
         if (projectile instanceof ThrownPotion thrownPotion) {
-            var effects = PotionUtils.getMobEffects(thrownPotion.getItem());
-            if (effects.isEmpty() || effects.stream().allMatch(effect -> effect.getEffect().isBeneficial())) {
+            var potion = thrownPotion.getItem().getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY);
+            if (!potion.hasEffects() || java.util.stream.StreamSupport.stream(potion.getAllEffects().spliterator(), false).allMatch(effect -> effect.getEffect().value().isBeneficial())) {
                 return false;
             }
         }

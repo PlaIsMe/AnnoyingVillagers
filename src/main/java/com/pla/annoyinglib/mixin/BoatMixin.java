@@ -1,6 +1,6 @@
 package com.pla.annoyinglib.mixin;
 import com.pla.annoyinglib.compat.CreatureEvolution;
-import net.minecraftforge.fml.ModList;
+import net.neoforged.fml.ModList;
 import com.pla.annoyinglib.compat.HerobrineVessels;
 import com.pla.annoyinglib.clazz.AVNpc;
 import net.minecraft.world.entity.Entity;

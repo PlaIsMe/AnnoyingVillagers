@@ -1,7 +1,6 @@
 package com.pla.annoyinglib.entity.goal;
 import com.pla.annoyinglib.util.SharedWeaponHooks;
-import net.minecraft.world.item.Items;
-import net.minecraftforge.fml.ModList;
+import net.neoforged.fml.ModList;
 import com.pla.annoyinglib.compat.PlayerNpcFactions;
 import com.pla.annoyinglib.clazz.AVNpc;
 import com.pla.annoyinglib.clazz.FishingRodUser;

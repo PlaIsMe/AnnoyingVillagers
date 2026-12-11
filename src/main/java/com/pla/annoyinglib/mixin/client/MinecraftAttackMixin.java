@@ -1,7 +1,7 @@
 package com.pla.annoyinglib.mixin.client;
 import com.pla.annoyinglib.compat.CreatureEvolution;
 import com.pla.annoyinglib.compat.VillagerKingdom;
-import net.minecraftforge.fml.ModList;
+import net.neoforged.fml.ModList;
 import com.pla.annoyinglib.compat.HerobrineVessels;
 import com.pla.annoyinglib.util.VanillaWeaponAbilityUtil;
 import net.minecraft.client.Minecraft;

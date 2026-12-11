@@ -2,9 +2,8 @@ package com.pla.annoyinglib.recipe;
 
 import com.pla.annoyinglib.init.AnnoyingLibModItems;
 import com.pla.annoyinglib.init.AnnoyingLibModRecipes;
-import net.minecraft.core.RegistryAccess;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.inventory.CraftingContainer;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
@@ -14,15 +13,15 @@ import net.minecraft.world.level.Level;
 
 /** One book in the table's center, and one arrow in each of any two other slots. */
 public final class EnchantedArrowRecipe extends CustomRecipe {
-    public EnchantedArrowRecipe(ResourceLocation id, CraftingBookCategory category) {
-        super(id, category);
+    public EnchantedArrowRecipe(CraftingBookCategory category) {
+        super(category);
     }
 
     @Override
-    public boolean matches(CraftingContainer grid, Level level) {
-        if (grid.getWidth() != 3 || grid.getHeight() != 3 || !grid.getItem(4).is(Items.ENCHANTED_BOOK)) return false;
+    public boolean matches(CraftingInput grid, Level level) {
+        if (grid.width() != 3 || grid.height() != 3 || !grid.getItem(4).is(Items.ENCHANTED_BOOK)) return false;
         int arrows = 0;
-        for (int slot = 0; slot < grid.getContainerSize(); slot++) {
+        for (int slot = 0; slot < grid.size(); slot++) {
             if (slot == 4) continue;
             ItemStack stack = grid.getItem(slot);
             if (stack.isEmpty()) continue;
@@ -33,12 +32,12 @@ public final class EnchantedArrowRecipe extends CustomRecipe {
     }
 
     @Override
-    public ItemStack assemble(CraftingContainer grid, RegistryAccess registries) {
+    public ItemStack assemble(CraftingInput grid, HolderLookup.Provider registries) {
         return new ItemStack(AnnoyingLibModItems.ENCHANTED_ARROW.get());
     }
 
     @Override
-    public ItemStack getResultItem(RegistryAccess registries) {
+    public ItemStack getResultItem(HolderLookup.Provider registries) {
         return new ItemStack(AnnoyingLibModItems.ENCHANTED_ARROW.get());
     }
 

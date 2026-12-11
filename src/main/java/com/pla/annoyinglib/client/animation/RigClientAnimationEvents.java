@@ -1,15 +1,16 @@
 package com.pla.annoyinglib.client.animation;
 
-import net.minecraftforge.fml.ModList;
+import net.neoforged.fml.common.EventBusSubscriber;
+
+import net.neoforged.fml.ModList;
 import com.pla.annoyinglib.compat.HerobrineVessels;
 import com.pla.annoyinglib.AnnoyingLib;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.event.level.LevelEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.event.level.LevelEvent;
+import net.neoforged.bus.api.SubscribeEvent;
 
 /** Prevents entity-id reuse from inheriting one-shot state after leaving a world. */
-@Mod.EventBusSubscriber(modid = AnnoyingLib.MODID, value = Dist.CLIENT)
+@EventBusSubscriber(modid = AnnoyingLib.MODID, value = Dist.CLIENT)
 public final class RigClientAnimationEvents {
     private RigClientAnimationEvents() {}
 

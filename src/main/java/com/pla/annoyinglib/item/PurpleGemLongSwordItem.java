@@ -5,15 +5,13 @@ import com.pla.annoyinglib.rig.RigCombatProfileProvider;
 import com.pla.annoyinglib.rig.RigCombatStyle;
 import com.pla.annoyinglib.rig.RigDualWieldGroup;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.SwordItem;
-import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.crafting.Ingredient;
 import org.jetbrains.annotations.NotNull;
 
-public class PurpleGemLongSwordItem extends SwordItem implements RigCombatProfileProvider {
+public class PurpleGemLongSwordItem extends LegacySwordItem implements RigCombatProfileProvider {
 
     public PurpleGemLongSwordItem() {
-        super(new Tier() {
+        super(new LegacyTier() {
             public int getUses() {
                 return 2561;
             }

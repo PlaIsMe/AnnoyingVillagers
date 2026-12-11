@@ -1,11 +1,9 @@
 package com.pla.annoyinglib.util;
 
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.MobType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 
 public final class WeaponEnchantmentDamageUtil {
@@ -26,8 +24,8 @@ public final class WeaponEnchantmentDamageUtil {
             return 0.0F;
         }
 
-        int sharpnessLevel = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.SHARPNESS, weaponStack);
-        return sharpnessLevel > 0 ? Enchantments.SHARPNESS.getDamageBonus(sharpnessLevel, MobType.UNDEFINED) : 0.0F;
+        int sharpnessLevel = EnchantmentUtil.getLevel(Enchantments.SHARPNESS, weaponStack);
+        return sharpnessLevel > 0 ? (0.5F * sharpnessLevel + 0.5F) : 0.0F;
     }
 
     private static ItemStack findWeaponStack(LivingEntity owner, Class<? extends Item> weaponClass) {

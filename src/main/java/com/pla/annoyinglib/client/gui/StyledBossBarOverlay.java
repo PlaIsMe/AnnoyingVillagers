@@ -1,5 +1,7 @@
 package com.pla.annoyinglib.client.gui;
 
+import net.neoforged.fml.common.EventBusSubscriber;
+
 import com.pla.annoyinglib.AnnoyingLib;
 import com.pla.annoyinglib.bossbar.BossBarHead;
 import com.pla.annoyinglib.bossbar.BossBarStyle;
@@ -9,17 +11,16 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
-import net.minecraftforge.client.event.CustomizeGuiOverlayEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.CustomizeGuiOverlayEvent;
+import net.neoforged.bus.api.SubscribeEvent;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
 /** Opt-in UUID-based rendering. Ordinary vanilla/other-mod boss bars remain untouched. */
-@Mod.EventBusSubscriber(modid = AnnoyingLib.MODID, value = Dist.CLIENT)
+@EventBusSubscriber(modid = AnnoyingLib.MODID, value = Dist.CLIENT)
 public final class StyledBossBarOverlay {
     private static final int WIDTH = 220;
     private static final Map<UUID, ClientboundBossBarStyle> STYLES = new HashMap<>();

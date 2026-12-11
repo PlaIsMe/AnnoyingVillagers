@@ -1,144 +1,82 @@
 plugins {
-    id 'eclipse'
+    id 'java-library'
     id 'idea'
-    id 'maven-publish'
-    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
-    id 'org.parchmentmc.librarian.forgegradle' version '1.+'
-    id 'org.spongepowered.mixin' version '0.7.+'
+    id 'net.neoforged.moddev' version '1.0.21'
 }
 
 version = mod_version
 group = mod_group_id
-
-base {
-    archivesName = "AnnoyingLib-1.20.1"
-}
-
-java.toolchain.languageVersion = JavaLanguageVersion.of(17)
-
-println "Java: ${System.getProperty 'java.version'}, JVM: ${System.getProperty 'java.vm.version'} (${System.getProperty 'java.vendor'}), Arch: ${System.getProperty 'os.arch'}"
-minecraft {
-    mappings channel: mapping_channel, version: mapping_version
-    accessTransformer = file('src/main/resources/META-INF/accesstransformer.cfg')
-
-    copyIdeResources = true
-
-    runs {
-        configureEach {
-            workingDirectory project.file('run')
-            property 'forge.logging.markers', 'REGISTRIES'
-            property 'forge.logging.console.level', 'debug'
-
-            mods {
-                "${mod_id}" {
-                    source sourceSets.main
-                }
-            }
-        }
-
-        client {
-            property 'forge.enabledGameTestNamespaces', mod_id
-        }
-
-        server {
-            property 'forge.enabledGameTestNamespaces', mod_id
-            args '--nogui'
-        }
-
-        gameTestServer {
-            property 'forge.enabledGameTestNamespaces', mod_id
-        }
-
-        data {
-            workingDirectory project.file('run-data')
-            args '--mod', mod_id, '--all', '--output', file('src/generated/resources/'), '--existing', file('src/main/resources/')
-        }
-    }
-}
-
-sourceSets.main.resources { srcDirs = ['src/main/resources', 'src/generated/resources'] }
+base.archivesName = 'AnnoyingLib-1.21.1'
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 repositories {
+    flatDir { dirs 'libs' }
     mavenCentral()
     maven {
-        url = uri("https://cursemaven.com")
+        url = 'https://cursemaven.com'
+        content { includeGroup 'curse.maven' }
     }
-    flatDir { dir 'libs' }
-}
-
-mixin {
-    add sourceSets.main, 'annoyinglib.mixins.refmap.json'
-    config 'annoyinglib.mixins.json'
 }
 
 dependencies {
-    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+    implementation 'curse.maven:smart-npc-1709932:9623514'
+    implementation 'curse.maven:architectury-api-419699:9608861'
 
-    implementation fg.deobf("local:TheCreators-1.20.1:1.0.0")
-    implementation fg.deobf("local:PlayerNpcFactions-1.20.1:1.0.0")
-    implementation fg.deobf("local:CreatureEvolution-1.20.1:1.0.0")
-    implementation fg.deobf("local:VillagerKingdom-1.20.1:1.0.0")
-    implementation fg.deobf("local:HerobrineVessels-1.20.1:1.0.0")
+    implementation 'curse.maven:cloth-config-348521:5729127'
+    compileOnly 'curse.maven:player-animation-library-1283899:8674792'
+    implementation 'curse.maven:playeranimator-658587:7389814'
+    implementation 'curse.maven:better-combat-by-daedelus-639842:8430183'
+    implementation 'curse.maven:punchy-1374153:10142462'
+    implementation 'local:HerobrineVessels-1.21.1:1.0.0'
 
-    compileOnly fg.deobf("curse.maven:smart-npc-1709932:9424489")
-
-    compileOnly fg.deobf("curse.maven:architectury-api-419699:5137938")
-
-    implementation fg.deobf("curse.maven:cloth-config-348521:5729105")
-    implementation fg.deobf("curse.maven:playeranimator-658587:4587214")
-    implementation fg.deobf("curse.maven:better-combat-by-daedelus-639842:7287334")
-    implementation fg.deobf("curse.maven:punchy-1374153:9537311")
-
-    compileOnly(annotationProcessor("io.github.llamalad7:mixinextras-common:0.5.0"))
-
-    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    // These sibling mods remain on Forge 1.20.1.
+    // implementation 'local:TheCreators-1.20.1:1.0.0'
+    // implementation 'local:PlayerNpcFactions-1.20.1:1.0.0'
+    // implementation 'local:CreatureEvolution-1.20.1:1.0.0'
+    // implementation 'local:VillagerKingdom-1.20.1:1.0.0'
 }
 
-tasks.named('processResources', ProcessResources).configure {
-    var replaceProperties = [
-            minecraft_version: minecraft_version, minecraft_version_range: minecraft_version_range,
-            forge_version: forge_version, forge_version_range: forge_version_range,
-            loader_version_range: loader_version_range,
-            mod_id: mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version,
-            mod_authors: mod_authors, mod_description: mod_description,
-    ]
-    inputs.properties replaceProperties
+sourceSets.main.resources.srcDir 'src/generated/resources'
 
-    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
-        expand replaceProperties + [project: project]
+neoForge {
+    version = neo_version
+    parchment {
+        minecraftVersion = minecraft_version
+        mappingsVersion = parchment_mappings_version
     }
-}
-tasks.named('jar', Jar).configure {
-    destinationDirectory = file('C:/Users/Admin/Desktop/Minecraft/delivery/annoyinglib')
-    manifest {
-        attributes([
-                'Specification-Title'     : mod_id,
-                'Specification-Vendor'    : mod_authors,
-                'Specification-Version'   : '1', // We are version 1 of ourselves
-                'Implementation-Title'    : project.name,
-                'Implementation-Version'  : project.jar.archiveVersion,
-                'Implementation-Vendor'   : mod_authors,
-                'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ"),
-                'MixinConfigs'            : 'annoyinglib.mixins.json'
-        ])
+    accessTransformers = files('src/main/resources/META-INF/accesstransformer.cfg')
+    mods {
+        annoyinglib { sourceSet(sourceSets.main) }
     }
-
-    finalizedBy 'reobfJar'
-}
-
-publishing {
-    publications {
-        register('mavenJava', MavenPublication) {
-            artifact jar
+    runs {
+        client {
+            client()
+            gameDirectory = file('run-neoforge')
         }
-    }
-    repositories {
-        maven {
-            url "file://${project.projectDir}/mcmodsrepo"
+        server {
+            server()
+            gameDirectory = file('run-neoforge-server')
+            programArgument '--nogui'
         }
     }
 }
-
-tasks.withType(JavaCompile).configureEach {
+tasks.named('compileJava', JavaCompile) {
     options.encoding = 'UTF-8'
+}
+
+tasks.named('processResources', ProcessResources) {
+    def metadata = [
+            minecraft_version_range: minecraft_version_range,
+            neo_version_range: neo_version_range,
+            loader_version_range: loader_version_range,
+            mod_id: mod_id, mod_name: mod_name, mod_license: mod_license,
+            mod_version: mod_version, mod_authors: mod_authors, mod_description: mod_description
+    ]
+    inputs.properties metadata
+    filesMatching(['META-INF/neoforge.mods.toml', 'pack.mcmeta']) { expand metadata }
+}
+
+tasks.named('jar', Jar) {
+    destinationDirectory = file('C:/Users/Admin/Desktop/Minecraft/delivery/annoyinglib')
+    manifest.attributes('Implementation-Version': project.version)
 }

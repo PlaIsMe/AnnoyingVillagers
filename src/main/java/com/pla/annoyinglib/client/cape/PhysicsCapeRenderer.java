@@ -1,5 +1,9 @@
 package com.pla.annoyinglib.client.cape;
 
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+
+import net.neoforged.fml.common.EventBusSubscriber;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
@@ -11,19 +15,17 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.RenderLivingEvent;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.client.event.RenderLivingEvent;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.SubscribeEvent;
 import org.joml.Matrix4f;
 
 import java.util.Map;
 import java.util.WeakHashMap;
 
 /** Opt-in renderer; Forge captures the model's frame without changing vanilla cape code. */
-@Mod.EventBusSubscriber(modid="annoyinglib", value=Dist.CLIENT)
+@EventBusSubscriber(modid="annoyinglib", value=Dist.CLIENT)
 public final class PhysicsCapeRenderer {
     private static final Map<LivingEntity, Matrix4f> ROOTS = new WeakHashMap<>();
     private static final Map<LivingEntity, State> STATES = new WeakHashMap<>();
@@ -36,8 +38,8 @@ public final class PhysicsCapeRenderer {
         ROOTS.put(event.getEntity(),new Matrix4f(event.getPoseStack().last().pose()).invert());
     }
     @SubscribeEvent public static void after(RenderLivingEvent.Post<?, ?> event) { ROOTS.remove(event.getEntity()); }
-    @SubscribeEvent public static void tick(TickEvent.ClientTickEvent event) {
-        if(event.phase!=TickEvent.Phase.END) return;
+    @SubscribeEvent public static void tick(ClientTickEvent.Post event) {
+
         Level current=Minecraft.getInstance().level;
         if(current!=level){STATES.clear();ROOTS.clear();level=current;}
         else if(current!=null) {
@@ -108,10 +110,8 @@ public final class PhysicsCapeRenderer {
     private static void corner(VertexConsumer vertex, PoseStack pose, double[] p, double[] normal,
                                int i, float u, float v, int side, int light) {
         int color=side>0?255:180;
-        vertex.vertex(pose.last().pose(),(float)(p[i]+normal[i]*side*.0005),
-                        (float)(p[i+1]+normal[i+1]*side*.0005),(float)(p[i+2]+normal[i+2]*side*.0005))
-                .color(color,color,color,255).uv(u,v).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light)
-                .normal(pose.last().normal(),(float)normal[i]*side,(float)normal[i+1]*side,(float)normal[i+2]*side).endVertex();
+        vertex.addVertex(pose.last().pose(),(float)(p[i]+normal[i]*side*.0005),
+                        (float)(p[i+1]+normal[i+1]*side*.0005),(float)(p[i+2]+normal[i+2]*side*.0005)).setColor(color,color,color,255).setUv(u,v).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose.last(),(float)normal[i]*side,(float)normal[i+1]*side,(float)normal[i+2]*side);
     }
     private static final class State {
         final CapeType type;

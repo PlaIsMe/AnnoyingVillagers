@@ -1,5 +1,7 @@
 package com.pla.annoyinglib.util;
 
+import net.minecraft.core.HolderLookup;
+
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -18,8 +20,7 @@ public final class ForceTickEntityData extends SavedData {
     private final Map<UUID, Entry> entries = new LinkedHashMap<>();
 
     public static ForceTickEntityData get(MinecraftServer server) {
-        return server.overworld().getDataStorage().computeIfAbsent(
-                ForceTickEntityData::load, ForceTickEntityData::new, "annoyinglib_force_tick_entities");
+        return server.overworld().getDataStorage().computeIfAbsent(new SavedData.Factory<>(ForceTickEntityData::new, (tag, registries) -> ForceTickEntityData.load(tag), null), "annoyinglib_force_tick_entities");
     }
 
     public static ForceTickEntityData load(CompoundTag tag) {
@@ -37,7 +38,7 @@ public final class ForceTickEntityData extends SavedData {
     }
 
     @Override
-    public CompoundTag save(CompoundTag tag) {
+    public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         ListTag list = new ListTag();
         for (Entry entry : entries.values()) {
             CompoundTag saved = new CompoundTag();

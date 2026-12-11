@@ -11,8 +11,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -42,7 +42,7 @@ public class GroundSlamParticle extends NoRenderParticle {
             if (originalState != null) blockState = originalState;
         }
 
-        if (!blockState.shouldSpawnParticlesOnBreak()) return;
+        if (!blockState.shouldSpawnTerrainParticles()) return;
 
         Minecraft minecraft = Minecraft.getInstance();
         int count = Math.max(0, (int) particleCount);

@@ -1,5 +1,7 @@
 package com.pla.annoyinglib.world.structure;
 
+import net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings;
+
 import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
@@ -52,7 +54,7 @@ public final class TerrainTemplatePiece extends TemplateStructurePiece {
 
     private void configure() {
         BoundingBox original = template.getBoundingBox(placeSettings, templatePosition);
-        placeSettings.setKeepLiquids(!mode.equals("ship") && !mode.equals("scar"));
+        placeSettings.setLiquidSettings(mode.equals("ship") || mode.equals("scar") ? LiquidSettings.IGNORE_WATERLOGGING : LiquidSettings.APPLY_WATERLOGGING);
         placeSettings.addProcessor(new TerrainProcessor(mode, original.minX(), original.minZ(), original.getXSpan(), heightOffsets));
         // Excavation reads the already-generated local chunk heightmap at placement time.
         // A fixed margin keeps saved bounds stable before/after partial chunk generation.

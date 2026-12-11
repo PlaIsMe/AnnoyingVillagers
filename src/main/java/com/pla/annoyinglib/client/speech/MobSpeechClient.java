@@ -1,5 +1,9 @@
 package com.pla.annoyinglib.client.speech;
 
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+
+import net.neoforged.fml.common.EventBusSubscriber;
+
 import com.pla.annoyinglib.AnnoyingLib;
 import com.pla.annoyinglib.client.camera.CinematicCameraController;
 import com.pla.annoyinglib.network.ClientboundMobSpeech;
@@ -13,17 +17,15 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
-import net.minecraftforge.client.event.RenderGuiEvent;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.RenderGuiEvent;
+import net.neoforged.bus.api.SubscribeEvent;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-@Mod.EventBusSubscriber(modid = AnnoyingLib.MODID, value = Dist.CLIENT)
+@EventBusSubscriber(modid = AnnoyingLib.MODID, value = Dist.CLIENT)
 public final class MobSpeechClient {
     private static final Map<UUID, Playback> PLAYING = new HashMap<>();
     private MobSpeechClient() {}
@@ -68,9 +70,9 @@ public final class MobSpeechClient {
         return playback == null || playback.level != entity.level() ? null : playback.track.framing(playback.seconds());
     }
 
-    @SubscribeEvent public static void tick(TickEvent.ClientTickEvent event) {
+    @SubscribeEvent public static void tick(ClientTickEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
-        if (event.phase != TickEvent.Phase.END || mc.isPaused()) return;
+        if (mc.isPaused()) return;
         PLAYING.values().removeIf(playback -> {
             Entity entity = playback.entity();
             if (playback.level != mc.level || mc.player == null || playback.age >= playback.message.durationTicks()
@@ -143,7 +145,7 @@ public final class MobSpeechClient {
             Entity entity = level.getEntity(message.entityId());
             return entity != null && entity.getUUID().equals(message.uuid()) ? entity : null;
         }
-        float seconds() { return (age + Minecraft.getInstance().getFrameTime()) * message.pitch() / 20F; }
+        float seconds() { return (age + Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false)) * message.pitch() / 20F; }
         void stop() { if (voice != null) Minecraft.getInstance().getSoundManager().stop(voice); }
     }
 

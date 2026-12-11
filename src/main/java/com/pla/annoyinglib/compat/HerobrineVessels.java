@@ -1,13 +1,14 @@
 package com.pla.annoyinglib.compat;
 
+import com.pla.annoyinglib.util.ProfileData;
+
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+
 import com.pla.annoyinglib.rig.RigAbilityItemProvider;
 import com.pla.herobrine_vessels.clazz.FakePlayer;
-import net.minecraft.core.BlockPos;
-import net.minecraft.world.entity.projectile.AbstractArrow;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.pla.annoyinglib.AnnoyingLib;
 import com.pla.annoyinglib.clazz.DangerousReaction;
 import com.pla.annoyinglib.client.animation.rig_animation.living.HerobrineLivingAnimations;
 import com.pla.annoyinglib.client.animation.rig_animation.living.LivingAnimations;
@@ -98,16 +99,13 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.animation.AnimationDefinition;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.NbtUtils;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -123,16 +121,14 @@ import net.minecraft.world.entity.projectile.FishingHook;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.entity.living.LivingEquipmentChangeEvent;
-import net.minecraftforge.event.entity.living.LivingHurtEvent;
-import net.minecraftforge.event.entity.living.ShieldBlockEvent;
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.network.PacketDistributor;
+import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent;
+import net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent;
+import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.network.PacketDistributor;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
@@ -177,7 +173,7 @@ public final class HerobrineVessels {
         var profile = playerNpcEntity.getProfile();
         CompoundTag identity = new CompoundTag();
         if (username != null && !username.isBlank()) identity.putString("Username", username);
-        if (profile != null) identity.put("Profile", NbtUtils.writeGameProfile(new CompoundTag(), profile));
+        if (profile != null) identity.put("Profile", ProfileData.write(profile));
         clone.getPersistentData().put("PossessionIdentity", identity);
         if (clone instanceof LowHerobrineCloneEntity low) {
             if (username != null && !username.isBlank()) low.setUsername(username);
@@ -513,7 +509,7 @@ public final class HerobrineVessels {
 
     // Legacy hook: RigStunCombatEvent.java:85
     public static boolean isGroundStuck(LivingEntity victim) {
-        return victim.hasEffect(HerobrineVesselsModMobEffects.GROUND_STUCK.get());
+        return victim.hasEffect(HerobrineVesselsModMobEffects.GROUND_STUCK);
     }
 
     // Legacy hook: SpecialAttackOnKeyHeldEvent.java:54
@@ -575,7 +571,7 @@ public final class HerobrineVessels {
     }
 
     // Legacy hook: VanillaWeaponCombatEvent.java:65
-    public static void onShieldBlock(ShieldBlockEvent event, Player player, ItemStack stack) {
+    public static void onShieldBlock(LivingShieldBlockEvent event, Player player, ItemStack stack) {
         if (!(stack.getItem() instanceof EnderAegisItem)) return;
         boolean wasSecondForm = EnderAegisItem.isSecondForm(stack);
         if (wasSecondForm) EnderAegisItem.shieldShoot(player.level(), player);
@@ -583,7 +579,7 @@ public final class HerobrineVessels {
     }
 
     // Legacy hook: VanillaWeaponCombatEvent.java:73
-    public static void onLivingHurt(LivingHurtEvent event) {
+    public static void onLivingHurt(LivingDamageEvent.Pre event) {
         if (!event.getEntity().level().isClientSide() && event.getSource().getEntity() instanceof Player attacker && event.getSource().getDirectEntity() == attacker && event.getEntity() != attacker) NullWeaponItem.onPlayerMeleeHit(attacker);
     }
 
@@ -669,7 +665,7 @@ public final class HerobrineVessels {
 
     // Legacy hook: ObsidianArmorController.java:301
     public static void sendArmorAnimation(LivingEntity wearer, SpecialAnimationId animationId, int durationTicks) {
-        com.pla.herobrine_vessels.HerobrineVessels.PACKET_HANDLER.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> wearer), new ClientboundObsidianArmorAnimation(wearer.getId(), animationId, durationTicks));
+        PacketDistributor.sendToPlayersTrackingEntityAndSelf(wearer, new ClientboundObsidianArmorAnimation(wearer.getId(), animationId, durationTicks));
     }
 
     // Legacy hook: RigAnimationSpecs.java:183
@@ -979,7 +975,6 @@ public final class HerobrineVessels {
     }
 
 
-
     // Legacy hook: CommonGoals.java:48
     public static boolean supportsRigCombat(Mob mob) {
         return mob instanceof HerobrineMob || mob instanceof LowHerobrineCloneEntity || mob instanceof LowShadowHerobrineCloneEntity;
@@ -1052,10 +1047,6 @@ public final class HerobrineVessels {
 
     /** Client hooks load only from client-side callers. */
     public static final class Client {
-
-
-
-
 
 
         private Client() {}
@@ -1228,7 +1219,7 @@ public final class HerobrineVessels {
         // Legacy hook: MinecraftAttackMixin.java:35
         public static void onClientAttack(Player player, CallbackInfoReturnable<Boolean> cir) {
             if (player.getMainHandItem().getItem() instanceof DemoniacVoltageReaverItem && DemoniacVoltageReaverItem.isVanillaAwakened(player.getMainHandItem(), player.level())) {
-                AnnoyingLib.PACKET_HANDLER.sendToServer(new VanillaAttackKeyMessage());
+                PacketDistributor.sendToServer(new VanillaAttackKeyMessage());
                 VanillaWeaponAbilityUtil.swingMainHand(player);
                 cir.setReturnValue(false);
             }
@@ -1243,7 +1234,6 @@ public final class HerobrineVessels {
         public static void renderObsidianArm(AbstractClientPlayer player, PoseStack poseStack, MultiBufferSource buffer, int light) {
             ObsidianArmorExtensionRenderer.renderFirstPersonRightArm(player, poseStack, buffer, light);
         }
-
 
 
         // Legacy hook: AnimationUtil.java:121

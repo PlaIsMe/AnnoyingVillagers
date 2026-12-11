@@ -1,9 +1,20 @@
 package com.pla.annoyinglib.clazz;
+
+import com.pla.annoyinglib.util.ItemStackData;
+
+import net.minecraft.world.item.enchantment.Enchantments;
+
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+
+import net.neoforged.neoforge.common.damagesource.DamageContainer;
+
+import net.neoforged.neoforge.common.NeoForge;
+
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import com.pla.annoyinglib.compat.PlayerNpcFactions;
 import com.pla.annoyinglib.compat.VillagerKingdom;
-import net.minecraftforge.fml.ModList;
+import net.neoforged.fml.ModList;
 import com.pla.annoyinglib.compat.HerobrineVessels;
 import com.pla.annoyinglib.entity.goal.*;
 import com.pla.annoyinglib.rig.LockableRigAttackAnimation;
@@ -37,7 +48,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.common.ForgeHooks;
+import net.neoforged.neoforge.common.CommonHooks;
 import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
@@ -53,10 +64,10 @@ public class AVNpc extends PathfinderMob implements RangedAttackMob, CombatVoice
     private int recoveryStartTick;
 
     @Override
-    protected void defineSynchedData() {
-        super.defineSynchedData();
-        this.entityData.define(RECOVERY_DIGGING, false);
-        this.entityData.define(HEALING, false);
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(RECOVERY_DIGGING, false);
+        builder.define(HEALING, false);
     }
 
     public boolean isRecoveryActionActive() { return this.recoveryOwner != null; }
@@ -418,7 +429,7 @@ public class AVNpc extends PathfinderMob implements RangedAttackMob, CombatVoice
     @Override
     public void addAdditionalSaveData(@NotNull CompoundTag tag) {
         super.addAdditionalSaveData(tag);
-        tag.put("Inventory", this.inventory.createTag());
+        tag.put("Inventory", this.inventory.createTag(registryAccess()));
         tag.putInt("GapCooldown", this.gapCooldown);
         tag.putInt("EnderPearlCooldown", this.enderPearlCooldown);
         tag.putInt("WaterBucketCooldown", this.waterBucketCooldown);
@@ -428,14 +439,10 @@ public class AVNpc extends PathfinderMob implements RangedAttackMob, CombatVoice
         tag.putDouble("BlockProjectileChance", this.placeBlockToParryChance);
         tag.putInt("BlockParryCooldown", this.placeBlockParryCooldown);
         if (!this.mainWeaponItem.isEmpty()) {
-            CompoundTag itemTag = new CompoundTag();
-            this.mainWeaponItem.save(itemTag);
-            tag.put("MainHandItem", itemTag);
+            tag.put("MainHandItem", this.mainWeaponItem.save(registryAccess()));
         }
         if (!this.offWeaponItem.isEmpty()) {
-            CompoundTag itemTag = new CompoundTag();
-            this.offWeaponItem.save(itemTag);
-            tag.put("OffHandItem", itemTag);
+            tag.put("OffHandItem", this.offWeaponItem.save(registryAccess()));
         }
         tag.putInt("VoiceCooldown", this.voiceCooldown);
         tag.putBoolean("MainWeaponDisarmed", this.mainWeaponDisarmed);
@@ -464,7 +471,7 @@ public class AVNpc extends PathfinderMob implements RangedAttackMob, CombatVoice
     public void readAdditionalSaveData(@NotNull CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         if (tag.contains("Inventory", Tag.TAG_LIST)) {
-            this.inventory.fromTag(tag.getList("Inventory", Tag.TAG_COMPOUND));
+            this.inventory.fromTag(ItemStackData.upgradeSavedInventory(tag.getList("Inventory", Tag.TAG_COMPOUND)), registryAccess());
         }
         this.gapCooldown = tag.getInt("GapCooldown");
         this.enderPearlCooldown = tag.getInt("EnderPearlCooldown");
@@ -475,12 +482,12 @@ public class AVNpc extends PathfinderMob implements RangedAttackMob, CombatVoice
         this.placeBlockToParryChance = tag.getDouble("BlockProjectileChance");
         this.placeBlockParryCooldown = tag.getInt("BlockParryCooldown");
         if (tag.contains("MainHandItem", Tag.TAG_COMPOUND)) {
-            this.mainWeaponItem = ItemStack.of(tag.getCompound("MainHandItem"));
+            this.mainWeaponItem = ItemStackData.parseSaved(registryAccess(), tag.getCompound("MainHandItem"));
         } else {
             this.mainWeaponItem = ItemStack.EMPTY;
         }
         if (tag.contains("OffHandItem", Tag.TAG_COMPOUND)) {
-            this.offWeaponItem = ItemStack.of(tag.getCompound("OffHandItem"));
+            this.offWeaponItem = ItemStackData.parseSaved(registryAccess(), tag.getCompound("OffHandItem"));
         } else {
             this.offWeaponItem = ItemStack.EMPTY;
         }
@@ -504,8 +511,8 @@ public class AVNpc extends PathfinderMob implements RangedAttackMob, CombatVoice
     }
 
     @Override
-    protected void dropCustomDeathLoot(@NotNull DamageSource source, int looting, boolean recentlyHit) {
-        super.dropCustomDeathLoot(source, looting, recentlyHit);
+    protected void dropCustomDeathLoot(ServerLevel level, @NotNull DamageSource source, boolean recentlyHit) {
+        super.dropCustomDeathLoot(level, source, recentlyHit);
 
         for (int i = 0; i < this.inventory.getContainerSize(); i++) {
             ItemStack stack = this.inventory.getItem(i);
@@ -514,6 +521,8 @@ public class AVNpc extends PathfinderMob implements RangedAttackMob, CombatVoice
             }
         }
 
+        int looting = source.getEntity() instanceof LivingEntity killer
+                ? EnchantmentUtil.getLevel(Enchantments.LOOTING, killer.getMainHandItem()) : 0;
         this.dropVillagerCombatEquipment(looting);
     }
 
@@ -634,11 +643,7 @@ public class AVNpc extends PathfinderMob implements RangedAttackMob, CombatVoice
             return equipped.copy();
         }
 
-        ItemStack converted = new ItemStack(replacement);
-        if (equipped.hasTag()) {
-            converted.setTag(equipped.getTag().copy());
-        }
-        return converted;
+        return equipped.transmuteCopy(replacement, 1);
     }
 
     @Override
@@ -697,9 +702,9 @@ public class AVNpc extends PathfinderMob implements RangedAttackMob, CombatVoice
             return;
         }
 
-        AbstractArrow mobArrow = ProjectileUtil.getMobArrow(this, itemstack, pVelocity);
+        AbstractArrow mobArrow = ProjectileUtil.getMobArrow(this, itemstack, pVelocity, this.getMainHandItem());
         if (this.getMainHandItem().getItem() instanceof BowItem) {
-            mobArrow = ((BowItem)this.getMainHandItem().getItem()).customArrow(mobArrow);
+            mobArrow = ((BowItem)this.getMainHandItem().getItem()).customArrow(mobArrow, itemstack, this.getMainHandItem());
         }
 
         double x = pTarget.getX() - this.getX();
@@ -749,7 +754,7 @@ public class AVNpc extends PathfinderMob implements RangedAttackMob, CombatVoice
                 this.inventory.setItem(i, remaining);
                 remaining = ItemStack.EMPTY;
                 break;
-            } else if (ItemStack.isSameItemSameTags(slotStack, remaining) &&
+            } else if (ItemStack.isSameItemSameComponents(slotStack, remaining) &&
                     slotStack.getCount() < slotStack.getMaxStackSize()) {
                 int transferable = Math.min(
                         remaining.getCount(),
@@ -775,8 +780,8 @@ public class AVNpc extends PathfinderMob implements RangedAttackMob, CombatVoice
     }
 
     @Override
-    public SpawnGroupData finalizeSpawn(@NotNull ServerLevelAccessor level, @NotNull DifficultyInstance difficulty, @NotNull MobSpawnType spawnType, @Nullable SpawnGroupData spawnData, @Nullable CompoundTag tag) {
-        SpawnGroupData result = super.finalizeSpawn(level,difficulty,spawnType,spawnData,tag);
+    public SpawnGroupData finalizeSpawn(@NotNull ServerLevelAccessor level, @NotNull DifficultyInstance difficulty, @NotNull MobSpawnType spawnType, @Nullable SpawnGroupData spawnData) {
+        SpawnGroupData result = super.finalizeSpawn(level,difficulty,spawnType,spawnData);
         this.setLeftHanded(false);
         return result;
     }
@@ -853,7 +858,6 @@ public class AVNpc extends PathfinderMob implements RangedAttackMob, CombatVoice
             return;
         }
 
-        pDamageAmount = ForgeHooks.onLivingHurt(this, pDamageSource, pDamageAmount);
         if (pDamageAmount <= 0.0F) {
             return;
         }
@@ -870,7 +874,10 @@ public class AVNpc extends PathfinderMob implements RangedAttackMob, CombatVoice
             }
         }
 
-        finalDamage = ForgeHooks.onLivingDamage(this, pDamageSource, finalDamage);
+        var container = damageContainers.peek();
+        if (container == null) container = new DamageContainer(pDamageSource, pDamageAmount);
+        container.setNewDamage(finalDamage);
+        finalDamage = CommonHooks.onLivingDamagePre(this, container);
 
         if (this.level() instanceof ServerLevel serverLevel
                 && this.afterBurstProtection(serverLevel, pDamageSource, finalDamage)) {
@@ -884,6 +891,8 @@ public class AVNpc extends PathfinderMob implements RangedAttackMob, CombatVoice
         this.getCombatTracker().recordDamage(pDamageSource, finalDamage);
         this.setHealth(this.getHealth() - finalDamage);
         this.gameEvent(GameEvent.ENTITY_DAMAGE);
+        container.setNewDamage(finalDamage);
+        NeoForge.EVENT_BUS.post(new LivingDamageEvent.Post(this, container));
     }
 
     @Override

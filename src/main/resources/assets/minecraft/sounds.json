@@ -205,16 +205,16 @@
       "fireworks/blast_far1"
     ]
   },
-  "fireworks.largeBlast": {
+  "fireworks.largeblast": {
     "category": "ambient",
     "sounds": [
-      "fireworks/largeBlast1"
+      "fireworks/largeblast1"
     ]
   },
-  "fireworks.largeBlast_far": {
+  "fireworks.largeblast_far": {
     "category": "ambient",
     "sounds": [
-      "fireworks/largeBlast_far1"
+      "fireworks/largeblast_far1"
     ]
   },
   "fireworks.launch": {
@@ -1217,37 +1217,6 @@
       "mob/zombie/woodbreak"
     ]
   },
-  "mob.zombiepig.zpig": {
-    "category": "hostile",
-    "sounds": [
-      "mob/zombiepig/zpig1",
-      "mob/zombiepig/zpig2",
-      "mob/zombiepig/zpig3",
-      "mob/zombiepig/zpig4"
-    ]
-  },
-  "mob.zombiepig.zpigangry": {
-    "category": "hostile",
-    "sounds": [
-      "mob/zombiepig/zpigangry1",
-      "mob/zombiepig/zpigangry2",
-      "mob/zombiepig/zpigangry3",
-      "mob/zombiepig/zpigangry4"
-    ]
-  },
-  "mob.zombiepig.zpigdeath": {
-    "category": "hostile",
-    "sounds": [
-      "mob/zombiepig/zpigdeath"
-    ]
-  },
-  "mob.zombiepig.zpighurt": {
-    "category": "hostile",
-    "sounds": [
-      "mob/zombiepig/zpighurt1",
-      "mob/zombiepig/zpighurt2"
-    ]
-  },
   "note.bass": {
     "category": "record",
     "sounds": [
@@ -1673,92 +1642,11 @@
       "tile/piston/out"
     ]
   },
-  "music.menu": {
-    "category": "music",
-    "sounds": [
-      {
-        "name": "music/menu/menu1",
-        "stream": true
-      },
-      {
-        "name": "music/menu/menu2",
-        "stream": true
-      },
-      {
-        "name": "music/menu/menu3",
-        "stream": true
-      },
-      {
-        "name": "music/menu/menu4",
-        "stream": true
-      }
-    ]
-  },
-  "music.game": {
-    "category": "music",
-    "sounds": [
-      {
-        "name": "music/game/s",
-        "stream": true
-      },
-      {
-        "name": "music/game/s2",
-        "stream": true
-      },
-      {
-        "name": "music/game/s3",
-        "stream": true
-      },
-      {
-        "name": "music/game/s4",
-        "stream": true
-      }
-    ]
-  },
-  "music.game.end": {
-    "category": "music",
-    "sounds": [
-      {
-        "name": "music/game/end/end",
-        "stream": true
-      }
-    ]
-  },
   "music.game.end.dragon": {
     "category": "music",
     "sounds": [
       {
         "name": "music/game/end/boss",
-        "stream": true
-      }
-    ]
-  },
-  "music.game.end.credits": {
-    "category": "music",
-    "sounds": [
-      {
-        "name": "music/game/end/credits",
-        "stream": true
-      }
-    ]
-  },
-  "music.game.nether": {
-    "category": "music",
-    "sounds": [
-      {
-        "name": "music/game/nether/nether1",
-        "stream": true
-      },
-      {
-        "name": "music/game/nether/nether2",
-        "stream": true
-      },
-      {
-        "name": "music/game/nether/nether3",
-        "stream": true
-      },
-      {
-        "name": "music/game/nether/nether4",
         "stream": true
       }
     ]

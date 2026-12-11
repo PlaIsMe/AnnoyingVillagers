@@ -1,5 +1,5 @@
 {
-    "loader": "forge:obj",
+    "loader": "neoforge:obj",
     "model": "ldlib:models/obj/sphere.obj",
     "textures": {
     },

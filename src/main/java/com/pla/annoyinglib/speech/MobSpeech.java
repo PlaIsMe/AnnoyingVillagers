@@ -1,5 +1,9 @@
 package com.pla.annoyinglib.speech;
 
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
+
+import net.neoforged.fml.common.EventBusSubscriber;
+
 import com.pla.annoyinglib.AnnoyingLib;
 import com.pla.annoyinglib.network.ClientboundMobSpeech;
 import net.minecraft.nbt.CompoundTag;
@@ -7,17 +11,15 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraftforge.event.entity.living.LivingEvent;
-import net.minecraftforge.event.entity.living.LivingDeathEvent;
-import net.minecraftforge.event.entity.EntityLeaveLevelEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.network.PacketDistributor;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 /** Server-owned speech clock. Content supplies a sound and matching assets/<namespace>/speech/<path>.json. */
-@Mod.EventBusSubscriber(modid = AnnoyingLib.MODID)
+@EventBusSubscriber(modid = AnnoyingLib.MODID)
 public final class MobSpeech {
     private static final String KEY = "AnnoyingLibSpeech";
     private MobSpeech() {}
@@ -56,16 +58,17 @@ public final class MobSpeech {
         if (!(entity.level() instanceof ServerLevel level)) return;
         // Include nearby viewers even when their entity-tracking packet is still in flight.
         for (ServerPlayer player : level.players()) if (message.durationTicks() == 0 || player.distanceToSqr(entity) <= 64 * 64)
-            AnnoyingLib.PACKET_HANDLER.send(PacketDistributor.PLAYER.with(() -> player), message);
+            PacketDistributor.sendToPlayer(player, message);
     }
 
     @SubscribeEvent public static void tracking(PlayerEvent.StartTracking event) {
         if (event.getEntity() instanceof ServerPlayer player && event.getTarget() instanceof LivingEntity entity && speaking(entity))
-            AnnoyingLib.PACKET_HANDLER.send(PacketDistributor.PLAYER.with(() -> player), packet(entity, entity.getPersistentData().getCompound(KEY)));
+            PacketDistributor.sendToPlayer(player, packet(entity, entity.getPersistentData().getCompound(KEY)));
     }
 
-    @SubscribeEvent public static void tick(LivingEvent.LivingTickEvent event) {
-        LivingEntity entity = event.getEntity();
+    @SubscribeEvent public static void tick(EntityTickEvent.Post event) {
+        if (!(event.getEntity() instanceof LivingEntity livingEntity)) return;
+        LivingEntity entity = livingEntity;
         if (!entity.level().isClientSide && entity.getPersistentData().contains(KEY) && (!entity.isAlive() || !speaking(entity))) stop(entity);
     }
 

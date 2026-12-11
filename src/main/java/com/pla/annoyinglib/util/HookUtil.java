@@ -1,9 +1,12 @@
 package com.pla.annoyinglib.util;
+
+import net.minecraft.world.item.alchemy.PotionContents;
+
+import net.minecraft.core.component.DataComponents;
+
 import com.pla.annoyinglib.compat.CreatureEvolution;
-import net.minecraftforge.fml.ModList;
+import net.neoforged.fml.ModList;
 import com.pla.annoyinglib.compat.HerobrineVessels;
-import com.google.common.collect.Multimap;
-import com.mojang.datafixers.util.Pair;
 import com.pla.annoyinglib.init.AnnoyingLibModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -24,7 +27,6 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.Bucketable;
@@ -51,7 +53,6 @@ import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.ThrowablePotionItem;
-import net.minecraft.world.item.alchemy.PotionUtils;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
@@ -68,8 +69,8 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.common.IForgeShearable;
-import net.minecraftforge.common.ToolActions;
+import net.neoforged.neoforge.common.IShearable;
+import net.neoforged.neoforge.common.ItemAbilities;
 
 import javax.annotation.Nullable;
 import java.util.List;
@@ -92,7 +93,7 @@ public final class HookUtil {
     public static boolean isPickaxe(ItemStack stack) {
         return !stack.isEmpty()
                 && (stack.getItem() instanceof PickaxeItem
-                || stack.canPerformAction(ToolActions.PICKAXE_DIG));
+                || stack.canPerformAction(ItemAbilities.PICKAXE_DIG));
     }
 
     public static boolean shouldUseShieldFacing(ItemStack stack) {
@@ -109,11 +110,11 @@ public final class HookUtil {
                 || stack.getItem() instanceof HoeItem
                 || stack.getItem() instanceof ShovelItem
                 || stack.getItem() instanceof PickaxeItem
-                || stack.canPerformAction(ToolActions.SWORD_DIG)
-                || stack.canPerformAction(ToolActions.AXE_DIG)
-                || stack.canPerformAction(ToolActions.HOE_DIG)
-                || stack.canPerformAction(ToolActions.SHOVEL_DIG)
-                || stack.canPerformAction(ToolActions.PICKAXE_DIG);
+                || stack.canPerformAction(ItemAbilities.SWORD_DIG)
+                || stack.canPerformAction(ItemAbilities.AXE_DIG)
+                || stack.canPerformAction(ItemAbilities.HOE_DIG)
+                || stack.canPerformAction(ItemAbilities.SHOVEL_DIG)
+                || stack.canPerformAction(ItemAbilities.PICKAXE_DIG);
     }
 
     public static boolean shouldRenderWithoutProjectileSpin(ItemStack stack) {
@@ -192,7 +193,7 @@ public final class HookUtil {
         }
 
         if (boundStack.getItem() instanceof FireChargeItem) {
-            target.setSecondsOnFire(8);
+            target.igniteForSeconds(8);
             boundStack.shrink(1);
             level.playSound(null, target.getX(), target.getY(), target.getZ(),
                     SoundEvents.FIRECHARGE_USE, SoundSource.PLAYERS, 1.0F, 1.0F);
@@ -200,7 +201,7 @@ public final class HookUtil {
         }
 
         if (boundStack.getItem() instanceof FlintAndSteelItem) {
-            target.setSecondsOnFire(8);
+            target.igniteForSeconds(8);
             damageTool(boundStack, owner);
             level.playSound(null, target.getX(), target.getY(), target.getZ(),
                     SoundEvents.FLINTANDSTEEL_USE, SoundSource.PLAYERS, 1.0F, 1.0F);
@@ -288,8 +289,8 @@ public final class HookUtil {
     private static boolean isShears(ItemStack stack) {
         return !stack.isEmpty()
                 && (stack.getItem() instanceof ShearsItem
-                || stack.canPerformAction(ToolActions.SHEARS_DIG)
-                || stack.canPerformAction(ToolActions.SHEARS_HARVEST));
+                || stack.canPerformAction(ItemAbilities.SHEARS_DIG)
+                || stack.canPerformAction(ItemAbilities.SHEARS_HARVEST));
     }
 
     private static boolean canUseBoundItemOnAlly(ItemStack stack, LivingEntity target) {
@@ -310,18 +311,17 @@ public final class HookUtil {
     }
 
     private static HitResult shearEntity(Level level, ItemStack boundStack, @Nullable LivingEntity owner, LivingEntity target) {
-        if (!(target instanceof IForgeShearable shearable)) {
+        if (!(target instanceof IShearable shearable)) {
             return HitResult.PASS;
         }
 
         BlockPos pos = target.blockPosition();
-        if (!shearable.isShearable(boundStack, level, pos)) {
+        Player player = owner instanceof Player ownerPlayer ? ownerPlayer : null;
+        if (!shearable.isShearable(player, boundStack, level, pos)) {
             return HitResult.PASS;
         }
 
-        Player player = owner instanceof Player ownerPlayer ? ownerPlayer : null;
-        int fortune = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.BLOCK_FORTUNE, boundStack);
-        List<ItemStack> drops = shearable.onSheared(player, boundStack, level, pos, fortune);
+        List<ItemStack> drops = shearable.onSheared(player, boundStack, level, pos);
         RandomSource random = target.getRandom();
 
         for (ItemStack drop : drops) {
@@ -383,7 +383,7 @@ public final class HookUtil {
             return fillBucketFromBlock(level, boundStack, owner, hitResult);
         }
 
-        if (bucketItem.getFluid() == Fluids.EMPTY) {
+        if (bucketItem.content == Fluids.EMPTY) {
             return pass(boundStack);
         }
 
@@ -393,8 +393,8 @@ public final class HookUtil {
     private static ItemInteractionResult emptyBucket(Level level, ItemStack boundStack, @Nullable LivingEntity owner, BucketItem bucketItem, BlockHitResult hitResult) {
         BlockPos hitPos = hitResult.getBlockPos();
         BlockState hitState = level.getBlockState(hitPos);
-        Fluid fluid = bucketItem.getFluid();
-        BlockPos placePos = canPlaceBucketFluidInBlock(level, hitPos, hitState, fluid)
+        Fluid fluid = bucketItem.content;
+        BlockPos placePos = canPlaceBucketFluidInBlock(owner instanceof Player player ? player : null, level, hitPos, hitState, fluid)
                 ? hitPos
                 : hitPos.relative(hitResult.getDirection());
 
@@ -407,9 +407,9 @@ public final class HookUtil {
         return handled(new ItemStack(Items.BUCKET));
     }
 
-    private static boolean canPlaceBucketFluidInBlock(Level level, BlockPos pos, BlockState state, Fluid fluid) {
+    private static boolean canPlaceBucketFluidInBlock(Player player, Level level, BlockPos pos, BlockState state, Fluid fluid) {
         return state.getBlock() instanceof LiquidBlockContainer liquidBlockContainer
-                && liquidBlockContainer.canPlaceLiquid(level, pos, state, fluid);
+                && liquidBlockContainer.canPlaceLiquid(player, level, pos, state, fluid);
     }
 
     private static ItemInteractionResult fillBucketFromBlock(Level level, ItemStack boundStack, @Nullable LivingEntity owner, BlockHitResult hitResult) {
@@ -421,7 +421,7 @@ public final class HookUtil {
             return pass(boundStack);
         }
 
-        ItemStack filledBucket = bucketPickup.pickupBlock(level, pos, state);
+        ItemStack filledBucket = bucketPickup.pickupBlock(owner instanceof Player player ? player : null, level, pos, state);
         if (filledBucket.isEmpty()) {
             return pass(boundStack);
         }
@@ -484,7 +484,7 @@ public final class HookUtil {
             return false;
         }
 
-        ItemStack pickedBucket = bucketPickup.pickupBlock(level, pos, state);
+        ItemStack pickedBucket = bucketPickup.pickupBlock(owner instanceof Player player ? player : null, level, pos, state);
         if (pickedBucket.isEmpty()) {
             return false;
         }
@@ -510,21 +510,21 @@ public final class HookUtil {
     }
 
     public static float calculateWeaponDamage(ItemStack stack, LivingEntity target) {
-        double damage = 1.0D;
-        Multimap<Attribute, AttributeModifier> modifiers = stack.getAttributeModifiers(EquipmentSlot.MAINHAND);
+        double[] damage = {1.0D};
 
-        for (AttributeModifier modifier : modifiers.get(Attributes.ATTACK_DAMAGE)) {
-            if (modifier.getOperation() == AttributeModifier.Operation.ADDITION) {
-                damage += modifier.getAmount();
-            } else if (modifier.getOperation() == AttributeModifier.Operation.MULTIPLY_BASE) {
-                damage += damage * modifier.getAmount();
-            } else if (modifier.getOperation() == AttributeModifier.Operation.MULTIPLY_TOTAL) {
-                damage *= 1.0D + modifier.getAmount();
+        stack.forEachModifier(EquipmentSlot.MAINHAND, (attribute, modifier) -> {
+            if (!attribute.equals(Attributes.ATTACK_DAMAGE)) return;
+            if (modifier.operation() == AttributeModifier.Operation.ADD_VALUE) {
+                damage[0] += modifier.amount();
+            } else if (modifier.operation() == AttributeModifier.Operation.ADD_MULTIPLIED_BASE) {
+                damage[0] += damage[0] * modifier.amount();
+            } else if (modifier.operation() == AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL) {
+                damage[0] *= 1.0D + modifier.amount();
             }
-        }
+        });
 
-        damage += EnchantmentHelper.getDamageBonus(stack, target.getMobType());
-        return (float) Math.max(1.0D, damage);
+        damage[0] += EnchantmentUtil.getDamageBonus(stack, target);
+        return (float) Math.max(1.0D, damage[0]);
     }
 
     private static boolean isWeaponLike(ItemStack stack) {
@@ -537,7 +537,7 @@ public final class HookUtil {
     }
 
     private static boolean isPotion(ItemStack stack) {
-        return !PotionUtils.getMobEffects(stack).isEmpty()
+        return stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY).hasEffects()
                 || stack.getItem() instanceof ThrowablePotionItem;
     }
 
@@ -562,7 +562,7 @@ public final class HookUtil {
             return HitResult.HANDLED;
         }
 
-        EntityType<?> entityType = spawnEggItem.getType(boundStack.getTag());
+        EntityType<?> entityType = spawnEggItem.getType(boundStack);
         Player player = owner instanceof Player ownerPlayer ? ownerPlayer : null;
         Entity spawned = entityType.spawn(
                 serverLevel,
@@ -639,13 +639,12 @@ public final class HookUtil {
     }
 
     private static void applyWeaponEnchantEffects(ItemStack stack, LivingEntity owner, LivingEntity target) {
-        int fireAspect = EnchantmentHelper.getItemEnchantmentLevel(Enchantments.FIRE_ASPECT, stack);
+        int fireAspect = EnchantmentUtil.getLevel(Enchantments.FIRE_ASPECT, stack);
         if (fireAspect > 0) {
-            target.setSecondsOnFire(fireAspect * 4);
+            target.igniteForSeconds(fireAspect * 4);
         }
 
-        EnchantmentHelper.doPostHurtEffects(target, owner);
-        EnchantmentHelper.doPostDamageEffects(owner, target);
+        if (target.level() instanceof ServerLevel serverLevel) EnchantmentHelper.doPostAttackEffects(serverLevel, target, target.damageSources().mobAttack(owner));
     }
 
     private static HitResult equipArmor(ItemStack boundStack, LivingEntity target, ArmorItem armorItem) {
@@ -674,9 +673,9 @@ public final class HookUtil {
     }
 
     private static HitResult applyPotion(Level level, ItemStack boundStack, Entity projectile, @Nullable LivingEntity owner, LivingEntity target) {
-        for (MobEffectInstance effect : PotionUtils.getMobEffects(boundStack)) {
-            if (effect.getEffect().isInstantenous()) {
-                effect.getEffect().applyInstantenousEffect(projectile, owner, target, effect.getAmplifier(), 1.0D);
+        for (MobEffectInstance effect : boundStack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY).getAllEffects()) {
+            if (effect.getEffect().value().isInstantenous()) {
+                effect.getEffect().value().applyInstantenousEffect(projectile, owner, target, effect.getAmplifier(), 1.0D);
             } else {
                 target.addEffect(new MobEffectInstance(effect));
             }
@@ -700,13 +699,13 @@ public final class HookUtil {
 
     private static HitResult feedTarget(Level level, ItemStack boundStack, LivingEntity target, FoodProperties food) {
         if (target.isInvertedHealAndHarm()) {
-            float damage = Math.max(1.0F, food.getNutrition());
+            float damage = Math.max(1.0F, food.nutrition());
             target.hurt(level.damageSources().magic(), damage);
         } else {
-            target.heal(Math.max(1.0F, food.getNutrition()));
-            for (Pair<MobEffectInstance, Float> effectPair : food.getEffects()) {
-                if (target.getRandom().nextFloat() < effectPair.getSecond()) {
-                    target.addEffect(new MobEffectInstance(effectPair.getFirst()));
+            target.heal(Math.max(1.0F, food.nutrition()));
+            for (FoodProperties.PossibleEffect effectPair : food.effects()) {
+                if (target.getRandom().nextFloat() < effectPair.probability()) {
+                    target.addEffect(new MobEffectInstance(effectPair.effect()));
                 }
             }
         }
@@ -752,7 +751,7 @@ public final class HookUtil {
         }
 
         if (level instanceof ServerLevel serverLevel
-                && bonemealableBlock.isValidBonemealTarget(level, pos, state, false)
+                && bonemealableBlock.isValidBonemealTarget(level, pos, state)
                 && bonemealableBlock.isBonemealSuccess(level, level.random, pos, state)) {
             bonemealableBlock.performBonemeal(serverLevel, level.random, pos, state);
             level.levelEvent(1505, pos, 0);
@@ -796,9 +795,9 @@ public final class HookUtil {
 
         ServerPlayer serverPlayer = owner instanceof ServerPlayer player ? player : null;
         RandomSource random = owner != null ? owner.getRandom() : RandomSource.create();
-        if (stack.hurt(1, random, serverPlayer)) {
+        stack.hurtAndBreak(1, serverPlayer.serverLevel(), serverPlayer, ignored -> {
             stack.shrink(1);
             stack.setDamageValue(0);
-        }
+        });
     }
 }

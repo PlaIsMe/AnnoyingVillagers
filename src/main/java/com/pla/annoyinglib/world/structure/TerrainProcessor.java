@@ -1,5 +1,7 @@
 package com.pla.annoyinglib.world.structure;
 
+import com.mojang.serialization.MapCodec;
+
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.Arrays;
@@ -15,7 +17,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 
 /** Soil substitutions never touch authored masonry; excavation air is deliberately retained. */
 public final class TerrainProcessor extends StructureProcessor {
-    public static final Codec<TerrainProcessor> CODEC = RecordCodecBuilder.create(i -> i.group(
+    public static final MapCodec<TerrainProcessor> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
             Codec.STRING.fieldOf("mode").forGetter(p -> p.mode),
             Codec.INT.fieldOf("min_x").forGetter(p -> p.minX),
             Codec.INT.fieldOf("min_z").forGetter(p -> p.minZ),

@@ -13,16 +13,14 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.SwordItem;
-import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 
-public class DiamondBlasterSwordItem extends SwordItem implements RigCombatProfileProvider {
+public class DiamondBlasterSwordItem extends LegacySwordItem implements RigCombatProfileProvider {
 
     public DiamondBlasterSwordItem() {
-        super(new Tier() {
+        super(new LegacyTier() {
             public int getUses() { return 1561; }
             public float getSpeed() { return 6.0F; }
             public float getAttackDamageBonus() { return 4.4F; }

@@ -1,5 +1,7 @@
 package com.pla.annoyinglib.util;
 
+import net.minecraft.core.HolderLookup;
+
 import com.pla.annoyinglib.AnnoyingLib;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -31,11 +33,8 @@ public final class PersistentPlayerNpcData extends SavedData {
     private final Map<UUID, Entry> entries = new LinkedHashMap<>();
 
     public static PersistentPlayerNpcData get(MinecraftServer server) {
-        return server.overworld().getDataStorage().computeIfAbsent(
-                PersistentPlayerNpcData::load,
-                PersistentPlayerNpcData::new,
-                DATA_NAME
-        );
+        return server.overworld().getDataStorage().computeIfAbsent(new SavedData.Factory<>(PersistentPlayerNpcData::new,
+                (tag, registries) -> PersistentPlayerNpcData.load(tag), null), DATA_NAME);
     }
 
     public static PersistentPlayerNpcData load(CompoundTag tag) {
@@ -64,7 +63,7 @@ public final class PersistentPlayerNpcData extends SavedData {
     }
 
     @Override
-    public CompoundTag save(CompoundTag tag) {
+    public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         ListTag npcs = new ListTag();
         for (Entry entry : this.entries.values()) {
             CompoundTag npcTag = new CompoundTag();

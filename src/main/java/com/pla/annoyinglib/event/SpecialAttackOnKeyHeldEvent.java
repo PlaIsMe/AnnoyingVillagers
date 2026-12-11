@@ -1,6 +1,6 @@
 package com.pla.annoyinglib.event;
 import com.pla.annoyinglib.compat.CreatureEvolution;
-import net.minecraftforge.fml.ModList;
+import net.neoforged.fml.ModList;
 import com.pla.annoyinglib.compat.HerobrineVessels;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;

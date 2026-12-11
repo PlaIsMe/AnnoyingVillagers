@@ -136,10 +136,10 @@ enum StagePreview {
         // One continuous 3 x 3 surface at vanilla's portal height, using its animated starfield shader.
         Matrix4f matrix = gui.pose().last().pose();
         VertexConsumer surface = gui.bufferSource().getBuffer(RenderType.endPortal());
-        surface.vertex(matrix, -1.5f, .25f, 1.5f).endVertex();
-        surface.vertex(matrix, 1.5f, .25f, 1.5f).endVertex();
-        surface.vertex(matrix, 1.5f, .25f, -1.5f).endVertex();
-        surface.vertex(matrix, -1.5f, .25f, -1.5f).endVertex();
+        surface.addVertex(matrix, -1.5f, .25f, 1.5f);
+        surface.addVertex(matrix, 1.5f, .25f, 1.5f);
+        surface.addVertex(matrix, 1.5f, .25f, -1.5f);
+        surface.addVertex(matrix, -1.5f, .25f, -1.5f);
     }
 
     // These sprites live in preview coordinates. Opening the journal never emits particles into the level.
@@ -188,6 +188,6 @@ enum StagePreview {
 
     private static void vertex(VertexConsumer buffer, Matrix4f matrix, float x, float y, float u, float v,
                                int r, int g, int b, int a) {
-        buffer.vertex(matrix, x, y, 0).color(r, g, b, a).uv(u, v).uv2(LightTexture.FULL_BRIGHT).endVertex();
+        buffer.addVertex(matrix, x, y, 0).setColor(r, g, b, a).setUv(u, v).setLight(LightTexture.FULL_BRIGHT);
     }
 }

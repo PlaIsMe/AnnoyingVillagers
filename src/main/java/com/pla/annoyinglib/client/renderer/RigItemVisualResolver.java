@@ -1,7 +1,10 @@
 package com.pla.annoyinglib.client.renderer;
+
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.component.CustomModelData;
 import net.minecraft.world.item.Items;
 import com.pla.annoyinglib.compat.PlayerNpcFactions;
-import net.minecraftforge.fml.ModList;
+import net.neoforged.fml.ModList;
 import com.pla.annoyinglib.compat.HerobrineVessels;
 import com.pla.annoyinglib.client.animation.RigClientAnimationState;
 import com.pla.annoyinglib.rig.RigAnimationId;
@@ -15,7 +18,7 @@ public final class RigItemVisualResolver {
         if ((ModList.get().isLoaded("player_npc_factions") && PlayerNpcFactions.isLegendarySwordItem(originalStack.getItem()))
                 && ModList.get().isLoaded("player_npc_factions") && PlayerNpcFactions.isLegendaryAwakened(entity)) {
             ItemStack awakenedStack = originalStack.copy();
-            awakenedStack.getOrCreateTag().putInt("CustomModelData", 1);
+            awakenedStack.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(1));
             return awakenedStack;
         }
 

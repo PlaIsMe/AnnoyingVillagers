@@ -1,5 +1,13 @@
 package com.pla.annoyinglib.potion;
 
+import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
+
+import net.neoforged.bus.api.SubscribeEvent;
+
+import net.neoforged.fml.common.EventBusSubscriber;
+
+import com.pla.annoyinglib.AnnoyingLib;
+
 import com.pla.annoyinglib.init.AnnoyingLibModMobEffects;
 import com.pla.annoyinglib.util.TeamUtil;
 import net.minecraft.nbt.CompoundTag;
@@ -11,7 +19,6 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.ai.attributes.AttributeMap;
 import net.minecraft.world.entity.monster.*;
 import net.minecraft.world.entity.monster.piglin.AbstractPiglin;
 import org.jetbrains.annotations.NotNull;
@@ -21,6 +28,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
 
+@EventBusSubscriber(modid = AnnoyingLib.MODID)
 public class ObedienceMobEffect extends MobEffect {
     private static final String OWNER_UUID_KEY = "AVObedienceOwner";
     private static final String TEAM_CAPTURED_KEY = "AVObedienceTeamCaptured";
@@ -35,28 +43,32 @@ public class ObedienceMobEffect extends MobEffect {
         return "effect.annoyinglib.obedience";
     }
     @Override
-    public void applyEffectTick(LivingEntity entity, int amplifier) {
+    public boolean applyEffectTick(LivingEntity entity, int amplifier) {
         if (!entity.level().isClientSide() && entity instanceof Mob mob) {
             tickObedience(mob);
         }
-    }
-
-    @Override
-    public boolean isDurationEffectTick(int duration, int amplifier) {
         return true;
     }
 
     @Override
-    public void removeAttributeModifiers(@NotNull LivingEntity entity,
-                                         @NotNull AttributeMap attributes,
-                                         int amplifier) {
-        super.removeAttributeModifiers(entity, attributes, amplifier);
+    public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
+        return true;
+    }
 
-        if (!entity.level().isClientSide() && entity instanceof Mob mob) {
-            CompoundTag tag = mob.getPersistentData();
-            if (tag.getBoolean(REFRESHING_KEY)) {
-                return;
-            }
+    @SubscribeEvent
+    public static void onEffectRemoved(MobEffectEvent.Remove event) {
+        if (event.getEffect() != AnnoyingLibModMobEffects.OBEDIENCE || event.isCanceled()) return;
+        cleanUp(event.getEntity());
+    }
+
+    @SubscribeEvent
+    public static void onEffectExpired(MobEffectEvent.Expired event) {
+        if (event.getEffectInstance().is(AnnoyingLibModMobEffects.OBEDIENCE)) cleanUp(event.getEntity());
+    }
+
+    private static void cleanUp(LivingEntity entity) {
+        if (!entity.level().isClientSide() && entity instanceof Mob mob
+                && !mob.getPersistentData().getBoolean(REFRESHING_KEY)) {
             restoreOriginalTeamAndClear(mob);
         }
     }
@@ -91,7 +103,7 @@ public class ObedienceMobEffect extends MobEffect {
         CompoundTag tag = targetMob.getPersistentData();
 
         boolean alreadyHasObedience =
-                targetMob.hasEffect(AnnoyingLibModMobEffects.OBEDIENCE.get());
+                targetMob.hasEffect(AnnoyingLibModMobEffects.OBEDIENCE);
 
         if (alreadyHasObedience) {
             tag.putBoolean(REFRESHING_KEY, true);
@@ -104,7 +116,7 @@ public class ObedienceMobEffect extends MobEffect {
 
             targetMob.addEffect(
                     new MobEffectInstance(
-                            AnnoyingLibModMobEffects.OBEDIENCE.get(),
+                            AnnoyingLibModMobEffects.OBEDIENCE,
                             durationTicks,
                             0,
                             false,
@@ -130,7 +142,7 @@ public class ObedienceMobEffect extends MobEffect {
         }
 
         if (!canBeObedientMob(mob)) {
-            mob.removeEffect(AnnoyingLibModMobEffects.OBEDIENCE.get());
+            mob.removeEffect(AnnoyingLibModMobEffects.OBEDIENCE);
             return;
         }
 
@@ -139,13 +151,13 @@ public class ObedienceMobEffect extends MobEffect {
 
         UUID ownerUuid = getOwnerUUID(mob);
         if (ownerUuid == null) {
-            mob.removeEffect(AnnoyingLibModMobEffects.OBEDIENCE.get());
+            mob.removeEffect(AnnoyingLibModMobEffects.OBEDIENCE);
             return;
         }
 
         Entity ownerEntity = serverLevel.getEntity(ownerUuid);
         if (!(ownerEntity instanceof LivingEntity owner) || !owner.isAlive()) {
-            mob.removeEffect(AnnoyingLibModMobEffects.OBEDIENCE.get());
+            mob.removeEffect(AnnoyingLibModMobEffects.OBEDIENCE);
             return;
         }
 
@@ -274,7 +286,7 @@ public class ObedienceMobEffect extends MobEffect {
 
     public static boolean isObedientMob(Entity entity) {
         return entity instanceof Mob mob
-                && mob.hasEffect(AnnoyingLibModMobEffects.OBEDIENCE.get())
+                && mob.hasEffect(AnnoyingLibModMobEffects.OBEDIENCE)
                 && getOwnerUUID(mob) != null;
     }
 

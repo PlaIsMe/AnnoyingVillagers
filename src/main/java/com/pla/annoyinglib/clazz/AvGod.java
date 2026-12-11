@@ -11,7 +11,7 @@ import net.minecraft.world.level.Level;
 public abstract class AvGod extends AVNpc {
     protected AvGod(EntityType<? extends AvGod> type, Level level) {
         super(type, level);
-        setMaxUpStep(1.0F);
+        getAttribute(Attributes.STEP_HEIGHT).setBaseValue(1.0F);
         setPersistenceRequired();
     }
 

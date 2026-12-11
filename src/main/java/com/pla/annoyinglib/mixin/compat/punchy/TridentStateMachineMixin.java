@@ -1,5 +1,5 @@
 package com.pla.annoyinglib.mixin.compat.punchy;
-import net.minecraftforge.fml.ModList;
+import net.neoforged.fml.ModList;
 import com.pla.annoyinglib.compat.CreatureEvolution;
 import net.minecraft.client.Minecraft;
 import org.spongepowered.asm.mixin.Mixin;

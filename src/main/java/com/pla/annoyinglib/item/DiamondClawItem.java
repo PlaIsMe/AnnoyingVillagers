@@ -1,5 +1,7 @@
 package com.pla.annoyinglib.item;
 
+import net.minecraft.world.item.Item;
+
 import com.pla.annoyinglib.rig.RigCombatProfileProvider;
 import com.pla.annoyinglib.rig.RigCombatStyle;
 import net.minecraft.network.chat.Component;
@@ -9,14 +11,13 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
-public class DiamondClawItem extends SwordItem implements RigCombatProfileProvider {
+public class DiamondClawItem extends LegacySwordItem implements RigCombatProfileProvider {
     public DiamondClawItem() {
-        super(new Tier() {
+        super(new LegacyTier() {
             public int getUses() {
                 return 1561;
             }
@@ -51,14 +52,14 @@ public class DiamondClawItem extends SwordItem implements RigCombatProfileProvid
 
         if (!player.level().isClientSide()) {
             target.removeAllEffects();
-            stack.hurtAndBreak(1, player, user -> user.broadcastBreakEvent(hand));
+            stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
         }
 
         return InteractionResult.sidedSuccess(player.level().isClientSide());
     }
 
     @Override
-    public void appendHoverText(@NotNull ItemStack itemStack, Level level, @NotNull List<Component> list, @NotNull TooltipFlag tooltipflag) {
+    public void appendHoverText(@NotNull ItemStack itemStack, Item.TooltipContext level, @NotNull List<Component> list, @NotNull TooltipFlag tooltipflag) {
         super.appendHoverText(itemStack, level, list, tooltipflag);
         list.add(Component.translatable("tooltip.annoyinglib.diamond_claw"));
     }
@@ -68,4 +69,3 @@ public class DiamondClawItem extends SwordItem implements RigCombatProfileProvid
         return RigCombatStyle.UNARMED;
     }
 }
-
