@@ -277,7 +277,7 @@ public final class FishingRodGrappleUtil {
             setVanillaHookedEntity(hook, null);
         }
 
-        resolveHerobrineEscapeHookOnHit(hook);
+        resolveHerobrineEscapeHookOnHit(hook, true);
 
         if (!hook.getPersistentData().getBoolean(KEY_RETURNING) && !hasTonyStickyPayload(hook)) {
             stopHookAtHitItemEntity(hook);
@@ -297,6 +297,12 @@ public final class FishingRodGrappleUtil {
 
         ItemProjectile stickyProjectile = getStickyItemProjectile(hook);
         return stickyProjectile != null && stickyProjectile.isHookAttached();
+    }
+
+    public static void afterVanillaHookEntityHit(FishingHook hook) {
+        if (!hook.getPersistentData().getBoolean(KEY_GRAPPLE_HOOK)) {
+            resolveHerobrineEscapeHookOnHit(hook, false);
+        }
     }
 
     public static boolean isHookControllingItemProjectile(FishingHook hook, ItemProjectile projectile) {
@@ -1258,13 +1264,15 @@ public final class FishingRodGrappleUtil {
     }
 
     private static HerobrineEscapeHookResult tryCancelHerobrineEscapeWithFishingHook(FishingHook hook, Entity target) {
-        if (ModList.get().isLoaded("herobrine_vessels")) return HerobrineVessels.cancelFishingEscape(hook, target);
+        if (!hook.level().isClientSide && ModList.get().isLoaded("herobrine_vessels")) {
+            return HerobrineVessels.cancelFishingEscape(hook, target, true);
+        }
 
         return HerobrineEscapeHookResult.NONE;
     }
 
-    private static void resolveHerobrineEscapeHookOnHit(FishingHook hook) {
-        if (!hook.getPersistentData().getBoolean(KEY_GRAPPLE_HOOK)) {
+    private static void resolveHerobrineEscapeHookOnHit(FishingHook hook, boolean grapple) {
+        if (hook.level().isClientSide || !ModList.get().isLoaded("herobrine_vessels")) {
             return;
         }
 
@@ -1278,7 +1286,7 @@ public final class FishingRodGrappleUtil {
             return;
         }
 
-        HerobrineEscapeHookResult result = tryCancelHerobrineEscapeWithFishingHook(hook, target);
+        HerobrineEscapeHookResult result = HerobrineVessels.cancelFishingEscape(hook, target, grapple);
         if (result == HerobrineEscapeHookResult.NONE) {
             return;
         }

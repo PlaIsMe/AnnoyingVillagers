@@ -585,6 +585,10 @@ public final class HerobrineVessels {
 
     // Legacy hook: FishingRodGrappleUtil.java:1255
     public static FishingRodGrappleUtil.HerobrineEscapeHookResult cancelFishingEscape(FishingHook hook, Entity target) {
+        return cancelFishingEscape(hook, target, true);
+    }
+
+    public static FishingRodGrappleUtil.HerobrineEscapeHookResult cancelFishingEscape(FishingHook hook, Entity target, boolean grapple) {
         if (target instanceof HerobrineGregEntity greg && greg.canFishingHookCancelEscape()) {
             if (greg.tryFishingHookCancelEscape()) {
                 FishingRodGrappleUtil.setVanillaHookedEntity(hook, greg);
@@ -595,7 +599,7 @@ public final class HerobrineVessels {
             return FishingRodGrappleUtil.HerobrineEscapeHookResult.FAILED;
         }
 
-        if (target instanceof TransporterHerobrineCloneEntity transporter && transporter.canFishingHookCancelEscape()) {
+        if (grapple && target instanceof TransporterHerobrineCloneEntity transporter && transporter.canFishingHookCancelEscape()) {
             if (transporter.tryFishingHookCancelEscape()) {
                 FishingRodGrappleUtil.setVanillaHookedEntity(hook, transporter);
                 return FishingRodGrappleUtil.HerobrineEscapeHookResult.CANCELLED;
@@ -1090,7 +1094,12 @@ public final class HerobrineVessels {
 
         // Legacy hook: ModelRig.java:249
         public static boolean isInfectedCorpse(Entity entity) {
-            return entity instanceof InfectedPlayerNpcEntity || entity instanceof InfectedChrisEntity || entity instanceof InfectedTheMostMoistBurrit0Entity;
+            return entity instanceof InfectedPlayerNpcEntity || entity instanceof InfectedChrisEntity
+                    || entity instanceof InfectedTheMostMoistBurrit0Entity;
+        }
+
+        public static boolean usesLayingDeath(Entity entity) {
+            return isInfectedCorpse(entity) || entity instanceof HerobrineGregEntity greg && greg.isHooked();
         }
 
         // Legacy hook: ColoredGlintState.java:37
@@ -1241,14 +1250,12 @@ public final class HerobrineVessels {
             if (mob instanceof HerobrineEntity god && god.phase() == 1 && !god.onGround()) {
                 return HerobrineGodAnimations.GOD_HOVER_IDLE;
             }
-            if (mob instanceof EliteHerobrineKnockedEntity) {
-                return HerobrineLivingAnimations.KNOCKED_ELITE;
-            } else if (mob instanceof InfectedPlayerNpcEntity
-                    || mob instanceof InfectedChrisEntity
-                    || mob instanceof InfectedTheMostMoistBurrit0Entity) {
-                return LivingAnimations.LAYING_DEATH;
-            }
-            return null;
+            return downedPose(mob);
+        }
+
+        public static AnimationDefinition downedPose(Mob mob) {
+            if (mob instanceof EliteHerobrineKnockedEntity) return HerobrineLivingAnimations.KNOCKED_ELITE;
+            return usesLayingDeath(mob) ? LivingAnimations.LAYING_DEATH : null;
         }
     }
 

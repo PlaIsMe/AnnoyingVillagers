@@ -18,6 +18,8 @@ import com.pla.annoyinglib.rig.RigAnimationId;
 import com.pla.annoyinglib.rig.RigAnimationPlaybackType;
 import com.pla.annoyinglib.rig.RigAnimationSpecs;
 import com.pla.annoyinglib.rig.RigBowAnimationSelector;
+import com.pla.annoyinglib.rig.RigCombatProfiles;
+import com.pla.annoyinglib.rig.RigLocomotionStyle;
 import com.pla.annoyinglib.rig.pose.RigPoseLibrary;
 import com.pla.annoyinglib.util.AnimationUtil;
 import net.minecraft.client.animation.AnimationDefinition;
@@ -304,15 +306,21 @@ public class ModelRig<T extends Mob> extends HumanoidModel<T> {
             if (deathAnimation != null) {
                 this.head.resetPose();
                 this.applyAnimationFromStart(deathAnimation, deathElapsedTicks, 1.0F, 1.0F);
-            } else if (ModList.get().isLoaded("herobrine_vessels") && HerobrineVessels.Client.isInfectedCorpse(entity)) {
+            } else if (ModList.get().isLoaded("herobrine_vessels") && HerobrineVessels.Client.usesLayingDeath(entity)) {
                 this.applyAnimationFromStart(LivingAnimations.LAYING_DEATH_DEAD, deathElapsedTicks, 1.0F, 1.0F);
             } else {
                 this.applyAnimationFromStart(LivingAnimations.DEATH, deathElapsedTicks, 1.0F, 1.0F);
             }
         } else {
+            AnimationDefinition downedPose = ModList.get().isLoaded("herobrine_vessels")
+                    ? HerobrineVessels.Client.downedPose(entity) : null;
             activeWeight = activeRigAnimation == null ? 0.0F : activeRigAnimation.weight(ageInTicks);
             float baseWeight = 1.0F - activeWeight;
-            if (activeRigAnimation != null) {
+            if (downedPose != null && (activeRigAnimation == null
+                    || activeRigAnimation.animationId() != RigAnimationId.WARDEN_CONSUMED_ELITE)) {
+                activeWeight = 0.0F;
+                this.applyLoopingAnimation(downedPose, ageInTicks, 1.0F, 1.0F);
+            } else if (activeRigAnimation != null) {
                 this.applyBlendedRigAnimation(entity, limbSwingAmount, ageInTicks, activeRigAnimation, activeWeight, transitionPose, activeRigAnimation.animationId().isBowAnimation());
             } else if (isUsingBow(entity)) {
                 this.applyBowAimAnimation(entity, limbSwingAmount, ageInTicks, headPitch);
@@ -363,6 +371,18 @@ public class ModelRig<T extends Mob> extends HumanoidModel<T> {
         Map<ModelPart, ModelPartPose> basePose = this.capturePose();
         this.restorePose(baselinePose);
         this.applyActiveRigAnimation(active, ageInTicks, 1.0F);
+
+        if (active.animationId() == RigAnimationId.CAST_TOP
+                && RigCombatProfiles.getLocomotionStyle(entity) == RigLocomotionStyle.NULL_HEROBRINE) {
+            // The hovering torso is a sibling of the arms, so carry its translation into the cast.
+            ModelPartPose hoveringBody = basePose.get(this.body);
+            ModelPartPose restBody = baselinePose.get(this.body);
+            float x = hoveringBody.x() - restBody.x();
+            float y = hoveringBody.y() - restBody.y();
+            float z = hoveringBody.z() - restBody.z();
+            translateTopLevelPart(this.rightArm, x, y, z);
+            translateTopLevelPart(this.leftArm, x, y, z);
+        }
 
         Map<ModelPart, ModelPartPose> activePose = this.capturePose();
         this.restorePose(basePose);
