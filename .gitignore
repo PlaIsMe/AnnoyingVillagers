@@ -2,7 +2,7 @@
 .idea
 .codex
 build
-run
+run*
 bin
 libs
 reference
