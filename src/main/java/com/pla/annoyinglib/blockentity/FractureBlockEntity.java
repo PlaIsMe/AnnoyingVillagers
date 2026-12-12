@@ -1,6 +1,7 @@
 package com.pla.annoyinglib.blockentity;
 
 import com.pla.annoyinglib.block.FractureBlock;
+import com.pla.annoyinglib.client.engine.FractureBlockUpdates;
 import com.pla.annoyinglib.init.AnnoyingLibModBlockEntities;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -13,7 +14,6 @@ import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.api.distmarker.Dist;
@@ -99,15 +99,18 @@ public class FractureBlockEntity extends BlockEntity {
             return;
         }
 
-        if (blockEntity.originalBlockState.shouldSpawnParticlesOnBreak() && blockEntity.maxLifeTime - blockEntity.lifeTime < 10) {
+        int remaining = blockEntity.maxLifeTime - blockEntity.lifeTime;
+        if (remaining >= -1 && remaining < 10 && blockEntity.originalBlockState.shouldSpawnParticlesOnBreak()) {
             Particle blockParticle = new TerrainParticle((ClientLevel) level, blockPos.getX(), blockPos.getY(), blockPos.getZ(), 0.0D, 0.0D, 0.0D, blockEntity.originalBlockState, blockPos);
             blockParticle.setParticleSpeed((Math.random() - 0.5D) * 0.3D, Math.random() * 0.5D, (Math.random() - 0.5D) * 0.3D);
             blockParticle.setLifetime(10 + level.random.nextInt(60));
             Minecraft.getInstance().particleEngine.add(blockParticle);
         }
 
-        if (blockEntity.lifeTime++ > blockEntity.maxLifeTime) {
-            level.setBlock(blockPos, blockEntity.originalBlockState, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+        if (blockEntity.lifeTime <= blockEntity.maxLifeTime + 1) blockEntity.lifeTime++;
+        // Group invisible handoffs after the original animation has reached its rest pose.
+        if (remaining < 0 && (level.getGameTime() & 3L) == 0 && level.getBlockEntity(blockPos) == blockEntity) {
+            FractureBlockUpdates.replace((ClientLevel) level, blockPos, blockEntity.originalBlockState);
         }
     }
 }

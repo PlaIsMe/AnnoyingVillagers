@@ -1,20 +1,45 @@
 package com.pla.annoyinglib.client.renderer;
 
+import com.mojang.blaze3d.vertex.BufferBuilder;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.blaze3d.vertex.VertexFormat;
 import com.pla.annoyinglib.blockentity.FractureBlockEntity;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.BlockRenderDispatcher;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.util.Mth;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.client.model.data.ModelData;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
+import java.nio.ByteOrder;
+import java.util.Map;
+import java.util.WeakHashMap;
+
 public class FractureBlockRenderer implements BlockEntityRenderer<FractureBlockEntity> {
     private final BlockRenderDispatcher blockRenderDispatcher;
+    private final Map<FractureBlockEntity, Mesh> meshes = new WeakHashMap<>();
+    private final BufferBuilder capture = new BufferBuilder(1024);
+    private final PoseStack localPose = new PoseStack();
+
+    private record Vertex(float x, float y, float z, int color, float u, float v, int light, int normal) {
+        void emit(PoseStack.Pose pose, VertexConsumer out) {
+            out.vertex(pose.pose(), x, y, z)
+                    .color(color & 255, color >>> 8 & 255, color >>> 16 & 255, color >>> 24)
+                    .uv(u, v).uv2(light)
+                    .normal(pose.normal(), (byte) normal / 127.0F, (byte) (normal >>> 8) / 127.0F, (byte) (normal >>> 16) / 127.0F)
+                    .endVertex();
+        }
+    }
+
+    private record Mesh(BlockState state, BakedModel model, int light, Vertex[] vertices) {}
 
     public FractureBlockRenderer(BlockEntityRendererProvider.Context context) {
         this.blockRenderDispatcher = context.getBlockRenderDispatcher();
@@ -45,8 +70,52 @@ public class FractureBlockRenderer implements BlockEntityRenderer<FractureBlockE
         poseStack.mulPose(rotation);
         poseStack.translate(translate.x(), translate.y() + bouncingAnimation, translate.z());
         poseStack.translate(-0.5D, -0.5D, -0.5D);
-        this.blockRenderDispatcher.renderBreakingTexture(blockEntity.getOriginalBlockState(), blockEntity.getBlockPos().above(), blockEntity.getLevel(), poseStack, bufferSource.getBuffer(RenderType.cutout()), ModelData.EMPTY);
+        Mesh mesh = mesh(blockEntity, lightColor);
+        VertexConsumer out = bufferSource.getBuffer(RenderType.cutout());
+        PoseStack.Pose pose = poseStack.last();
+        for (Vertex vertex : mesh.vertices()) vertex.emit(pose, out);
         poseStack.popPose();
+    }
+
+    private Mesh mesh(FractureBlockEntity entity, int light) {
+        BlockState state = entity.getOriginalBlockState();
+        BakedModel model = blockRenderDispatcher.getBlockModel(state);
+        Mesh cached = meshes.get(entity);
+        if (cached != null && cached.state() == state && cached.model() == model && cached.light() == light) return cached;
+
+        // Bake the original model with its world tint, face culling and ambient light.
+        // The animation only transforms the resulting vertices on subsequent frames.
+        localPose.setIdentity();
+        capture.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.BLOCK);
+        blockRenderDispatcher.renderBreakingTexture(state, entity.getBlockPos().above(), entity.getLevel(),
+                localPose, capture, ModelData.EMPTY);
+        Vertex[] vertices = readMesh(capture.endOrDiscardIfEmpty());
+        Mesh mesh = new Mesh(state, model, light, vertices);
+        meshes.put(entity, mesh);
+        return mesh;
+    }
+
+    private static Vertex[] readMesh(BufferBuilder.RenderedBuffer rendered) {
+        if (rendered == null) return new Vertex[0];
+        try {
+            // Shader mods can extend the terrain layout. Read the actual builder
+            // format and submit through the world buffer so it gets its own extras.
+            VertexFormat format = rendered.drawState().format();
+            int position = format.getOffset(0), color = format.getOffset(1), uv = format.getOffset(2);
+            int light = format.getOffset(3), normal = format.getOffset(4);
+            var bytes = rendered.vertexBuffer().order(ByteOrder.LITTLE_ENDIAN);
+            Vertex[] vertices = new Vertex[rendered.drawState().vertexCount()];
+            for (int i = 0; i < vertices.length; i++) {
+                int base = i * format.getVertexSize();
+                vertices[i] = new Vertex(bytes.getFloat(base + position), bytes.getFloat(base + position + 4),
+                        bytes.getFloat(base + position + 8), bytes.getInt(base + color),
+                        bytes.getFloat(base + uv), bytes.getFloat(base + uv + 4), bytes.getInt(base + light),
+                        bytes.getInt(base + normal));
+            }
+            return vertices;
+        } finally {
+            rendered.release();
+        }
     }
 
     private static Vector3f lerpVector(Vector3f from, Vector3f to, float delta) {

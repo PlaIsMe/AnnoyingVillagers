@@ -156,8 +156,11 @@ public class CommonUtil {
             return false;
         }
 
-        List<BlockPos> affectedBlocks = collectSlamBlocks(level, origin, center, radius);
-        if (affectedBlocks.isEmpty()) {
+        // The origin is already a valid surface in the nearest block column.
+        // The server only needs to know that the radius reaches a valid column.
+        double dx = origin.getX() + 0.5D - center.x;
+        double dz = origin.getZ() + 0.5D - center.z;
+        if (dx * dx + dz * dz > radius * radius) {
             return false;
         }
 
@@ -230,33 +233,6 @@ public class CommonUtil {
         }
 
         return null;
-    }
-
-    private static List<BlockPos> collectSlamBlocks(Level level, BlockPos origin, Vec3 center, double radius) {
-        List<BlockPos> affectedBlocks = new ArrayList<>();
-        int xFrom = Mth.floor(center.x - radius);
-        int xTo = Mth.ceil(center.x + radius);
-        int zFrom = Mth.floor(center.z - radius);
-        int zTo = Mth.ceil(center.z + radius);
-        double radiusSqr = radius * radius;
-
-        for (int x = xFrom; x <= xTo; x++) {
-            for (int z = zFrom; z <= zTo; z++) {
-                double dx = x + 0.5D - center.x;
-                double dz = z + 0.5D - center.z;
-
-                if (dx * dx + dz * dz > radiusSqr) {
-                    continue;
-                }
-
-                BlockPos surface = findSlamSurface(level, x, origin.getY(), z);
-                if (surface != null) {
-                    affectedBlocks.add(surface);
-                }
-            }
-        }
-
-        return affectedBlocks;
     }
 
     private static void spawnCircleSlamParticles(Level level, Vec3 center, double radius, List<BlockPos> affectedBlocks) {
