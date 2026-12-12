@@ -52,6 +52,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.IdentityHashMap;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 
 public class ModelRig<T extends Mob> extends HumanoidModel<T> {
@@ -62,6 +63,8 @@ public class ModelRig<T extends Mob> extends HumanoidModel<T> {
     private static final float MOVEMENT_THRESHOLD = 0.03F;
 
     private final ModelPart modelRoot;
+    private final ModelPart[] allParts;
+    private final ModelPart[] locomotionParts;
     private final AnimationView animationView;
     private final Vector3f animationVectorCache = new Vector3f();
 
@@ -135,6 +138,7 @@ public class ModelRig<T extends Mob> extends HumanoidModel<T> {
     public ModelRig(ModelPart root, boolean slim) {
         super(root);
         this.modelRoot = root;
+        this.allParts = root.getAllParts().toArray(ModelPart[]::new);
         this.animationView = new AnimationView(root);
         this.slim = slim;
         this.head = root.getChild("head");
@@ -149,6 +153,8 @@ public class ModelRig<T extends Mob> extends HumanoidModel<T> {
         this.right_lower_leg = this.right_leg.getChild("right_lower_leg");
         this.left_leg = root.getChild("left_leg");
         this.left_lower_leg = this.left_leg.getChild("left_lower_leg");
+        this.locomotionParts = java.util.stream.Stream.of(this.body, this.rightArm, this.leftArm, this.rightLeg, this.leftLeg)
+                .flatMap(ModelPart::getAllParts).toArray(ModelPart[]::new);
         this.upperBodyPlaybackParts = collectPartTrees(this.head, this.body, this.right_arm, this.left_arm);
         this.rightHandPlaybackParts = collectPartTree(this.right_arm);
         this.leftHandPlaybackParts = collectPartTree(this.left_arm);
@@ -285,18 +291,12 @@ public class ModelRig<T extends Mob> extends HumanoidModel<T> {
     @Override
     public void setupAnim(@NotNull T entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
         talkingFaceShape = talkingFaceProfile == null && coveredSpeechProfile == null ? null : MobSpeechClient.faceShape(entity);
-        Map<ModelPart, ModelPartPose> previousRenderedPose = this.capturePose();
-        this.modelRoot.getAllParts().forEach(ModelPart::resetPose);
+        RigClientAnimationState.Active activeRigAnimation = RigClientAnimationState.getActive(entity, ageInTicks);
+        TransitionPose transitionPose = this.updateTransitionPose(entity, activeRigAnimation, ageInTicks);
+        for (ModelPart part : allParts) part.resetPose();
 
         super.setupAnim(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
-        RigClientAnimationState.Active activeRigAnimation = RigClientAnimationState.getActive(entity, ageInTicks);
-        TransitionPose transitionPose = this.updateTransitionPose(entity, activeRigAnimation, ageInTicks, previousRenderedPose);
-
-        this.body.getAllParts().forEach(ModelPart::resetPose);
-        this.rightArm.getAllParts().forEach(ModelPart::resetPose);
-        this.leftArm.getAllParts().forEach(ModelPart::resetPose);
-        this.rightLeg.getAllParts().forEach(ModelPart::resetPose);
-        this.leftLeg.getAllParts().forEach(ModelPart::resetPose);
+        for (ModelPart part : locomotionParts) part.resetPose();
 
         float activeWeight = 0.0F;
         if (entity.isDeadOrDying() || entity.deathTime > 0) {
@@ -334,7 +334,7 @@ public class ModelRig<T extends Mob> extends HumanoidModel<T> {
         this.hat.copyFrom(this.head);
     }
 
-    private TransitionPose updateTransitionPose(T entity, RigClientAnimationState.Active active, float ageInTicks, Map<ModelPart, ModelPartPose> previousRenderedPose) {
+    private TransitionPose updateTransitionPose(T entity, RigClientAnimationState.Active active, float ageInTicks) {
         int entityId = entity.getId();
         if (active == null) {
             this.activeAnimationKeys.remove(entityId);
@@ -345,7 +345,7 @@ public class ModelRig<T extends Mob> extends HumanoidModel<T> {
         AnimationKey key = new AnimationKey(active.animationId(), active.startedAtTick());
         AnimationKey previousKey = this.activeAnimationKeys.put(entityId, key);
         if (!key.equals(previousKey)) {
-            TransitionPose transitionPose = new TransitionPose(key, previousRenderedPose);
+            TransitionPose transitionPose = new TransitionPose(key, this.capturePose());
             this.transitionPoses.put(entityId, transitionPose);
             return transitionPose;
         }
@@ -469,7 +469,7 @@ public class ModelRig<T extends Mob> extends HumanoidModel<T> {
 
     private Map<ModelPart, ModelPartPose> capturePose() {
         Map<ModelPart, ModelPartPose> pose = new IdentityHashMap<>();
-        this.modelRoot.getAllParts().forEach(part -> pose.put(part, ModelPartPose.from(part)));
+        for (ModelPart part : allParts) pose.put(part, ModelPartPose.from(part));
         return pose;
     }
 
@@ -798,9 +798,15 @@ public class ModelRig<T extends Mob> extends HumanoidModel<T> {
 
     private static final class AnimationView extends HierarchicalModel<Entity> {
         private final ModelPart root;
+        private final Map<String, Optional<ModelPart>> parts = new HashMap<>();
 
         private AnimationView(ModelPart root) {
             this.root = root;
+        }
+
+        @Override
+        public Optional<ModelPart> getAnyDescendantWithName(String name) {
+            return parts.computeIfAbsent(name, super::getAnyDescendantWithName);
         }
 
         @Override

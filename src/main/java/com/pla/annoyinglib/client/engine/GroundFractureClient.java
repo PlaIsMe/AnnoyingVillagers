@@ -82,13 +82,12 @@ public final class GroundFractureClient {
         List<BlockPos> affectedBlocks = new ArrayList<>();
         double bounceExponentCoef = Math.min(1.0D / (length * length), 0.1D);
 
-        for (int z = zFrom; z <= zTo; z++) {
-            for (int x = xFrom; x <= xTo; x++) {
-                if (isBlockOverlapLine(x, z, center, edgeOfShockwave)) affectedBlocks.add(new BlockPos(x, 0, z));
-            }
-        }
-
-        affectedBlocks.sort(Comparator.comparingDouble(pos -> Math.pow(pos.getX() - center.x, 2.0D) + Math.pow(pos.getZ() - center.z, 2.0D)));
+        traceRay(center, edgeOfShockwave, xFrom, xTo, zFrom, zTo, affectedBlocks);
+        // Keep the original near-to-far ordering. The scan supplies ties in row order.
+        affectedBlocks.sort(Comparator.comparingDouble((BlockPos pos) -> {
+            double dx = pos.getX() - center.x, dz = pos.getZ() - center.z;
+            return dx * dx + dz * dz;
+        }));
         double y = center.y;
 
         for (BlockPos coordinate : affectedBlocks) {
@@ -140,12 +139,9 @@ public final class GroundFractureClient {
             double bouncing = distance * distance * bounceExponentCoef;
 
             BlockState fractureState = AnnoyingLibModBlocks.FRACTURE_BLOCK.get().defaultBlockState();
-            // ClientLevel needs a visible block update so the newly
-            // created block entity is added to the render dispatcher.
-            if (level.setBlock(blockPos, fractureState, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE)
+            if (FractureBlockUpdates.replace(level, blockPos, fractureState)
                     && level.getBlockEntity(blockPos) instanceof FractureBlockEntity fracture) {
                 fracture.setFractureInfo(blockState, translator, rotator, bouncing, lifeTime);
-                level.getChunkSource().getLightEngine().checkBlock(blockPos);
             }
             if (!noParticle && blockState.shouldSpawnTerrainParticles()) createParticle(level, blockPos, blockState);
         }
@@ -176,6 +172,27 @@ public final class GroundFractureClient {
 
     private static Quaternionf rotationDegrees(Vector3f axis, float degrees) {
         return new Quaternionf().setAngleAxis(degrees * (float) Math.PI / 180.0F, axis.x(), axis.y(), axis.z());
+    }
+
+    private static void traceRay(Vec3 from, Vec3 to, int minX, int maxX, int minZ, int maxZ, List<BlockPos> cells) {
+        double dx = to.x - from.x, dz = to.z - from.z;
+        for (int z = minZ; z <= maxZ; z++) {
+            double start = 0, end = 1;
+            if (dz != 0) {
+                double a = (z - from.z) / dz, b = (z + 1 - from.z) / dz;
+                start = Math.max(0, Math.min(a, b));
+                end = Math.min(1, Math.max(a, b));
+                if (start > end + 1.0E-8D) continue;
+            }
+            double a = from.x + start * dx, b = from.x + end * dx;
+            // Check one extra column at each boundary to preserve the legacy
+            // intersection test at floating-point grid corners.
+            int first = Math.max(minX, Mth.floor(Math.min(a, b)) - 1);
+            int last = Math.min(maxX, Mth.floor(Math.max(a, b)) + 1);
+            for (int x = first; x <= last; x++) {
+                if (isBlockOverlapLine(x, z, from, to)) cells.add(new BlockPos(x, 0, z));
+            }
+        }
     }
 
     private static boolean isBlockOverlapLine(int x, int z, Vec3 from, Vec3 to) {
