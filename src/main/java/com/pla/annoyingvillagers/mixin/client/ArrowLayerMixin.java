@@ -1,10 +1,11 @@
 package com.pla.annoyingvillagers.mixin.client;
 
+import com.pla.annoyinglib.init.AnnoyingLibModEntities;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.pla.annoyingvillagers.clazz.HerobrineMob;
-import com.pla.annoyingvillagers.entity.EnchantedArrowEntity;
+import com.pla.herobrine_vessels.clazz.HerobrineMob;
+import com.pla.annoyinglib.entity.EnchantedArrowEntity;
 import com.pla.annoyingvillagers.init.AnnoyingVillagersModEntities;
-import com.pla.annoyingvillagers.util.GlintColorHelper;
+import com.pla.annoyinglib.util.GlintColorHelper;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
@@ -41,7 +42,7 @@ public abstract class ArrowLayerMixin<T extends LivingEntity, M extends PlayerMo
             float f = Mth.sqrt(x * x + z * z);
 
             EnchantedArrowEntity arrow =
-                    new EnchantedArrowEntity(AnnoyingVillagersModEntities.ENCHANTED_ARROW.get(), entity.level());
+                    new EnchantedArrowEntity(AnnoyingLibModEntities.ENCHANTED_ARROW.get(), entity.level());
 
             arrow.setPos(entity.getX(), entity.getY(), entity.getZ());
             arrow.setYRot((float) (Math.atan2((double) x, (double) z) * (180F / Math.PI)));

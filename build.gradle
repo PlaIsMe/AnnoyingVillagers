@@ -76,23 +76,21 @@ configurations {
 repositories {
     mavenCentral()
     maven { url = uri('https://cursemaven.com') }
-    flatDir { dirs 'libs' }
     mavenLocal()
 }
 
 dependencies {
     implementation "curse.maven:smart-npc-1709932:9523312"
-
-    compileOnly "curse.maven:aaa-particles-979809:8983699"
+    implementation "curse.maven:annoyinglib-1779725:10233661"
+    implementation "curse.maven:herobrine-vessels-1779746:10233716"
 
     implementation "curse.maven:architectury-api-419699:8492726"
-    compileOnly "curse.maven:photon-871522:8824095"
-    compileOnly "curse.maven:ldlib-626676:8866144"
 
     implementation "curse.maven:cloth-config-348521:5729127"
     implementation "curse.maven:playeranimator-658587:7389814"
     implementation "curse.maven:better-combat-by-daedelus-639842:8430183"
-    implementation "curse.maven:punchy-1374153:9537308"
+    compileOnly "curse.maven:punchy-1374153:9537308"
+    add(clientOnlyRuntime.name, "curse.maven:punchy-1374153:9537308")
 
     compileOnly(annotationProcessor("io.github.llamalad7:mixinextras-common:0.5.0"))
 }

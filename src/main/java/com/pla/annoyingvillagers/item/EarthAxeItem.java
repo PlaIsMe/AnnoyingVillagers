@@ -1,10 +1,10 @@
 package com.pla.annoyingvillagers.item;
 
-import com.pla.annoyingvillagers.entity.FloatingLookBlockEntity;
-import com.pla.annoyingvillagers.rig.RigCombatProfileProvider;
-import com.pla.annoyingvillagers.rig.RigCombatStyle;
-import com.pla.annoyingvillagers.util.CommonUtil;
-import com.pla.annoyingvillagers.util.VanillaWeaponAbilityUtil;
+import com.pla.annoyinglib.entity.FloatingLookBlockEntity;
+import com.pla.annoyinglib.rig.RigCombatProfileProvider;
+import com.pla.annoyinglib.rig.RigCombatStyle;
+import com.pla.annoyinglib.util.CommonUtil;
+import com.pla.annoyinglib.util.VanillaWeaponAbilityUtil;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
@@ -17,7 +17,7 @@ import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
-import com.pla.annoyingvillagers.entity.RisingWallBlockEntity;
+import com.pla.annoyinglib.entity.RisingWallBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;

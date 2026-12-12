@@ -1,8 +1,10 @@
 package com.pla.annoyingvillagers.clazz;
 
+import com.pla.annoyinglib.clazz.FishingRodUser;
+import com.pla.annoyinglib.init.AnnoyingLibModItems;
 import com.pla.annoyingvillagers.entity.goal.VillagerArmyHurtByTargetGoal;
 import com.pla.annoyingvillagers.init.AnnoyingVillagersModItems;
-import com.pla.annoyingvillagers.util.InventoryUtils;
+import com.pla.annoyinglib.util.InventoryUtils;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EntityType;
@@ -55,7 +57,7 @@ public abstract class VillagerArmyEntity extends AVNpc implements FishingRodUser
             }
 
             InventoryUtils.addItem(inventory, new ItemStack(Items.ARROW, random.nextInt(6, 12)));
-            InventoryUtils.addItem(inventory, new ItemStack(AnnoyingVillagersModItems.ENCHANTED_ARROW.get(), random.nextInt(4, 8)));
+            InventoryUtils.addItem(inventory, new ItemStack(AnnoyingLibModItems.ENCHANTED_ARROW.get(), random.nextInt(4, 8)));
             InventoryUtils.addItem(inventory, new ItemStack(Items.ENDER_PEARL, random.nextInt(3, 8)));
             InventoryUtils.addItem(inventory, new ItemStack(Items.WATER_BUCKET));
             if (this.isVillagerKnight() && random.nextFloat() < 0.45F) {

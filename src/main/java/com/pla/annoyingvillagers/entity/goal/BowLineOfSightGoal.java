@@ -2,10 +2,10 @@ package com.pla.annoyingvillagers.entity.goal;
 
 import com.pla.annoyingvillagers.clazz.AVNpc;
 import com.pla.annoyingvillagers.clazz.DangerousReaction;
-import com.pla.annoyingvillagers.clazz.HerobrineMob;
-import com.pla.annoyingvillagers.entity.HerobrineDragonEntity;
-import com.pla.annoyingvillagers.util.BowFunction;
-import com.pla.annoyingvillagers.util.InventoryUtils;
+import com.pla.herobrine_vessels.clazz.HerobrineMob;
+import com.pla.herobrine_vessels.entity.HerobrineDragonEntity;
+import com.pla.annoyinglib.util.BowFunction;
+import com.pla.annoyinglib.util.InventoryUtils;
 import com.pla.annoyingvillagers.util.RidingUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.LivingEntity;

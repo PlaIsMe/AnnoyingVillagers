@@ -1,6 +1,8 @@
 package com.pla.annoyingvillagers.util;
 
-import com.pla.annoyingvillagers.clazz.HookDisarmLaunch;
+import com.pla.annoyinglib.util.VanillaWeaponAbilityUtil;
+import com.pla.annoyinglib.util.CommonUtil;
+import com.pla.annoyinglib.clazz.HookDisarmLaunch;
 import com.pla.annoyingvillagers.potion.ObedienceMobEffect;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;

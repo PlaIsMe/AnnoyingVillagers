@@ -1,8 +1,8 @@
 package com.pla.annoyingvillagers.entity.goal;
 
 import com.pla.annoyingvillagers.clazz.AVNpc;
-import com.pla.annoyingvillagers.rig.RigStunController;
-import com.pla.annoyingvillagers.util.InventoryUtils;
+import com.pla.annoyinglib.rig.RigStunController;
+import com.pla.annoyinglib.util.InventoryUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;

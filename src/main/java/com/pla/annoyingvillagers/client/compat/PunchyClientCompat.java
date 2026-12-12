@@ -3,7 +3,7 @@ package com.pla.annoyingvillagers.client.compat;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.pla.annoyingvillagers.AnnoyingVillagers;
-import com.pla.annoyingvillagers.network.ClientboundBetterCombatAnimation;
+import com.pla.annoyinglib.network.ClientboundBetterCombatAnimation;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.resources.ResourceLocation;

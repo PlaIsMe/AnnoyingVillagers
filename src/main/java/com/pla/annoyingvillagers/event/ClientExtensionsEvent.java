@@ -2,10 +2,6 @@ package com.pla.annoyingvillagers.event;
 
 import com.pla.annoyingvillagers.AnnoyingVillagers;
 import com.pla.annoyingvillagers.client.model.ModelGreenVillagerKnightArmor;
-import com.pla.annoyingvillagers.client.model.ModelHerobrineObsidianDiamondChestplate;
-import com.pla.annoyingvillagers.client.model.ModelHerobrineObsidianDiamondChestplateArmor;
-import com.pla.annoyingvillagers.client.model.ModelHerobrineObsidianDiamondHelmet;
-import com.pla.annoyingvillagers.client.model.ModelHerobrineObsidianDiamondHelmetArmor;
 import com.pla.annoyingvillagers.client.model.ModelVillagerKnightArmor;
 import com.pla.annoyingvillagers.client.model.ModelVillagerScoutHelmet;
 import com.pla.annoyingvillagers.client.renderer.HookGunItemRenderer;
@@ -44,10 +40,6 @@ public final class ClientExtensionsEvent {
                 AnnoyingVillagersModItems.RED_VILLAGER_KNIGHT_HELMET.get());
         event.registerItem(greenVillagerKnightChestplateExtensions(),
                 AnnoyingVillagersModItems.GREEN_VILLAGER_KNIGHT_CHESTPLATE.get());
-        event.registerItem(herobrineObsidianChestplateExtensions(),
-                AnnoyingVillagersModItems.HEROBRINE_OBSIDIAN_DIAMOND_CHESTPLATE.get());
-        event.registerItem(herobrineObsidianHelmetExtensions(),
-                AnnoyingVillagersModItems.HEROBRINE_OBSIDIAN_DIAMOND_HELMET.get());
         event.registerItem(villagerScoutHelmetExtensions(),
                 AnnoyingVillagersModItems.VILLAGER_SCOUT_HELMET.get());
         event.registerItem(hookGunExtensions(), AnnoyingVillagersModItems.HOOK_GUN.get());
@@ -93,42 +85,6 @@ public final class ClientExtensionsEvent {
                         null, chestplate.Body, chestplate.LeftArm, chestplate.RightArm);
                 copyRenderState(armorModel, livingEntity, original);
                 return armorModel;
-            }
-        };
-    }
-
-    private static IClientItemExtensions herobrineObsidianChestplateExtensions() {
-        return new IClientItemExtensions() {
-            private ModelHerobrineObsidianDiamondChestplateArmor model;
-
-            @Override
-            public @NotNull HumanoidModel<?> getHumanoidArmorModel(LivingEntity livingEntity, ItemStack itemStack,
-                                                                    EquipmentSlot equipmentSlot, HumanoidModel<?> original) {
-                if (this.model == null) {
-                    this.model = new ModelHerobrineObsidianDiamondChestplateArmor(
-                            Minecraft.getInstance().getEntityModels().bakeLayer(
-                                    ModelHerobrineObsidianDiamondChestplate.LAYER_LOCATION));
-                }
-                this.model.prepareForRender(livingEntity, original);
-                return this.model;
-            }
-        };
-    }
-
-    private static IClientItemExtensions herobrineObsidianHelmetExtensions() {
-        return new IClientItemExtensions() {
-            private ModelHerobrineObsidianDiamondHelmetArmor model;
-
-            @Override
-            public @NotNull HumanoidModel<?> getHumanoidArmorModel(LivingEntity livingEntity, ItemStack itemStack,
-                                                                    EquipmentSlot equipmentSlot, HumanoidModel<?> original) {
-                if (this.model == null) {
-                    this.model = new ModelHerobrineObsidianDiamondHelmetArmor(
-                            Minecraft.getInstance().getEntityModels().bakeLayer(
-                                    ModelHerobrineObsidianDiamondHelmet.LAYER_LOCATION));
-                }
-                this.model.prepareForRender(livingEntity, original);
-                return this.model;
             }
         };
     }

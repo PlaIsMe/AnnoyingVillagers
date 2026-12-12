@@ -1,5 +1,6 @@
 package com.pla.annoyingvillagers.util;
 
+import com.pla.annoyinglib.util.TeamUtil;
 import com.pla.annoyingvillagers.entity.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;

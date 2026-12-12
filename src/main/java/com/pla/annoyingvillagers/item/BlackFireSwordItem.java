@@ -2,10 +2,10 @@ package com.pla.annoyingvillagers.item;
 
 import com.pla.annoyingvillagers.AnnoyingVillagers;
 import com.pla.annoyingvillagers.entity.BlackFireEntity;
-import com.pla.annoyingvillagers.rig.RigCombatProfileProvider;
-import com.pla.annoyingvillagers.rig.RigCombatStyle;
-import com.pla.annoyingvillagers.util.CommonUtil;
-import com.pla.annoyingvillagers.util.VanillaWeaponAbilityUtil;
+import com.pla.annoyinglib.rig.RigCombatProfileProvider;
+import com.pla.annoyinglib.rig.RigCombatStyle;
+import com.pla.annoyinglib.util.CommonUtil;
+import com.pla.annoyinglib.util.VanillaWeaponAbilityUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleOptions;

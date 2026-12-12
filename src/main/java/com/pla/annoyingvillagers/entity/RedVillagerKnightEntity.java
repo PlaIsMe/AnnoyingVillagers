@@ -1,12 +1,16 @@
 package com.pla.annoyingvillagers.entity;
 
+import com.pla.annoyinglib.util.ProgressionUtil;
+import com.pla.annoyinglib.util.TeamUtil;
+import com.pla.annoyinglib.util.InventoryUtils;
+import com.pla.annoyinglib.init.AnnoyingLibModItems;
 import javax.annotation.Nullable;
 
-import com.pla.annoyingvillagers.clazz.Difficulty;
+import com.pla.annoyinglib.clazz.Difficulty;
 import com.pla.annoyingvillagers.clazz.VillagerArmyEntity;
 import com.pla.annoyingvillagers.init.AnnoyingVillagersModItems;
 import com.pla.annoyingvillagers.init.AnnoyingVillagersModSounds;
-import com.pla.annoyingvillagers.item.HookedDiamondSwordItem;
+import com.pla.annoyinglib.item.HookedDiamondSwordItem;
 import com.pla.annoyingvillagers.item.WoopieTheSwordItem;
 import com.pla.annoyingvillagers.util.*;
 import net.minecraft.core.BlockPos;
@@ -84,7 +88,7 @@ public class RedVillagerKnightEntity extends VillagerArmyEntity {
                 serverLevel.addFreshEntity(drop);
             };
 
-            dropStack.accept(new ItemStack(AnnoyingVillagersModItems.HOOKED_DIAMOND_SWORD.get()));
+            dropStack.accept(new ItemStack(AnnoyingLibModItems.HOOKED_DIAMOND_SWORD.get()));
             dropStack.accept(this.createDamagedDropStack(AnnoyingVillagersModItems.ADVANCED_FISHING_ROD.get()));
         }
     }

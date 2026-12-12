@@ -1,8 +1,23 @@
 package com.pla.annoyingvillagers.event;
 
+import com.pla.annoyinglib.item.DiamondAttractorSwordItem;
+import com.pla.herobrine_vessels.item.ShadowObsidianPillarItem;
+import com.pla.annoyinglib.item.HookedIronSwordItem;
+import com.pla.herobrine_vessels.item.EnderSlayerScytheItem;
+import com.pla.herobrine_vessels.item.ObsidianSledgehammerItem;
+import com.pla.herobrine_vessels.item.EnderAegisItem;
+import com.pla.herobrine_vessels.item.DemoniacVoltageReaverItem;
+import com.pla.annoyinglib.item.DiamondBlasterSwordItem;
+import com.pla.annoyinglib.item.HookedGoldenSwordItem;
+import com.pla.herobrine_vessels.item.ShadowObsidianWeaponItem;
+import com.pla.herobrine_vessels.item.NullWeaponItem;
+import com.pla.herobrine_vessels.item.EnderGlaiveItem;
+import com.pla.annoyinglib.item.HookedDiamondSwordItem;
+import com.pla.herobrine_vessels.item.ShadowObsidianSwordItem;
+import com.pla.herobrine_vessels.item.ObsidianWeaponItem;
 import com.pla.annoyingvillagers.AnnoyingVillagers;
 import com.pla.annoyingvillagers.item.*;
-import com.pla.annoyingvillagers.util.VanillaWeaponAbilityUtil;
+import com.pla.annoyinglib.util.VanillaWeaponAbilityUtil;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;

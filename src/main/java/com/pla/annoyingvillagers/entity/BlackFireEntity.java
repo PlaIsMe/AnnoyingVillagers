@@ -5,7 +5,7 @@ import com.pla.annoyingvillagers.init.AnnoyingVillagersModEntities;
 import com.pla.annoyingvillagers.init.AnnoyingVillagersModSounds;
 import com.pla.annoyingvillagers.item.BlackFireSwordItem;
 import com.pla.annoyingvillagers.network.ClientboundBlackFireFx;
-import com.pla.annoyingvillagers.util.CommonUtil;
+import com.pla.annoyinglib.util.CommonUtil;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;

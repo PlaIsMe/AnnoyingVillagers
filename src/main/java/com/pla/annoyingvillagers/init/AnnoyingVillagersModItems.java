@@ -26,21 +26,6 @@ public class AnnoyingVillagersModItems {
 
     // Spawn egg
     public static final DeferredHolder<Item, Item> BLUE_DEMON_SPAWN_EGG = registerSpawnEgg("blue_demon_spawn_egg", AnnoyingVillagersModEntities.BLUE_DEMON);
-    public static final DeferredHolder<Item, Item> HEROBRINE_CLONE_SPAWN_EGG = registerSpawnEgg("herobrine_clone_spawn_egg", AnnoyingVillagersModEntities.HEROBRINE_CLONE);
-    public static final DeferredHolder<Item, Item> SHADOW_HEROBRINE_CLONE_SPAWN_EGG = registerSpawnEgg("shadow_herobrine_clone_spawn_egg", AnnoyingVillagersModEntities.SHADOW_HEROBRINE_CLONE);
-    public static final DeferredHolder<Item, Item> TRANSPORTER_HEROBRINE_CLONE_SPAWN_EGG = registerSpawnEgg("transporter_herobrine_clone_spawn_egg", AnnoyingVillagersModEntities.TRANSPORTER_HEROBRINE_CLONE);
-    public static final DeferredHolder<Item, Item> HEROBRINE_GREG_SPAWN_EGG = registerSpawnEgg("herobrine_greg_spawn_egg", AnnoyingVillagersModEntities.HEROBRINE_GREG);
-    public static final DeferredHolder<Item, Item> LOW_HEROBRINE_CLONE_SPAWN_EGG = registerSpawnEgg("low_herobrine_clone_spawn_egg", AnnoyingVillagersModEntities.LOW_HEROBRINE_CLONE);
-    public static final DeferredHolder<Item, Item> LOW_SHADOW_HEROBRINE_CLONE_SPAWN_EGG = registerSpawnEgg("low_shadow_herobrine_clone_spawn_egg", AnnoyingVillagersModEntities.LOW_SHADOW_HEROBRINE_CLONE);
-    public static final DeferredHolder<Item, Item> HEROBRINE_7_SPAWN_EGG = registerSpawnEgg("herobrine_7_spawn_egg", AnnoyingVillagersModEntities.HEROBRINE_7);
-    public static final DeferredHolder<Item, Item> NULL_SPAWN_EGG = registerSpawnEgg("null_spawn_egg", AnnoyingVillagersModEntities.NULL);
-    public static final DeferredHolder<Item, Item> ARMORED_HEROBRINE_SPAWN_EGG = registerSpawnEgg("armored_herobrine_spawn_egg", AnnoyingVillagersModEntities.ARMORED_HEROBRINE);
-    public static final DeferredHolder<Item, Item> DARK_HEROBRINE_SPAWN_EGG = registerSpawnEgg("shadow_herobrine_spawn_egg", AnnoyingVillagersModEntities.SHADOW_HEROBRINE);
-    public static final DeferredHolder<Item, Item> GLAIVE_HEROBRINE_SPAWN_EGG = registerSpawnEgg("glaive_herobrine_spawn_egg", AnnoyingVillagersModEntities.GLAIVE_HEROBRINE);
-    public static final DeferredHolder<Item, Item> REAPER_HEROBRINE_SPAWN_EGG = registerSpawnEgg("reaper_herobrine_spawn_egg", AnnoyingVillagersModEntities.REAPER_HEROBRINE);
-    public static final DeferredHolder<Item, Item> SWORDSMAN_HEROBRINE_SPAWN_EGG = registerSpawnEgg("swordsman_herobrine_spawn_egg", AnnoyingVillagersModEntities.SWORDSMAN_HEROBRINE);
-    public static final DeferredHolder<Item, Item> AEGIS_HEROBRINE_SPAWN_EGG = registerSpawnEgg("aegis_herobrine_spawn_egg", AnnoyingVillagersModEntities.AEGIS_HEROBRINE);
-    public static final DeferredHolder<Item, Item> SLEDGEHAMMER_HEROBRINE_SPAWN_EGG = registerSpawnEgg("sledgehammer_herobrine_spawn_egg", AnnoyingVillagersModEntities.SLEDGEHAMMER_HEROBRINE);
     public static final DeferredHolder<Item, Item> VILLAGER_SCOUT_SPAWN_EGG = registerSpawnEgg("villager_scout_spawn_egg", AnnoyingVillagersModEntities.VILLAGER_SCOUT);
     public static final DeferredHolder<Item, Item> VILLAGER_SCOUT_CAPTAIN_SPAWN_EGG = registerSpawnEgg("villager_scout_captain_spawn_egg", AnnoyingVillagersModEntities.VILLAGER_SCOUT_CAPTAIN);
     public static final DeferredHolder<Item, Item> BLUE_VILLAGER_KNIGHT_SPAWN_EGG = registerSpawnEgg("blue_villager_knight_spawn_egg", AnnoyingVillagersModEntities.BLUE_VILLAGER_KNIGHT);
@@ -57,28 +42,14 @@ public class AnnoyingVillagersModItems {
 
     // Misc item
     public static final DeferredHolder<Item, Item> ENCHANT_BED_ITEM = AnnoyingVillagersModItems.REGISTRY.register("enchant_bed_item", EnchantBedItem::new);
-    public static final DeferredHolder<Item, Item> ENCHANTED_ARROW = AnnoyingVillagersModItems.REGISTRY.register("enchanted_arrow", () -> new EnchantedArrowItem(new Item.Properties()));
     public static final DeferredHolder<Item, Item> ADVANCED_FISHING_ROD = AnnoyingVillagersModItems.REGISTRY.register("advanced_fishing_rod", AdvancedFishingRod::new);
     public static final DeferredHolder<Item, Item> TONY_THE_FISHING_ROD = AnnoyingVillagersModItems.REGISTRY.register("tony_the_fishing_rod", TonyTheFishingRod::new);
     public static final DeferredHolder<Item, Item> HOOK_GUN = AnnoyingVillagersModItems.REGISTRY.register("hook_gun", HookGunItem::new);
-    public static final DeferredHolder<Item, Item> TRANSPORTER_FRAGMENT = AnnoyingVillagersModItems.REGISTRY.register("transporter_fragment", TransporterFragmentItem::new);
-    public static final DeferredHolder<Item, Item> INVENTORY_VIEWER = AnnoyingVillagersModItems.REGISTRY.register("inventory_viewer", InventoryViewerItem::new);
     public static final DeferredHolder<Item, Item> VILLAGER_HEAD = AnnoyingVillagersModItems.REGISTRY.register("villager_head", VillagerHeadItem::new);
     public static final DeferredHolder<Item, Item> JEV_GLASSES = AnnoyingVillagersModItems.REGISTRY.register("jev_glasses", JevGlassesItem::new);
-    public static final DeferredHolder<Item, Item> ENCHANTED_ENDER_PEARL = AnnoyingVillagersModItems.REGISTRY.register("enchanted_ender_pearl", EnchantedEnderPearlItem::new);
     public static final DeferredHolder<Item, Item> JEV_BOOK = AnnoyingVillagersModItems.REGISTRY.register("jev_book", JevBookItem::new);
     public static final DeferredHolder<Item, Item> JEV_PENCIL = AnnoyingVillagersModItems.REGISTRY.register("jev_pencil", JevPencilItem::new);
     public static final DeferredHolder<Item, Item> POISON_EGG_ITEM = AnnoyingVillagersModItems.REGISTRY.register("poison_egg", PoisonEggItem::new);
-    public static final DeferredHolder<Item, Item> ENDER_AEGIS_PROJECTILE = AnnoyingVillagersModItems.REGISTRY.register("ender_aegis_projectile", EnderAegisProjectileItem::new);
-    public static final DeferredHolder<Item, Item> SHADOW_OBSIDIAN_BURST = AnnoyingVillagersModItems.REGISTRY.register("shadow_obsidian_burst", ShadowObsidianBurstItem::new);
-    public static final DeferredHolder<Item, Item> SHADOW_OBSIDIAN_STRAIGHT = AnnoyingVillagersModItems.REGISTRY.register("shadow_obsidian_straight", ShadowObsidianStraightItem::new);
-    public static final DeferredHolder<Item, Item> DEMONIAC_VOLTAGE_REAVER_BLADE = AnnoyingVillagersModItems.REGISTRY.register("demoniac_voltage_reaver_blade", DemoniacVoltageReaverBladeItem::new);
-    public static final DeferredHolder<Item, Item> DEMONIAC_VOLTAGE_REAVER_FRAGMENT = AnnoyingVillagersModItems.REGISTRY.register("demoniac_voltage_reaver_fragment", DemoniacVoltageReaverFragmentItem::new);
-    public static final DeferredHolder<Item, Item> DEMONIAC_VOLTAGE_REAVER_HILT = AnnoyingVillagersModItems.REGISTRY.register("demoniac_voltage_reaver_hilt", DemoniacVoltageReaverHiltItem::new);
-    public static final DeferredHolder<Item, Item> ELITE_OBSIDIAN = AnnoyingVillagersModItems.REGISTRY.register("elite_obsidian", EliteObsidianItem::new);
-    public static final DeferredHolder<Item, Item> ELITE_OBSIDIAN_LONG = AnnoyingVillagersModItems.REGISTRY.register("elite_obsidian_long", EliteObsidianLongItem::new);
-    public static final DeferredHolder<Item, Item> ELITE_OBSIDIAN_BIG = AnnoyingVillagersModItems.REGISTRY.register("elite_obsidian_big", EliteObsidianBigItem::new);
-    public static final DeferredHolder<Item, Item> ELITE_OBSIDIAN_BODY = AnnoyingVillagersModItems.REGISTRY.register("elite_obsidian_body", EliteObsidianBodyItem::new);
     public static final DeferredHolder<Item, Item> VILLAGER_SCOUT_HELMET_FIX = AnnoyingVillagersModItems.REGISTRY.register("villager_scout_helmet_fix", VillagerScoutHelmetFixItem::new);
     public static final DeferredHolder<Item, Item> RED_VILLAGER_KNIGHT_HELMET_FIX = AnnoyingVillagersModItems.REGISTRY.register("red_villager_knight_helmet_fix", RedVillagerKnightHelmetFixItem::new);
     public static final DeferredHolder<Item, Item> BLUE_VILLAGER_KNIGHT_HELMET_FIX = AnnoyingVillagersModItems.REGISTRY.register("blue_villager_knight_helmet_fix", BlueVillagerKnightHelmetFixItem::new);
@@ -95,30 +66,11 @@ public class AnnoyingVillagersModItems {
 
     // Weapon
     public static final DeferredHolder<Item, Item> LEGENDARY_SWORD = AnnoyingVillagersModItems.REGISTRY.register("legendary_sword", LegendarySwordItem::new);
-    public static final DeferredHolder<Item, Item> SHADOW_OBSIDIAN_WEAPON = AnnoyingVillagersModItems.REGISTRY.register("shadow_obsidian_weapon", ShadowObsidianWeaponItem::new);
-    public static final DeferredHolder<Item, Item> OBSIDIAN_WEAPON = AnnoyingVillagersModItems.REGISTRY.register("obsidian_weapon", ObsidianWeaponItem::new);
-    public static final DeferredHolder<Item, Item> BEDROCK_WEAPON = AnnoyingVillagersModItems.REGISTRY.register("bedrock_weapon", BedrockWeaponItem::new);
     public static final DeferredHolder<Item, Item> CRAFTING_TABLE = AnnoyingVillagersModItems.REGISTRY.register("crafting_table", CraftingTableItem::new);
     public static final DeferredHolder<Item, Item> WOODEN_DOOR = AnnoyingVillagersModItems.REGISTRY.register("wooden_door", WoodenDoorItem::new);
     public static final DeferredHolder<Item, Item> LADDER = AnnoyingVillagersModItems.REGISTRY.register("ladder", LadderItem::new);
     public static final DeferredHolder<Item, Item> TRAPDOOR = AnnoyingVillagersModItems.REGISTRY.register("trapdoor", TrapdoorItem::new);
-    public static final DeferredHolder<Item, Item> NULL_WEAPON = AnnoyingVillagersModItems.REGISTRY.register("null_weapon", NullWeaponItem::new);
-    public static final DeferredHolder<Item, Item> NULL_SWORD = AnnoyingVillagersModItems.REGISTRY.register("null_sword", NullSwordItem::new);
-    public static final DeferredHolder<Item, Item> NULL_AXE = AnnoyingVillagersModItems.REGISTRY.register("null_axe", NullAxeItem::new);
-    public static final DeferredHolder<Item, Item> NULL_PICKAXE = AnnoyingVillagersModItems.REGISTRY.register("null_pickaxe", NullPickaxeItem::new);
-    public static final DeferredHolder<Item, Item> NULL_SHOVEL = AnnoyingVillagersModItems.REGISTRY.register("null_shovel", NullShovelItem::new);
-    public static final DeferredHolder<Item, Item> NULL_HOE = AnnoyingVillagersModItems.REGISTRY.register("null_hoe", NullHoeItem::new);
-    public static final DeferredHolder<Item, Item> SHADOW_OBSIDIAN_PILLAR = AnnoyingVillagersModItems.REGISTRY.register("shadow_obsidian_pillar", ShadowObsidianPillarItem::new);
-    public static final DeferredHolder<Item, Item> ENDER_GLAIVE = AnnoyingVillagersModItems.REGISTRY.register("ender_glaive", EnderGlaiveItem::new);
-    public static final DeferredHolder<Item, Item> ENDER_SLAYER_SCYTHE = AnnoyingVillagersModItems.REGISTRY.register("ender_slayer_scythe", EnderSlayerScytheItem::new);
     public static final DeferredHolder<Item, Item> DESTRUCTION_EYE = AnnoyingVillagersModItems.REGISTRY.register("destruction_eye", DestructionEyeItem::new);
-    public static final DeferredHolder<Item, Item> DEMONIAC_VOLTAGE_REAVER = AnnoyingVillagersModItems.REGISTRY.register("demoniac_voltage_reaver", DemoniacVoltageReaverItem::new);
-    public static final DeferredHolder<Item, Item> OBSIDIAN_SLEDGEHAMMER = AnnoyingVillagersModItems.REGISTRY.register("obsidian_sledgehammer", ObsidianSledgehammerItem::new);
-    public static final DeferredHolder<Item, Item> ENDER_AEGIS = AnnoyingVillagersModItems.REGISTRY.register("ender_aegis", EnderAegisItem::new);
-    public static final DeferredHolder<Item, Item> HEROBRINE_ENDER_EYE = AnnoyingVillagersModItems.REGISTRY.register("herobrine_ender_eye", HerobrineEnderEyeItem::new);
-    public static final DeferredHolder<Item, Item> SHADOW_OBSIDIAN_SWORD = AnnoyingVillagersModItems.REGISTRY.register("shadow_obsidian_sword", ShadowObsidianSwordItem::new);
-    public static final DeferredHolder<Item, Item> DIAMOND_CLAW = AnnoyingVillagersModItems.REGISTRY.register("diamond_claw", DiamondClawItem::new);
-    public static final DeferredHolder<Item, Item> WARDEN_AXE = AnnoyingVillagersModItems.REGISTRY.register("warden_axe", WardenAxeItem::new);
     public static final DeferredHolder<Item, Item> BLUE_DEMON_TRIDENT = AnnoyingVillagersModItems.REGISTRY.register("blue_demon_trident", BlueDemonTridentItem::new);
     public static final DeferredHolder<Item, Item> DARKNESS_SWORD = AnnoyingVillagersModItems.REGISTRY.register("darkness_sword", DarknessSwordItem::new);
     public static final DeferredHolder<Item, Item> RED_STEEL_AXE = AnnoyingVillagersModItems.REGISTRY.register("red_steel_axe", RedSteelAxeItem::new);
@@ -131,24 +83,7 @@ public class AnnoyingVillagersModItems {
     public static final DeferredHolder<Item, Item> BLUE_FLAME_SWORD = AnnoyingVillagersModItems.REGISTRY.register("blue_flame_sword", BlueFlameSwordItem::new);
     public static final DeferredHolder<Item, Item> CENTRANOS_SWORD = AnnoyingVillagersModItems.REGISTRY.register("centranos_sword", CentranosSwordItem::new);
     public static final DeferredHolder<Item, Item> CLOW_SWORD = AnnoyingVillagersModItems.REGISTRY.register("clow_sword", ClowSwordItem::new);
-    public static final DeferredHolder<Item, Item> DIAMOND_ATTRACTOR_SWORD = AnnoyingVillagersModItems.REGISTRY.register("diamond_attractor_sword", DiamondAttractorSwordItem::new);
-    public static final DeferredHolder<Item, Item> DIAMOND_BLASTER_SWORD = AnnoyingVillagersModItems.REGISTRY.register("diamond_blaster_sword", DiamondBlasterSwordItem::new);
-    public static final DeferredHolder<Item, Item> DIAMOND_BLASTER_SWORD_ABILITY = AnnoyingVillagersModItems.REGISTRY.register("diamond_blaster_sword_ability", DiamondBlasterSwordAbilityItem::new);
     public static final DeferredHolder<Item, Item> HACKER_SWORD = AnnoyingVillagersModItems.REGISTRY.register("hacker_sword", HackerSwordItem::new);
-    public static final DeferredHolder<Item, Item> DIAMOND_FALCHION = AnnoyingVillagersModItems.REGISTRY.register("diamond_falchion", DiamondFalchionItem::new);
-    public static final DeferredHolder<Item, Item> DIAMOND_WARBLADE = AnnoyingVillagersModItems.REGISTRY.register("diamond_warblade", DiamondWarbladeItem::new);
-    public static final DeferredHolder<Item, Item> DIAMOND_GREAT_FALCHION = AnnoyingVillagersModItems.REGISTRY.register("diamond_great_falchion", DiamondGreatFalchionItem::new);
-    public static final DeferredHolder<Item, Item> DIAMOND_SABRE = AnnoyingVillagersModItems.REGISTRY.register("diamond_sabre", DiamondSabreItem::new);
-    public static final DeferredHolder<Item, Item> HOOKED_DIAMOND_SWORD = AnnoyingVillagersModItems.REGISTRY.register("hooked_diamond_sword", HookedDiamondSwordItem::new);
-    public static final DeferredHolder<Item, Item> HOOKED_IRON_SWORD = AnnoyingVillagersModItems.REGISTRY.register("hooked_iron_sword", HookedIronSwordItem::new);
-    public static final DeferredHolder<Item, Item> HOOKED_GOLDEN_SWORD = AnnoyingVillagersModItems.REGISTRY.register("hooked_golden_sword", HookedGoldenSwordItem::new);
-    public static final DeferredHolder<Item, Item> IRON_CLEAVER = AnnoyingVillagersModItems.REGISTRY.register("iron_cleaver", IronCleaverItem::new);
-    public static final DeferredHolder<Item, Item> DIAMOND_LAEVATEINN = AnnoyingVillagersModItems.REGISTRY.register("diamond_laevateinn", DiamondLaevateinnItem::new);
-    public static final DeferredHolder<Item, Item> DIAMOND_LONGSWORD = AnnoyingVillagersModItems.REGISTRY.register("diamond_longsword", DiamondLongSwordItem::new);
-    public static final DeferredHolder<Item, Item> GOLDEN_LONGSWORD = AnnoyingVillagersModItems.REGISTRY.register("golden_longsword", GoldenLongSwordItem::new);
-    public static final DeferredHolder<Item, Item> IRON_LONGSWORD = AnnoyingVillagersModItems.REGISTRY.register("iron_longsword", IronLongSwordItem::new);
-    public static final DeferredHolder<Item, Item> DIAMOND_CHIPPED_LONGSWORD = AnnoyingVillagersModItems.REGISTRY.register("diamond_chipped_longsword", DiamondChippedLongswordItem::new);
-    public static final DeferredHolder<Item, Item> DIAMOND_GREATSWORD = AnnoyingVillagersModItems.REGISTRY.register("diamond_greatsword", DiamondGreatswordItem::new);
     public static final DeferredHolder<Item, Item> DNAX_HOOKED_SWORD = AnnoyingVillagersModItems.REGISTRY.register("dnax_hooked_sword", DNAxHookedSwordItem::new);
     public static final DeferredHolder<Item, Item> DNAX_HOOKED_SWORD_ABILITY = AnnoyingVillagersModItems.REGISTRY.register("dnax_hooked_sword_ability", DNAxHookedSwordAbilityItem::new);
     public static final DeferredHolder<Item, Item> FLANKER_HOOKED_SWORD = AnnoyingVillagersModItems.REGISTRY.register("flanker_hooked_sword", FlankerHookedSwordItem::new);
@@ -156,20 +91,12 @@ public class AnnoyingVillagersModItems {
     public static final DeferredHolder<Item, Item> GREAT_SWORD_SKILL = AnnoyingVillagersModItems.REGISTRY.register("great_sword_skill", GreatSwordSkillItem::new);
     public static final DeferredHolder<Item, Item> IRON_TWIN_BLADE_KATANA = AnnoyingVillagersModItems.REGISTRY.register("iron_twin_blade_katana", IronTwinBladeKatanaItem::new);
     public static final DeferredHolder<Item, Item> PALADIN_SWORD = AnnoyingVillagersModItems.REGISTRY.register("paladin_sword", PaladinSwordItem::new);
-    public static final DeferredHolder<Item, Item> RUBY_GREATSWORD = AnnoyingVillagersModItems.REGISTRY.register("ruby_greatsword", RubyGreatswordItem::new);
-    public static final DeferredHolder<Item, Item> RUBY_LONGSWORD = AnnoyingVillagersModItems.REGISTRY.register("ruby_longsword", PurpleGemLongSwordItem::new);
-    public static final DeferredHolder<Item, Item> DIAMOND_KNIGHT_SWORD = AnnoyingVillagersModItems.REGISTRY.register("diamond_knight_sword", DiamondKnightSwordItem::new);
     public static final DeferredHolder<Item, Item> RUBY_KNIGHT_SWORD = AnnoyingVillagersModItems.REGISTRY.register("ruby_knight_sword", RubyKnightSwordItem::new);
     public static final DeferredHolder<Item, Item> RUBY_SWORD = AnnoyingVillagersModItems.REGISTRY.register("ruby_sword", RubySwordItem::new);
     public static final DeferredHolder<Item, Item> THUNDER_DIAMOND_BLADE = AnnoyingVillagersModItems.REGISTRY.register("thunder_diamond_blade", ThunderDiamondBladeItem::new);
-    public static final DeferredHolder<Item, Item> JADE_SWORD = AnnoyingVillagersModItems.REGISTRY.register("jade_sword", JadeSwordItem::new);
-    public static final DeferredHolder<Item, Item> RED_DIAMOND_SWORD = AnnoyingVillagersModItems.REGISTRY.register("red_diamond_sword", RedDiamondSwordItem::new);
     public static final DeferredHolder<Item, Item> WOOPIE_THE_SWORD = AnnoyingVillagersModItems.REGISTRY.register("woopie_the_sword", WoopieTheSwordItem::new);
     public static final DeferredHolder<Item, Item> NETHERITE_SABRE = AnnoyingVillagersModItems.REGISTRY.register("netherite_sabre", NetheriteSabreItem::new);
     public static final DeferredHolder<Item, Item> NETHERITE_FALCHION = AnnoyingVillagersModItems.REGISTRY.register("netherite_falchion", NetheriteFalchionItem::new);
-    public static final DeferredHolder<Item, Item> DIAMOND_HALBERD = AnnoyingVillagersModItems.REGISTRY.register("diamond_halberd", DiamondHalberdItem::new);
-    public static final DeferredHolder<Item, Item> DIAMOND_GREATAXE = AnnoyingVillagersModItems.REGISTRY.register("diamond_greataxe", DiamondGreataxeItem::new);
-    public static final DeferredHolder<Item, Item> DIAMOND_BATTLEAXE = AnnoyingVillagersModItems.REGISTRY.register("diamond_battleaxe", DiamondBattleaxeItem::new);
     public static final DeferredHolder<Item, Item> EARTH_AXE = AnnoyingVillagersModItems.REGISTRY.register("earth_axe", EarthAxeItem::new);
     public static final DeferredHolder<Item, Item> EXTERMINATOR_BATTLEAXE_GREEN = AnnoyingVillagersModItems.REGISTRY.register("exterminator_battleaxe_green", ExterminatorBattleaxeGreenItem::new);
     public static final DeferredHolder<Item, Item> EXTERMINATOR_BATTLEAXE = AnnoyingVillagersModItems.REGISTRY.register("exterminator_battleaxe", ExterminatorBattleaxeItem::new);
@@ -182,40 +109,22 @@ public class AnnoyingVillagersModItems {
     public static final DeferredHolder<Item, Item> NETHERITE_GREATAXE = AnnoyingVillagersModItems.REGISTRY.register("netherite_greataxe", NetheriteGreataxeItem::new);
     public static final DeferredHolder<Item, Item> SAMANTHA_THE_KILLER_AXE = AnnoyingVillagersModItems.REGISTRY.register("samantha_the_killer_axe", SamanthaTheKillerAxeItem::new);
     public static final DeferredHolder<Item, Item> SPEAR_AXE = AnnoyingVillagersModItems.REGISTRY.register("spear_axe", SpearAxeItem::new);
-    public static final DeferredHolder<Item, Item> DIAMOND_ARMBLADE = AnnoyingVillagersModItems.REGISTRY.register("diamond_armblade", DiamondArmbladeItem::new);
-    public static final DeferredHolder<Item, Item> DIAMOND_KNIFE = AnnoyingVillagersModItems.REGISTRY.register("diamond_knife", DiamondKnifeItem::new);
-    public static final DeferredHolder<Item, Item> KNIFE = AnnoyingVillagersModItems.REGISTRY.register("knife", KnifeItem::new);
-    public static final DeferredHolder<Item, Item> GOLDEN_MOON_BLADE = AnnoyingVillagersModItems.REGISTRY.register("golden_moon_blade", GoldenMoonBladeItem::new);
-    public static final DeferredHolder<Item, Item> DIAMOND_MOON_BLADE = AnnoyingVillagersModItems.REGISTRY.register("diamond_moon_blade", DiamondMoonBladeItem::new);
     public static final DeferredHolder<Item, Item> NETHERITE_KNIFE = AnnoyingVillagersModItems.REGISTRY.register("netherite_knife", NetheriteKnifeItem::new);
     public static final DeferredHolder<Item, Item> GEM_SHIELD = AnnoyingVillagersModItems.REGISTRY.register("gem_shield", GemShieldItem::new);
     public static final DeferredHolder<Item, Item> HEATER_SHIELD = AnnoyingVillagersModItems.REGISTRY.register("heater_shield", HeaterShield::new);
-    public static final DeferredHolder<Item, Item> JESSICA_THE_DARK_SHIELD = AnnoyingVillagersModItems.REGISTRY.register("jessica_the_dark_shield", JessicaTheDarkShieldItem::new);
     public static final DeferredHolder<Item, Item> NETHERITE_SHIELD = AnnoyingVillagersModItems.REGISTRY.register("netherite_shield", NetheriteShield::new);
     public static final DeferredHolder<Item, Item> BLACKSCRATCHER = AnnoyingVillagersModItems.REGISTRY.register("blackscratcher", BlackscratcherItem::new);
     public static final DeferredHolder<Item, Item> BLACKSCRATCHER_TOP = AnnoyingVillagersModItems.REGISTRY.register("blackscratcher_top", BlackscratcherTopItem::new);
     public static final DeferredHolder<Item, Item> BLACKSCRATCHER_BOTTOM = AnnoyingVillagersModItems.REGISTRY.register("blackscratcher_bottom", BlackscratcherBottomItem::new);
     public static final DeferredHolder<Item, Item> DIAMOND_BOLT = AnnoyingVillagersModItems.REGISTRY.register("diamond_bolt", DiamondBoltItem::new);
-    public static final DeferredHolder<Item, Item> DIAMOND_SICKLE = AnnoyingVillagersModItems.REGISTRY.register("diamond_sickle", DiamondSickleItem::new);
     public static final DeferredHolder<Item, Item> DIAMOND_SPEAR = AnnoyingVillagersModItems.REGISTRY.register("diamond_spear", DiamondSpearItem::new);
-    public static final DeferredHolder<Item, Item> DOUBLE_DIAMOND_GLAIVE = AnnoyingVillagersModItems.REGISTRY.register("double_diamond_glaive", DoubleDiamondGlaiveItem::new);
-    public static final DeferredHolder<Item, Item> IRON_SICKLE = AnnoyingVillagersModItems.REGISTRY.register("iron_sickle", IronSickleItem::new);
     public static final DeferredHolder<Item, Item> NETHERITE_SPEAR = AnnoyingVillagersModItems.REGISTRY.register("netherite_spear", NetheriteSpearItem::new);
-    public static final DeferredHolder<Item, Item> TWIN_DIAMOND_SPEAR = AnnoyingVillagersModItems.REGISTRY.register("twin_diamond_spear", TwinDiamondSpearItem::new);
-    public static final DeferredHolder<Item, Item> GOLDEN_MACE = AnnoyingVillagersModItems.REGISTRY.register("golden_mace", GoldenMaceItem::new);
-    public static final DeferredHolder<Item, Item> DIAMOND_MACE = AnnoyingVillagersModItems.REGISTRY.register("diamond_mace", DiamondMaceItem::new);
     // ------------------------------
-
 
     // Item not shown in creative tab
     public static final DeferredHolder<Item, Item> ENCHANT_BED = block(AnnoyingVillagersModBlocks.ENCHANT_BED, null);
-    public static final DeferredHolder<Item, Item> SHADOW_OBSIDIAN_SHORT_PILLAR = block(AnnoyingVillagersModBlocks.SHADOW_OBSIDIAN_SHORT_PILLAR, null);
-    public static final DeferredHolder<Item, Item> SHADOW_OBSIDIAN_MIDDLE_PILLAR = block(AnnoyingVillagersModBlocks.SHADOW_OBSIDIAN_MIDDLE_PILLAR, null);
-    public static final DeferredHolder<Item, Item> SHADOW_OBSIDIAN_LONG_PILLAR = block(AnnoyingVillagersModBlocks.SHADOW_OBSIDIAN_LONG_PILLAR, null);
     public static final DeferredHolder<Item, Item> HEAVY_ATTACK_LEGENDARY_SWORD = AnnoyingVillagersModItems.REGISTRY.register("heavy_attack_legendary_sword", HeavyAttackLegendarySwordItem::new);
 
-    public static final DeferredHolder<Item, Item> SHADOW_OBSIDIAN_ITEM = block(AnnoyingVillagersModBlocks.SHADOW_OBSIDIAN_BLOCK, null);
-    public static final DeferredHolder<Item, Item> OBSIDIAN_ITEM = block(AnnoyingVillagersModBlocks.OBSIDIAN_BLOCK, null);
     // ------------------------------
 
     // Armor
@@ -250,12 +159,6 @@ public class AnnoyingVillagersModItems {
     public static final DeferredHolder<Item, Item> UNLIGHT_DIAMOND_CHESTPLATE = AnnoyingVillagersModItems.REGISTRY.register("unlight_diamond_chestplate", UnlightDiamondArmorItem.Chestplate::new);
     public static final DeferredHolder<Item, Item> UNLIGHT_DIAMOND_LEGGINGS = AnnoyingVillagersModItems.REGISTRY.register("unlight_diamond_leggings", UnlightDiamondArmorItem.Leggings::new);
     public static final DeferredHolder<Item, Item> UNLIGHT_DIAMOND_BOOTS = AnnoyingVillagersModItems.REGISTRY.register("unlight_diamond_boots", UnlightDiamondArmorItem.Boots::new);
-    public static final DeferredHolder<Item, Item> HEROBRINE_OBSIDIAN_DIAMOND_HELMET = AnnoyingVillagersModItems.REGISTRY.register("herobrine_obsidian_diamond_helmet", HerobrineObsidianDiamondArmorHelmetItem.Helmet::new);
-    public static final DeferredHolder<Item, Item> HEROBRINE_OBSIDIAN_DIAMOND_CHESTPLATE = AnnoyingVillagersModItems.REGISTRY.register("herobrine_obsidian_diamond_chestplate", HerobrineObsidianDiamondArmorChestplateItem.Chestplate::new);
-    public static final DeferredHolder<Item, Item> BROKEN_DIAMOND_HELMET = AnnoyingVillagersModItems.REGISTRY.register("broken_diamond_helmet", BrokenDiamondArmorItem.Helmet::new);
-    public static final DeferredHolder<Item, Item> BROKEN_DIAMOND_CHESTPLATE = AnnoyingVillagersModItems.REGISTRY.register("broken_diamond_chestplate", BrokenDiamondArmorItem.Chestplate::new);
-    public static final DeferredHolder<Item, Item> BROKEN_DIAMOND_LEGGINGS = AnnoyingVillagersModItems.REGISTRY.register("broken_diamond_leggings", BrokenDiamondArmorItem.Leggings::new);
-    public static final DeferredHolder<Item, Item> BROKEN_DIAMOND_BOOTS = AnnoyingVillagersModItems.REGISTRY.register("broken_diamond_boots", BrokenDiamondArmorItem.Boots::new);
 
     private static DeferredHolder<Item, Item> block(DeferredHolder<Block, Block> registryobject, CreativeModeTab creativemodetab) {
         return AnnoyingVillagersModItems.REGISTRY.register(registryobject.getId().getPath(), () -> new BlockItem(registryobject.get(), (new Properties())));

@@ -1,11 +1,12 @@
 package com.pla.annoyingvillagers.client.renderer;
 
-import com.pla.annoyingvillagers.entity.ArmoredHerobrineEntity;
+import com.pla.herobrine_vessels.init.HerobrineVesselsModItems;
+import com.pla.herobrine_vessels.entity.ArmoredHerobrineEntity;
 import com.pla.annoyingvillagers.init.AnnoyingVillagersModItems;
 import com.pla.annoyingvillagers.item.BlueDemonChestplateItem;
 import com.pla.annoyingvillagers.item.BlueDemonTridentItem;
-import com.pla.annoyingvillagers.item.HerobrineObsidianArmorCharge;
-import com.pla.annoyingvillagers.util.GlintColorHelper;
+import com.pla.herobrine_vessels.item.HerobrineObsidianArmorCharge;
+import com.pla.annoyinglib.util.GlintColorHelper;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 
@@ -36,7 +37,7 @@ public final class ColoredGlintState {
         int mode = GlintColorHelper.getColor(stack);
 
         if (mode == NONE) {
-            if (stack.is(AnnoyingVillagersModItems.HEROBRINE_ENDER_EYE.get())) {
+            if (stack.is(HerobrineVesselsModItems.HEROBRINE_ENDER_EYE.get())) {
                 mode = ORANGE;
             } else if (stack.is(AnnoyingVillagersModItems.RED_AXE.get()) || stack.is(AnnoyingVillagersModItems.GIANT_RED_AXE.get())) {
                 mode = RED;

@@ -1,10 +1,10 @@
 package com.pla.annoyingvillagers.entity.goal;
 
 import com.pla.annoyingvillagers.clazz.AVNpc;
-import com.pla.annoyingvillagers.rig.RigAnimationController;
-import com.pla.annoyingvillagers.rig.RigStunController;
-import com.pla.annoyingvillagers.util.EndFireUtil;
-import com.pla.annoyingvillagers.util.InventoryUtils;
+import com.pla.annoyinglib.rig.RigAnimationController;
+import com.pla.annoyinglib.rig.RigStunController;
+import com.pla.herobrine_vessels.util.EndFireUtil;
+import com.pla.annoyinglib.util.InventoryUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;

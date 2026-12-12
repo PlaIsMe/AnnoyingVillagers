@@ -1,17 +1,17 @@
 package com.pla.annoyingvillagers.compat;
 
 import com.pla.annoyingvillagers.entity.BbqEntity;
-import com.pla.annoyingvillagers.clazz.HerobrineMob;
+import com.pla.herobrine_vessels.clazz.HerobrineMob;
 import com.pla.annoyingvillagers.clazz.VillagerArmyEntity;
 import com.pla.annoyingvillagers.entity.AlexEntity;
 import com.pla.annoyingvillagers.entity.AngrySteveEntity;
 import com.pla.annoyingvillagers.entity.BlueDemonEntity;
 import com.pla.annoyingvillagers.entity.ChrisEntity;
-import com.pla.annoyingvillagers.entity.EliteHerobrineKnockedEntity;
-import com.pla.annoyingvillagers.entity.HerobrineGregEntity;
+import com.pla.herobrine_vessels.entity.EliteHerobrineKnockedEntity;
+import com.pla.herobrine_vessels.entity.HerobrineGregEntity;
 import com.pla.annoyingvillagers.entity.JevEntity;
-import com.pla.annoyingvillagers.entity.LowHerobrineCloneEntity;
-import com.pla.annoyingvillagers.entity.LowShadowHerobrineCloneEntity;
+import com.pla.herobrine_vessels.entity.LowHerobrineCloneEntity;
+import com.pla.herobrine_vessels.entity.LowShadowHerobrineCloneEntity;
 import com.pla.annoyingvillagers.entity.SteveEntity;
 import com.pla.annoyingvillagers.entity.goal.EscapeAvoidGoal;
 import com.pla.smart_npc.entity.PlayerNpcEntity;

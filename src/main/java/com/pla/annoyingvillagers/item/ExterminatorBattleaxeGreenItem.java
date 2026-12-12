@@ -1,8 +1,8 @@
 package com.pla.annoyingvillagers.item;
 
-import com.pla.annoyingvillagers.rig.RigCombatProfileProvider;
-import com.pla.annoyingvillagers.rig.RigCombatStyle;
-import com.pla.annoyingvillagers.rig.RigDualWieldGroup;
+import com.pla.annoyinglib.rig.RigCombatProfileProvider;
+import com.pla.annoyinglib.rig.RigCombatStyle;
+import com.pla.annoyinglib.rig.RigDualWieldGroup;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.SwordItem;

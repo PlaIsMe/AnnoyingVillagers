@@ -11,7 +11,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import org.jetbrains.annotations.Nullable;
 
-public interface CombatVoiceLineEntity {
+public interface CombatVoiceLineEntity extends com.pla.annoyinglib.clazz.CombatVoiceLineEntity {
     int getVoiceCooldown();
     void setVoiceCooldown(int cooldown);
 

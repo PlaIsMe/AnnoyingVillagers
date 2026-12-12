@@ -1,13 +1,13 @@
 {
   "replace": false,
   "values": [
-    "annoyingvillagers:null_sword",
-    "annoyingvillagers:null_axe",
-    "annoyingvillagers:null_pickaxe",
-    "annoyingvillagers:null_hoe",
-    "annoyingvillagers:null_shovel",
-    "annoyingvillagers:infected_chris",
-    "annoyingvillagers:infected_player_npc",
-    "annoyingvillagers:infected_the_most_moist_burrit0"
+    "herobrine_vessels:null_sword",
+    "herobrine_vessels:null_axe",
+    "herobrine_vessels:null_pickaxe",
+    "herobrine_vessels:null_hoe",
+    "herobrine_vessels:null_shovel",
+    "herobrine_vessels:infected_chris",
+    "herobrine_vessels:infected_player_npc",
+    "herobrine_vessels:infected_the_most_moist_burrit0"
   ]
 }

@@ -1,6 +1,6 @@
 package com.pla.annoyingvillagers.client.compat;
 
-import com.pla.annoyingvillagers.network.ClientboundBetterCombatAnimation;
+import com.pla.annoyinglib.network.ClientboundBetterCombatAnimation;
 import net.bettercombat.client.animation.PlayerAttackAnimatable;
 import net.bettercombat.logic.AnimatedHand;
 import net.minecraft.client.Minecraft;

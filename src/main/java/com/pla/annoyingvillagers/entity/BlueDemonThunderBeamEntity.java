@@ -1,11 +1,8 @@
 package com.pla.annoyingvillagers.entity;
 
-import com.pla.annoyingvillagers.client.engine.ClientVfxRouter;
-import com.pla.annoyingvillagers.compat.photon.PhotonClientFxUtil;
-import com.pla.annoyingvillagers.config.AnnoyingVillagersClientConfig.VfxEffect;
+import com.pla.annoyinglib.init.AnnoyingLibModSounds;
 import com.pla.annoyingvillagers.init.AnnoyingVillagersModMobEffects;
 import com.pla.annoyingvillagers.init.AnnoyingVillagersModSounds;
-import com.pla.annoyingvillagers.util.AAAParticlesUtil;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
@@ -71,12 +68,10 @@ public class BlueDemonThunderBeamEntity extends Entity {
     private static final EntityDataAccessor<Float> LAST_DIR_Z =
             SynchedEntityData.defineId(BlueDemonThunderBeamEntity.class, EntityDataSerializers.FLOAT);
 
-    private static final EntityDataAccessor<Boolean> USE_NO_VFX_THUNDER = SynchedEntityData.defineId(BlueDemonThunderBeamEntity.class, EntityDataSerializers.BOOLEAN);
 
     @OnlyIn(Dist.CLIENT)
     private Vec3[] attractorPos;
 
-    private boolean renderBeam = false;
     private boolean playSound = false;
 
     public BlueDemonThunderBeamEntity(EntityType<? extends BlueDemonThunderBeamEntity> type, Level level) {
@@ -123,19 +118,10 @@ public class BlueDemonThunderBeamEntity extends Entity {
         builder.define(LAST_DIR_X, 1.0F);
         builder.define(LAST_DIR_Z, 0.0F);
 
-        builder.define(USE_NO_VFX_THUNDER, false);
     }
 
     @Override protected void readAdditionalSaveData(@NotNull CompoundTag tag) {}
     @Override protected void addAdditionalSaveData(@NotNull CompoundTag tag) {}
-
-    public void setUseNoVfxThunder(boolean noVfxThunder) {
-        this.entityData.set(USE_NO_VFX_THUNDER, noVfxThunder);
-    }
-
-    public boolean isSetUseNoVfxThunder() {
-        return this.entityData.get(USE_NO_VFX_THUNDER);
-    }
 
         @Override
     public @NotNull PushReaction getPistonPushReaction() {
@@ -181,10 +167,6 @@ public class BlueDemonThunderBeamEntity extends Entity {
     private void setLastDirXZ(Vec3 dir) {
         entityData.set(LAST_DIR_X, (float) dir.x);
         entityData.set(LAST_DIR_Z, (float) dir.z);
-    }
-
-    private boolean isPhotonBeamAlive() {
-        return this.on && this.isAlive() && !this.isRemoved() && this.caster != null && this.caster.isAlive();
     }
 
     public void initSpawnState() {
@@ -323,51 +305,9 @@ public class BlueDemonThunderBeamEntity extends Entity {
         Vec3 start = getStartPos();
         Vec3 end = getEndPos();
 
-        if (level().isClientSide && tickCount >= 2) {
-            ClientVfxRouter.run(
-                    VfxEffect.BLUE_DEMON_THUNDER_BEAM,
-                    () -> {
-                        if (!PhotonClientFxUtil.isLoaded()) {
-                            return false;
-                        }
-                        if (caster == null) {
-                            return true;
-                        }
-
-                        boolean handled = PhotonClientFxUtil.followBeam(
-                                "blue_demon_thunder_beam:" + getId(),
-                                level(),
-                                "bluedemonbeam",
-                                this,
-                                partialTicks -> getStartPos(),
-                                partialTicks -> getEndPos(),
-                                this::isPhotonBeamAlive,
-                                getDuration() + 5);
-                        if (handled) {
-                            renderBeam = true;
-                        }
-                        return handled;
-                    },
-                    () -> {
-                        if (renderBeam) {
-                            return true;
-                        }
-
-                        renderBeam = true;
-                        AAAParticlesUtil.sendBlueDemonThunderBeam(level(), this);
-                        return true;
-                    },
-                    () -> {
-                        if (!renderBeam) {
-                            renderBeam = true;
-                            setUseNoVfxThunder(true);
-                        }
-                    });
-        }
-
         if (!playSound) {
             playSound = true;
-            playSound(AnnoyingVillagersModSounds.ELECTRIC_SHOOT.get(), 1.0F, 1.0F);
+            playSound(AnnoyingLibModSounds.ELECTRIC_SHOOT.get(), 1.0F, 1.0F);
         }
 
         List<LivingEntity> hit = raytraceEntities(level(), start, end).entities;

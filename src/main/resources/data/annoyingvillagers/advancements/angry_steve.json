@@ -1,7 +1,7 @@
 {
     "display": {
         "icon": {
-            "item": "annoyingvillagers:jessica_the_dark_shield"
+            "item": "annoyinglib:jessica_the_dark_shield"
         },
         "title": {
             "translate": "advancements.annoyingvillagers.angry_steve.title",

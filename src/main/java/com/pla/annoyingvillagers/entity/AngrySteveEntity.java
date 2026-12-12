@@ -1,13 +1,20 @@
 package com.pla.annoyingvillagers.entity;
 
+import com.pla.annoyinglib.clazz.BurstProtectEntity;
+import com.pla.annoyinglib.util.CommonUtil;
+import com.pla.annoyinglib.clazz.RollItemUser;
+import com.pla.annoyinglib.util.ArmorUtil;
+import com.pla.annoyinglib.clazz.FishingRodUser;
+import com.pla.annoyinglib.util.TeamUtil;
+import com.pla.annoyinglib.util.InventoryUtils;
 import com.pla.annoyingvillagers.util.EnchantmentUtil;
 import com.pla.annoyingvillagers.clazz.*;
 import com.pla.annoyingvillagers.config.AnnoyingVillagersConfig;
 import com.pla.annoyingvillagers.init.AnnoyingVillagersModEntities;
 import com.pla.annoyingvillagers.init.AnnoyingVillagersModItems;
 import com.pla.annoyingvillagers.init.AnnoyingVillagersModSounds;
-import com.pla.annoyingvillagers.rig.RigAnimationController;
-import com.pla.annoyingvillagers.rig.RigAnimationId;
+import com.pla.annoyinglib.rig.RigAnimationController;
+import com.pla.annoyinglib.rig.RigAnimationId;
 import com.pla.annoyingvillagers.spawnhandler.SteveData;
 import com.pla.annoyingvillagers.util.*;
 import net.minecraft.nbt.CompoundTag;
@@ -364,7 +371,6 @@ public class AngrySteveEntity extends AVNpc implements PersistentPlayerNpc, Burs
     public void tick() {
         super.tick();
         if (this.level() instanceof ServerLevel) {
-            CommonUtil.stunImmunity(this, 3, 3);
             if (swapWeaponCooldown > 0) swapWeaponCooldown--;
             this.tickLegendaryAwakening();
             if (!neverLeave) {

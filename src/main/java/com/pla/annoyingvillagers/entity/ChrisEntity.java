@@ -1,9 +1,12 @@
 package com.pla.annoyingvillagers.entity;
 
+import com.pla.annoyinglib.util.CommonUtil;
+import com.pla.annoyinglib.util.TeamUtil;
+import com.pla.annoyinglib.util.InventoryUtils;
 import com.pla.annoyingvillagers.util.EnchantmentUtil;
 import javax.annotation.Nullable;
 
-import com.pla.annoyingvillagers.clazz.BurstProtectEntity;
+import com.pla.annoyinglib.clazz.BurstProtectEntity;
 import com.pla.annoyingvillagers.clazz.PersistentPlayerNpc;
 import com.pla.annoyingvillagers.init.AnnoyingVillagersModEntities;
 import com.pla.annoyingvillagers.init.AnnoyingVillagersModSounds;

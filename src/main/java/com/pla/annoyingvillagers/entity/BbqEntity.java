@@ -1,5 +1,9 @@
 package com.pla.annoyingvillagers.entity;
 
+import com.pla.annoyinglib.clazz.BurstProtectEntity;
+import com.pla.annoyinglib.clazz.ForceTickEntity;
+import com.pla.annoyinglib.clazz.TridentMode;
+import com.pla.herobrine_vessels.clazz.HerobrineMob;
 import com.pla.annoyingvillagers.util.LegacyItemData;
 import com.pla.annoyingvillagers.clazz.*;
 import com.pla.annoyingvillagers.compat.SmartNpc;
@@ -10,7 +14,7 @@ import com.pla.annoyingvillagers.init.AnnoyingVillagersModEntities;
 import com.pla.annoyingvillagers.init.AnnoyingVillagersModItems;
 import com.pla.annoyingvillagers.init.AnnoyingVillagersModMobEffects;
 import com.pla.annoyingvillagers.init.AnnoyingVillagersModSounds;
-import com.pla.annoyingvillagers.util.TeamUtil;
+import com.pla.annoyinglib.util.TeamUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;

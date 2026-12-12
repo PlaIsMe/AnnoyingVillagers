@@ -1,6 +1,8 @@
 package com.pla.annoyingvillagers.event;
 
-import com.pla.annoyingvillagers.entity.EnchantedEnderPearlEntity;
+import com.pla.herobrine_vessels.init.HerobrineVesselsModEntities;
+import com.pla.herobrine_vessels.init.HerobrineVesselsModItems;
+import com.pla.herobrine_vessels.entity.EnchantedEnderPearlEntity;
 import com.pla.annoyingvillagers.init.AnnoyingVillagersModEntities;
 import com.pla.annoyingvillagers.init.AnnoyingVillagersModItems;
 import net.minecraft.server.level.ServerLevel;
@@ -73,13 +75,13 @@ public class ThrowingPearlKeyPressedEvent {
             }
             if (entity instanceof Player player) {
                 boolean used = player.getInventory().items.stream()
-                        .filter(s -> !s.isEmpty() && s.is(AnnoyingVillagersModItems.ENCHANTED_ENDER_PEARL.get()))
+                        .filter(s -> !s.isEmpty() && s.is(HerobrineVesselsModItems.ENCHANTED_ENDER_PEARL.get()))
                         .findFirst()
                         .map(stack -> {
                             playThrowingPearlAnimation(entity);
                             Level level = entity.level();
                             var projectile = new EnchantedEnderPearlEntity(
-                                    AnnoyingVillagersModEntities.ENCHANTED_ENDER_PEARL_PROJECTILE.get(), level);
+                                    HerobrineVesselsModEntities.ENCHANTED_ENDER_PEARL_PROJECTILE.get(), level);
                             projectile.setOwner(entity);
                             Vec3 handPos = getFrontLeftPos(entity);
 

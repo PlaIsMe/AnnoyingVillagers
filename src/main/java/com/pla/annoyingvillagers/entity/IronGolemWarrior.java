@@ -1,5 +1,6 @@
 package com.pla.annoyingvillagers.entity;
 
+import com.pla.annoyinglib.init.AnnoyingLibModItems;
 import com.pla.annoyingvillagers.init.AnnoyingVillagersModItems;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -25,9 +26,9 @@ public class IronGolemWarrior extends AvGolem {
         } else {
             this.setItemSlot(EquipmentSlot.HEAD, new ItemStack(AnnoyingVillagersModItems.PURPLE_VILLAGER_KNIGHT_HELMET_FIX.get()));
         }
-        this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(AnnoyingVillagersModItems.DIAMOND_HALBERD.get()));
+        this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(AnnoyingLibModItems.DIAMOND_HALBERD.get()));
         if (new Random().nextBoolean()) {
-            this.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(AnnoyingVillagersModItems.DIAMOND_HALBERD.get()));
+            this.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(AnnoyingLibModItems.DIAMOND_HALBERD.get()));
         }
     }
 

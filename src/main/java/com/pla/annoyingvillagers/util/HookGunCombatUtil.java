@@ -1,15 +1,17 @@
 package com.pla.annoyingvillagers.util;
 
+import com.pla.annoyinglib.util.HookUtil;
+import com.pla.annoyinglib.util.InventoryUtils;
 import com.pla.annoyingvillagers.util.EnchantmentUtil;
 import com.pla.annoyingvillagers.entity.AlexEntity;
 import com.pla.annoyingvillagers.entity.JevEntity;
 import com.pla.annoyingvillagers.init.AnnoyingVillagersModItems;
 import com.pla.annoyingvillagers.item.HookGunItem;
-import com.pla.annoyingvillagers.rig.LockableRigAttackAnimation;
-import com.pla.annoyingvillagers.rig.RigAnimationController;
-import com.pla.annoyingvillagers.rig.RigAnimationId;
-import com.pla.annoyingvillagers.rig.RigStunController;
-import com.pla.annoyingvillagers.task.DelayedTask;
+import com.pla.annoyinglib.rig.LockableRigAttackAnimation;
+import com.pla.annoyinglib.rig.RigAnimationController;
+import com.pla.annoyinglib.rig.RigAnimationId;
+import com.pla.annoyinglib.rig.RigStunController;
+import com.pla.annoyinglib.task.DelayedTask;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;

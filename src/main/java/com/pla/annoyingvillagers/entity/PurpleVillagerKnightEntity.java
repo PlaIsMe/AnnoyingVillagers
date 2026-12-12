@@ -1,8 +1,11 @@
 package com.pla.annoyingvillagers.entity;
 
+import com.pla.annoyinglib.util.ProgressionUtil;
+import com.pla.annoyinglib.util.TeamUtil;
+import com.pla.annoyinglib.util.InventoryUtils;
 import javax.annotation.Nullable;
 
-import com.pla.annoyingvillagers.clazz.Difficulty;
+import com.pla.annoyinglib.clazz.Difficulty;
 import com.pla.annoyingvillagers.clazz.VillagerArmyEntity;
 import com.pla.annoyingvillagers.init.AnnoyingVillagersModEntities;
 import com.pla.annoyingvillagers.init.AnnoyingVillagersModItems;

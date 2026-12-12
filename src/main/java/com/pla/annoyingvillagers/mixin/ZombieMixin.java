@@ -2,8 +2,8 @@ package com.pla.annoyingvillagers.mixin;
 
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.pla.annoyingvillagers.util.CommonGoals;
-import com.pla.annoyingvillagers.util.EndFireUtil;
-import com.pla.annoyingvillagers.util.TeamUtil;
+import com.pla.herobrine_vessels.util.EndFireUtil;
+import com.pla.annoyinglib.util.TeamUtil;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.EquipmentSlot;

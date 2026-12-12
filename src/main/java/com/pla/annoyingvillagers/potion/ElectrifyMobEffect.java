@@ -1,7 +1,7 @@
 package com.pla.annoyingvillagers.potion;
 
 import com.pla.annoyingvillagers.init.AnnoyingVillagersModSounds;
-import com.pla.annoyingvillagers.rig.RigStunController;
+import com.pla.annoyinglib.rig.RigStunController;
 import com.pla.annoyingvillagers.util.BlueDemonUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;

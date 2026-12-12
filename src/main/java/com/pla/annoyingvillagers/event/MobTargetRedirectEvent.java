@@ -1,12 +1,18 @@
 package com.pla.annoyingvillagers.event;
 
+import com.pla.herobrine_vessels.entity.LowShadowHerobrineCloneEntity;
+import com.pla.herobrine_vessels.entity.NullEntity;
+import com.pla.herobrine_vessels.entity.ReaperHerobrineEntity;
+import com.pla.herobrine_vessels.entity.LowHerobrineCloneEntity;
+import com.pla.herobrine_vessels.entity.HerobrineDragonEntity;
+import com.pla.herobrine_vessels.entity.NullSkeletonEntity;
 import com.pla.annoyingvillagers.AnnoyingVillagers;
 import com.pla.annoyingvillagers.clazz.AVNpc;
-import com.pla.annoyingvillagers.clazz.HerobrineMob;
+import com.pla.herobrine_vessels.clazz.HerobrineMob;
 import com.pla.annoyingvillagers.compat.SmartNpc;
 import com.pla.annoyingvillagers.entity.*;
 import com.pla.annoyingvillagers.potion.ObedienceMobEffect;
-import com.pla.annoyingvillagers.util.CommonUtil;
+import com.pla.annoyinglib.util.CommonUtil;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;

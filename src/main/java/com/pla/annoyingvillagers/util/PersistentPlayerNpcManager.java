@@ -1,5 +1,7 @@
 package com.pla.annoyingvillagers.util;
 
+import com.pla.annoyinglib.util.RemoteNpcDeparture;
+import com.pla.annoyinglib.util.ExternalChunkActivity;
 import com.mojang.authlib.GameProfile;
 import com.pla.annoyingvillagers.AnnoyingVillagers;
 import com.pla.annoyingvillagers.clazz.AVNpc;
@@ -39,7 +41,7 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 /** Owns runtime tickets and tab rows; SavedData owns only identity and restoration coordinates. */
 @EventBusSubscriber(modid = AnnoyingVillagers.MODID)
 public final class PersistentPlayerNpcManager {
-    private static final TicketType<UUID> TICKET = ForceTickEntityManager.TICKET;
+    private static final TicketType<UUID> TICKET = TicketType.create("annoyinglib:persistent_player_npc", Comparator.<UUID>naturalOrder());
     private static final Map<UUID, Session> SESSIONS = new LinkedHashMap<>();
     private static final Queue<AVNpc> PENDING_ATTACHMENTS = new ConcurrentLinkedQueue<>();
     private static volatile boolean stopping;

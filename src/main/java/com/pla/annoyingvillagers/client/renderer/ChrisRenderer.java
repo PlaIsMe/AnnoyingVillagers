@@ -1,7 +1,7 @@
 package com.pla.annoyingvillagers.client.renderer;
 
 import com.pla.annoyingvillagers.AnnoyingVillagers;
-import com.pla.annoyingvillagers.clazz.RigMobRenderer;
+import com.pla.annoyinglib.clazz.RigMobRenderer;
 import com.pla.annoyingvillagers.entity.ChrisEntity;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
 import net.minecraft.resources.ResourceLocation;

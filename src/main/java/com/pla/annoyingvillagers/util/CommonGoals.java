@@ -1,18 +1,20 @@
 package com.pla.annoyingvillagers.util;
 
+import com.pla.herobrine_vessels.entity.LowShadowHerobrineCloneEntity;
+import com.pla.herobrine_vessels.entity.TransporterHerobrineCloneEntity;
+import com.pla.herobrine_vessels.entity.EliteHerobrineKnockedEntity;
+import com.pla.herobrine_vessels.entity.LowHerobrineCloneEntity;
 import com.pla.annoyingvillagers.clazz.DangerousReaction;
-import com.pla.annoyingvillagers.clazz.FakePlayer;
-import com.pla.annoyingvillagers.clazz.HerobrineMob;
-import com.pla.annoyingvillagers.clazz.HerobrinePortalSupportCaster;
+import com.pla.herobrine_vessels.clazz.FakePlayer;
+import com.pla.herobrine_vessels.clazz.HerobrineMob;
 import com.pla.annoyingvillagers.clazz.AVNpc;
 import com.pla.annoyingvillagers.clazz.VillagerArmyEntity;
 import com.pla.annoyingvillagers.compat.SmartNpc;
 import com.pla.annoyingvillagers.entity.*;
 import com.pla.annoyingvillagers.entity.goal.DangerousReactionGoal;
-import com.pla.annoyingvillagers.entity.goal.HerobrinePortalDangerousReactionGoal;
 import com.pla.annoyingvillagers.entity.goal.KeepPositionGoal;
-import com.pla.annoyingvillagers.entity.goal.RigAnimatedMeleeAttackGoal;
-import com.pla.annoyingvillagers.entity.goal.RigShieldGuardGoal;
+import com.pla.annoyinglib.entity.goal.RigAnimatedMeleeAttackGoal;
+import com.pla.annoyinglib.entity.goal.RigShieldGuardGoal;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.PathfinderMob;
@@ -73,11 +75,7 @@ public class CommonGoals {
 
     public static void registerDangerousReactionGoals(Mob mob) {
         if (!(mob instanceof DangerousReaction dangerousReaction)) return;
-        if (mob instanceof HerobrinePortalSupportCaster supportCaster) {
-            mob.goalSelector.addGoal(-7, new HerobrinePortalDangerousReactionGoal(mob, dangerousReaction, supportCaster));
-        } else {
-            mob.goalSelector.addGoal(-7, new DangerousReactionGoal(mob, dangerousReaction));
-        }
+        mob.goalSelector.addGoal(-7, new DangerousReactionGoal(mob, dangerousReaction));
         mob.goalSelector.addGoal(-6, new KeepPositionGoal(mob));
     }
 

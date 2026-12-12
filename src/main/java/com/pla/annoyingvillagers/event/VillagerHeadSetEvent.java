@@ -4,8 +4,8 @@ import javax.annotation.Nullable;
 
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.pla.annoyingvillagers.AnnoyingVillagers;
-import com.pla.annoyingvillagers.util.TeamUtil;
-import com.pla.annoyingvillagers.task.DelayedTask;
+import com.pla.annoyinglib.util.TeamUtil;
+import com.pla.annoyinglib.task.DelayedTask;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;

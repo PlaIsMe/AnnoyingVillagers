@@ -2,7 +2,7 @@ package com.pla.annoyingvillagers.potion;
 
 import com.pla.annoyingvillagers.AnnoyingVillagers;
 import com.pla.annoyingvillagers.init.AnnoyingVillagersModMobEffects;
-import com.pla.annoyingvillagers.util.TeamUtil;
+import com.pla.annoyinglib.util.TeamUtil;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.protocol.game.ClientboundRemoveMobEffectPacket;

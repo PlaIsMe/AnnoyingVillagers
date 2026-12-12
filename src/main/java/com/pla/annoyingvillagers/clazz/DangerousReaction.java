@@ -1,13 +1,13 @@
 package com.pla.annoyingvillagers.clazz;
 
 import com.pla.annoyingvillagers.entity.AngrySteveEntity;
-import com.pla.annoyingvillagers.entity.ReaperHerobrineEntity;
+import com.pla.herobrine_vessels.entity.ReaperHerobrineEntity;
 import com.pla.annoyingvillagers.entity.SteveEntity;
-import com.pla.annoyingvillagers.util.DangerousReactionAnimations;
-import com.pla.annoyingvillagers.rig.RigAnimationId;
-import com.pla.annoyingvillagers.task.DelayedTask;
-import com.pla.annoyingvillagers.util.CommonUtil;
-import com.pla.annoyingvillagers.util.InventoryUtils;
+import com.pla.annoyinglib.util.DangerousReactionAnimations;
+import com.pla.annoyinglib.rig.RigAnimationId;
+import com.pla.annoyinglib.task.DelayedTask;
+import com.pla.annoyinglib.util.CommonUtil;
+import com.pla.annoyinglib.util.InventoryUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;

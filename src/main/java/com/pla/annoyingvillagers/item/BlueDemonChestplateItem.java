@@ -30,7 +30,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
-import static com.pla.annoyingvillagers.util.ArmorUtil.dropArmorSlot;
+import static com.pla.annoyinglib.util.ArmorUtil.dropArmorSlot;
 
 public abstract class BlueDemonChestplateItem extends LegacyArmorItem {
     private static final String TAG_CHEST_CHARGE = "BlueDemonChestCharge";

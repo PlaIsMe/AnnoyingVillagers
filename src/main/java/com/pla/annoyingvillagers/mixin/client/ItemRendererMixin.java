@@ -4,7 +4,7 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.pla.annoyingvillagers.client.renderer.ColoredGlintRenderTypes;
 import com.pla.annoyingvillagers.client.renderer.ColoredGlintState;
-import com.pla.annoyingvillagers.client.compat.BetterCombatSnakeAttachment;
+import com.pla.herobrine_vessels.client.compat.BetterCombatSnakeAttachment;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.ItemRenderer;

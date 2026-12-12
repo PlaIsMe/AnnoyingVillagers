@@ -1,15 +1,16 @@
 package com.pla.annoyingvillagers.entity.goal;
 
+import com.pla.annoyinglib.init.AnnoyingLibModItems;
 import com.pla.annoyingvillagers.clazz.AVNpc;
-import com.pla.annoyingvillagers.clazz.FishingRodUser;
+import com.pla.annoyinglib.clazz.FishingRodUser;
 import com.pla.annoyingvillagers.init.AnnoyingVillagersModItems;
-import com.pla.annoyingvillagers.item.FishingRodGrappleUtil;
+import com.pla.annoyinglib.item.FishingRodGrappleUtil;
 import com.pla.annoyingvillagers.item.TonyTheFishingRod;
-import com.pla.annoyingvillagers.rig.RigAnimationController;
-import com.pla.annoyingvillagers.rig.RigAnimationId;
-import com.pla.annoyingvillagers.rig.RigShieldGuardController;
-import com.pla.annoyingvillagers.rig.RigStunController;
-import com.pla.annoyingvillagers.task.DelayedTask;
+import com.pla.annoyinglib.rig.RigAnimationController;
+import com.pla.annoyinglib.rig.RigAnimationId;
+import com.pla.annoyinglib.rig.RigShieldGuardController;
+import com.pla.annoyinglib.rig.RigStunController;
+import com.pla.annoyinglib.task.DelayedTask;
 import com.pla.annoyingvillagers.util.RidingUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -159,7 +160,7 @@ public class CombatFishingRodGoal extends Goal {
 
         ItemStack stuckItem = ItemStack.EMPTY;
         if (castAction == Action.JESSICA_PULL_TARGET) {
-            stuckItem = new ItemStack(AnnoyingVillagersModItems.JESSICA_THE_DARK_SHIELD.get());
+            stuckItem = new ItemStack(AnnoyingLibModItems.JESSICA_THE_DARK_SHIELD.get());
             FishingRodGrappleUtil.attachNpcCombatFishingHookPayload(hook, this.mob, stuckItem);
         }
 
