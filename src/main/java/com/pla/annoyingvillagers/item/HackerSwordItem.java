@@ -1,9 +1,9 @@
 package com.pla.annoyingvillagers.item;
 
-import com.pla.annoyingvillagers.rig.RigCombatProfileProvider;
-import com.pla.annoyingvillagers.rig.RigCombatStyle;
-import com.pla.annoyingvillagers.task.DelayedTask;
-import com.pla.annoyingvillagers.util.VanillaWeaponAbilityUtil;
+import com.pla.annoyinglib.rig.RigCombatProfileProvider;
+import com.pla.annoyinglib.rig.RigCombatStyle;
+import com.pla.annoyinglib.task.DelayedTask;
+import com.pla.annoyinglib.util.VanillaWeaponAbilityUtil;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;

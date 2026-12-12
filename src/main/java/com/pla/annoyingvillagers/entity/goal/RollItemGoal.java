@@ -1,12 +1,12 @@
 package com.pla.annoyingvillagers.entity.goal;
 
 import com.pla.annoyingvillagers.clazz.AVNpc;
-import com.pla.annoyingvillagers.clazz.RollItemUser;
-import com.pla.annoyingvillagers.rig.RigAnimationController;
-import com.pla.annoyingvillagers.rig.RigAnimationId;
-import com.pla.annoyingvillagers.rig.RigAnimationSpec;
-import com.pla.annoyingvillagers.rig.RigAnimationSpecs;
-import com.pla.annoyingvillagers.rig.RigShieldGuardController;
+import com.pla.annoyinglib.clazz.RollItemUser;
+import com.pla.annoyinglib.rig.RigAnimationController;
+import com.pla.annoyinglib.rig.RigAnimationId;
+import com.pla.annoyinglib.rig.RigAnimationSpec;
+import com.pla.annoyinglib.rig.RigAnimationSpecs;
+import com.pla.annoyinglib.rig.RigShieldGuardController;
 import com.pla.annoyingvillagers.util.RidingUtil;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;

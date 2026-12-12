@@ -1,7 +1,7 @@
 package com.pla.annoyingvillagers.entity.goal;
 
 import com.pla.annoyingvillagers.clazz.DangerousReaction;
-import com.pla.annoyingvillagers.util.DangerousReactionAnimations;
+import com.pla.annoyinglib.util.DangerousReactionAnimations;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.Goal;

@@ -1,5 +1,9 @@
 package com.pla.annoyingvillagers.entity;
 
+import com.pla.annoyinglib.clazz.TridentMode;
+import com.pla.annoyinglib.clazz.BurstProtectEntity;
+import com.pla.annoyinglib.compat.HerobrineVessels;
+import com.pla.annoyinglib.clazz.ForceTickEntity;
 import com.pla.annoyingvillagers.clazz.*;
 import com.pla.annoyingvillagers.compat.SmartNpc;
 import com.pla.annoyingvillagers.entity.goal.EscapeAvoidGoal;
@@ -9,7 +13,7 @@ import com.pla.annoyingvillagers.init.AnnoyingVillagersModEntities;
 import com.pla.annoyingvillagers.init.AnnoyingVillagersModItems;
 import com.pla.annoyingvillagers.init.AnnoyingVillagersModMobEffects;
 import com.pla.annoyingvillagers.init.AnnoyingVillagersModSounds;
-import com.pla.annoyingvillagers.util.TeamUtil;
+import com.pla.annoyinglib.util.TeamUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -230,7 +234,7 @@ public class BbqEntity extends Chicken implements ForceTickEntity, BurstProtectE
         this.goalSelector.addGoal(0, new FloatGoal(this));
 
         this.goalSelector.addGoal(1, new EscapeAvoidGoal<>(this, Player.class, 12.0F, 2.0D, 2.0D));
-        this.goalSelector.addGoal(1, new EscapeAvoidGoal<>(this, HerobrineMob.class, 12.0F, 2.0D, 2.0D));
+        HerobrineVessels.addBbqEscapeGoal(this);
         this.goalSelector.addGoal(1, new EscapeAvoidGoal<>(this, Monster.class, 12.0F, 2.0D, 2.0D));
         if (ModList.get().isLoaded("smart_npc")) {
             SmartNpc.bbqEscapeAvoid(this);

@@ -28,6 +28,8 @@ minecraft {
             workingDirectory project.file('run')
             property 'forge.logging.markers', 'REGISTRIES'
             property 'forge.logging.console.level', 'debug'
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', file('build/createSrgToMcp/output.srg').absolutePath
 
             mods {
                 "${mod_id}" {
@@ -74,12 +76,9 @@ mixin {
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
     implementation fg.deobf("curse.maven:smart-npc-1709932:9523303")
-
-    compileOnly fg.deobf("curse.maven:aaa-particles-979809:8082320")
-    implementation fg.deobf("curse.maven:architectury-api-419699:5137938")
-    compileOnly fg.deobf("curse.maven:photon-871522:7501597")
-    compileOnly fg.deobf("curse.maven:ldlib-626676:7809449")
-
+    implementation fg.deobf("curse.maven:annoyinglib-1779725:10233653")
+    implementation fg.deobf("curse.maven:herobrine-vessels-1779746:10233681")
+    runtimeOnly fg.deobf("curse.maven:architectury-api-419699:5137938")
     implementation fg.deobf("curse.maven:cloth-config-348521:5729105")
     implementation fg.deobf("curse.maven:playeranimator-658587:4587214")
     implementation fg.deobf("curse.maven:better-combat-by-daedelus-639842:7287334")

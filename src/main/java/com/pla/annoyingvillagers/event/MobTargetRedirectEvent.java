@@ -1,12 +1,12 @@
 package com.pla.annoyingvillagers.event;
 
+import com.pla.annoyinglib.compat.HerobrineVessels;
 import com.pla.annoyingvillagers.AnnoyingVillagers;
 import com.pla.annoyingvillagers.clazz.AVNpc;
-import com.pla.annoyingvillagers.clazz.HerobrineMob;
 import com.pla.annoyingvillagers.compat.SmartNpc;
 import com.pla.annoyingvillagers.entity.*;
 import com.pla.annoyingvillagers.potion.ObedienceMobEffect;
-import com.pla.annoyingvillagers.util.CommonUtil;
+import com.pla.annoyinglib.util.CommonUtil;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraftforge.event.entity.living.LivingChangeTargetEvent;
@@ -31,60 +31,7 @@ public class MobTargetRedirectEvent {
             return null;
         }
 
-        if (currentTarget instanceof HerobrineMob herobrineMob
-                && (herobrineMob.isSacrificing() || herobrineMob.isHealing())) {
-            if (herobrineMob.getFirstPossessedHerobrine() instanceof LivingEntity living) {
-                return normalizeRedirectTarget(living);
-            } else if (herobrineMob.getSecondPossessedHerobrine() instanceof LivingEntity living) {
-                return normalizeRedirectTarget(living);
-            } else if (herobrineMob.getThirdPossessedHerobrine() instanceof LivingEntity living) {
-                return normalizeRedirectTarget(living);
-            } else if (herobrineMob.getFourthPossessedHerobrine() instanceof LivingEntity living) {
-                return normalizeRedirectTarget(living);
-            }
-        }
-
-        if (currentTarget instanceof LowHerobrineCloneEntity lowHerobrineCloneEntity
-                && lowHerobrineCloneEntity.isHealing()
-                && lowHerobrineCloneEntity.getPossessedByEntity() != null
-                && !lowHerobrineCloneEntity.isAlive()) {
-            return lowHerobrineCloneEntity.getPossessedByEntity();
-        }
-
-        if (currentTarget instanceof LowShadowHerobrineCloneEntity lowShadowHerobrineCloneEntity
-                && (lowShadowHerobrineCloneEntity.isSacrificing() || lowShadowHerobrineCloneEntity.isHealing())
-                && lowShadowHerobrineCloneEntity.getPossessedByEntity() != null
-                && !lowShadowHerobrineCloneEntity.isAlive()) {
-            return lowShadowHerobrineCloneEntity.getPossessedByEntity();
-        }
-
-        if (currentTarget instanceof NullEntity nullEntity) {
-            if (nullEntity.getFirstWitherSkeleton() != null) {
-                return normalizeRedirectTarget(nullEntity.getFirstWitherSkeleton());
-            } else if (nullEntity.getSecondWitherSkeleton() != null) {
-                return normalizeRedirectTarget(nullEntity.getSecondWitherSkeleton());
-            }
-        }
-
-        if (currentTarget instanceof NullSkeletonEntity nullSkeletonEntity
-                && nullSkeletonEntity.getNullEntity() != null
-                && !nullSkeletonEntity.isAlive()) {
-            return nullSkeletonEntity.getNullEntity();
-        }
-
-        if (currentTarget instanceof ReaperHerobrineEntity reaperHerobrineEntity
-                && reaperHerobrineEntity.isPassenger()
-                && reaperHerobrineEntity.getVehicle() instanceof HerobrineDragonEntity herobrineDragonEntity) {
-            return herobrineDragonEntity;
-        }
-
-        if (currentTarget instanceof HerobrineDragonEntity herobrineDragonEntity
-                && herobrineDragonEntity.getSummoner() instanceof ReaperHerobrineEntity reaperHerobrineEntity
-                && !reaperHerobrineEntity.isPassenger()) {
-            return reaperHerobrineEntity;
-        }
-
-        return null;
+        return HerobrineVessels.redirectTarget(currentTarget);
     }
 
     private static boolean shouldBlockVillagerKnightJevTarget(Mob mob, @Nullable LivingEntity target) {
@@ -113,62 +60,11 @@ public class MobTargetRedirectEvent {
     }
 
     private static LivingEntity normalizeRedirectTarget(LivingEntity redirectTarget) {
-        if (redirectTarget instanceof LowHerobrineCloneEntity lowHerobrineCloneEntity
-                && lowHerobrineCloneEntity.isHealing()
-                && lowHerobrineCloneEntity.getPossessedByEntity() != null
-                && !lowHerobrineCloneEntity.isAlive()) {
-            return lowHerobrineCloneEntity.getPossessedByEntity();
-        }
-
-        if (redirectTarget instanceof LowShadowHerobrineCloneEntity lowShadowHerobrineCloneEntity
-                && (lowShadowHerobrineCloneEntity.isSacrificing() || lowShadowHerobrineCloneEntity.isHealing())
-                && lowShadowHerobrineCloneEntity.getPossessedByEntity() != null
-                && !lowShadowHerobrineCloneEntity.isAlive()) {
-            return lowShadowHerobrineCloneEntity.getPossessedByEntity();
-        }
-
-        if (redirectTarget instanceof NullSkeletonEntity nullSkeletonEntity
-                && nullSkeletonEntity.getNullEntity() != null
-                && !nullSkeletonEntity.isAlive()) {
-            return nullSkeletonEntity.getNullEntity();
-        }
-
-        return redirectTarget;
+        return HerobrineVessels.normalizeRedirectTarget(redirectTarget);
     }
 
     private static boolean isActiveRedirectObjective(LivingEntity currentTarget) {
-        if (currentTarget instanceof LowHerobrineCloneEntity lowHerobrineCloneEntity) {
-            HerobrineMob owner = lowHerobrineCloneEntity.getPossessedByEntity();
-            return lowHerobrineCloneEntity.isHealing()
-                    && owner != null
-                    && owner.isAlive()
-                    && owner.isHealing();
-        }
-
-        if (currentTarget instanceof LowShadowHerobrineCloneEntity lowShadowHerobrineCloneEntity) {
-            HerobrineMob owner = lowShadowHerobrineCloneEntity.getPossessedByEntity();
-            return (lowShadowHerobrineCloneEntity.isSacrificing() || lowShadowHerobrineCloneEntity.isHealing())
-                    && owner != null
-                    && owner.isAlive()
-                    && (owner.isSacrificing() || owner.isHealing());
-        }
-
-        if (currentTarget instanceof NullSkeletonEntity nullSkeletonEntity) {
-            NullEntity nullEntity = nullSkeletonEntity.getNullEntity();
-            return nullEntity != null
-                    && nullEntity.isAlive()
-                    && (nullEntity.getFirstWitherSkeleton() == nullSkeletonEntity
-                    || nullEntity.getSecondWitherSkeleton() == nullSkeletonEntity);
-        }
-
-        if (currentTarget instanceof HerobrineDragonEntity herobrineDragonEntity) {
-            return herobrineDragonEntity.getSummoner() instanceof ReaperHerobrineEntity reaperHerobrineEntity
-                    && reaperHerobrineEntity.isAlive()
-                    && reaperHerobrineEntity.isPassenger()
-                    && reaperHerobrineEntity.getVehicle() == herobrineDragonEntity;
-        }
-
-        return false;
+        return HerobrineVessels.isActiveRedirectObjective(currentTarget);
     }
 
     @SubscribeEvent
@@ -186,8 +82,7 @@ public class MobTargetRedirectEvent {
             LivingEntity redirectTarget = getRedirectTarget(mob, currentTarget);
             if (redirectTarget != null) {
                 mob.setTarget(redirectTarget);
-                if (currentTarget instanceof ReaperHerobrineEntity
-                        && redirectTarget instanceof HerobrineDragonEntity
+                if (HerobrineVessels.isReaperDragonRedirect(currentTarget, redirectTarget)
                         && (mob instanceof AVNpc || (ModList.get().isLoaded("smart_npc") && SmartNpc.isSmartNpc(mob)))) {
                     CommonUtil.swapToBow(mob);
                 }

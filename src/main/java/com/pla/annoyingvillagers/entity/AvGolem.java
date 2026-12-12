@@ -1,10 +1,10 @@
 package com.pla.annoyingvillagers.entity;
 
-import com.pla.annoyingvillagers.item.DiamondHalberdItem;
+import com.pla.annoyinglib.item.DiamondHalberdItem;
 import com.pla.annoyingvillagers.item.DiamondSpearItem;
 import com.pla.annoyingvillagers.item.NetheriteSpearItem;
-import com.pla.annoyingvillagers.specialanimation.SpecialAnimationController;
-import com.pla.annoyingvillagers.specialanimation.SpecialAnimationId;
+import com.pla.annoyinglib.specialanimation.SpecialAnimationController;
+import com.pla.annoyinglib.specialanimation.SpecialAnimationId;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;

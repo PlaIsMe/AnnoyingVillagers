@@ -1,7 +1,7 @@
 package com.pla.annoyingvillagers.util;
 
+import com.pla.annoyinglib.init.AnnoyingLibModItems;
 import com.pla.annoyingvillagers.init.AnnoyingVillagersModEntities;
-import com.pla.annoyingvillagers.init.AnnoyingVillagersModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -28,13 +28,13 @@ public class VillagerUtil {
         float chance = new Random().nextFloat();
         ItemStack itemStack;
         if (chance <= 0.2F) {
-            itemStack = new ItemStack(AnnoyingVillagersModItems.DIAMOND_KNIFE.get());
+            itemStack = new ItemStack(AnnoyingLibModItems.DIAMOND_KNIFE.get());
         } else if (chance <= 0.4F) {
-            itemStack = new ItemStack(AnnoyingVillagersModItems.DIAMOND_FALCHION.get());
+            itemStack = new ItemStack(AnnoyingLibModItems.DIAMOND_FALCHION.get());
         } else if (chance <= 0.6F) {
-            itemStack = new ItemStack(AnnoyingVillagersModItems.HOOKED_DIAMOND_SWORD.get());
+            itemStack = new ItemStack(AnnoyingLibModItems.HOOKED_DIAMOND_SWORD.get());
         } else {
-            itemStack = new ItemStack(AnnoyingVillagersModItems.DIAMOND_KNIGHT_SWORD.get());
+            itemStack = new ItemStack(AnnoyingLibModItems.DIAMOND_KNIGHT_SWORD.get());
         }
 
         float enchantChance = new Random().nextFloat();

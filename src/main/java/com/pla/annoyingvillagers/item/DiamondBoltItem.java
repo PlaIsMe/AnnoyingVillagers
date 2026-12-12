@@ -1,9 +1,9 @@
 package com.pla.annoyingvillagers.item;
 
-import com.pla.annoyingvillagers.clazz.ThrowableSpearItem;
+import com.pla.annoyinglib.clazz.ThrowableSpearItem;
 import com.pla.annoyingvillagers.entity.DiamondBoltProjectileEntity;
-import com.pla.annoyingvillagers.rig.RigCombatProfileProvider;
-import com.pla.annoyingvillagers.rig.RigCombatStyle;
+import com.pla.annoyinglib.rig.RigCombatProfileProvider;
+import com.pla.annoyinglib.rig.RigCombatStyle;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;

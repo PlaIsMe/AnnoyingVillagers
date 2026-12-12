@@ -29,7 +29,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
-import static com.pla.annoyingvillagers.util.ArmorUtil.dropArmorSlot;
+import static com.pla.annoyinglib.util.ArmorUtil.dropArmorSlot;
 
 public abstract class BlueDemonChestplateItem extends ArmorItem {
     private static final String TAG_CHEST_CHARGE = "BlueDemonChestCharge";
@@ -270,7 +270,7 @@ public abstract class BlueDemonChestplateItem extends ArmorItem {
             ));
 
             if (serverLevel.random.nextDouble() <= 0.1D) {
-                BlueDemonUtil.spawnBlueDemonChestplateEffect(serverLevel, player);
+                BlueDemonUtil.spawnBlueDemonEffect(serverLevel, player);
 
                 if (serverLevel.random.nextDouble() <= 0.8D) {
                     float volume = (float) Mth.nextDouble(serverLevel.random, 0.05D, 0.5D);
@@ -384,7 +384,7 @@ public abstract class BlueDemonChestplateItem extends ArmorItem {
             MutableComponent meter = Component.empty();
 
             meter.append(
-                    Component.literal("⛨ ")
+                    Component.literal("â›¨ ")
                             .withStyle(style -> style.withColor(TextColor.fromRgb(CHEST_CHARGE_COLOR)))
             );
 
@@ -392,7 +392,7 @@ public abstract class BlueDemonChestplateItem extends ArmorItem {
                 boolean filled = i < filledSteps;
 
                 meter.append(
-                        Component.literal(filled ? "▰" : "▱")
+                        Component.literal(filled ? "â–°" : "â–±")
                                 .withStyle(style -> style.withColor(TextColor.fromRgb(
                                         filled ? CHEST_CHARGE_COLOR : CHEST_CHARGE_DIM_COLOR
                                 )))

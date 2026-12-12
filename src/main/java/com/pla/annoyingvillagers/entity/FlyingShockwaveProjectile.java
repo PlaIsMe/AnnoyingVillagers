@@ -1,7 +1,7 @@
 package com.pla.annoyingvillagers.entity;
 
+import com.pla.annoyinglib.init.AnnoyingLibModSounds;
 import com.mojang.logging.LogUtils;
-import com.pla.annoyingvillagers.init.AnnoyingVillagersModSounds;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
@@ -131,7 +131,7 @@ public class FlyingShockwaveProjectile extends Projectile
                 }
                 entity.invulnerableTime = 0;
                 entity.hurt(this.getVanillaDamageSource(entity1), this.damage);
-                entity.playSound(AnnoyingVillagersModSounds.HEAVY_HIT.get(), 1.0F, 0.9F + this.random.nextFloat() * 0.2F);
+                entity.playSound(AnnoyingLibModSounds.HEAVY_HIT.get(), 1.0F, 0.9F + this.random.nextFloat() * 0.2F);
                 this.spawnShockwaveHitParticles(entity);
                 this.discard();
             } else {

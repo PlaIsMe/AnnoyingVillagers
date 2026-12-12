@@ -1,25 +1,25 @@
 package com.pla.annoyingvillagers.util;
 
+import com.pla.herobrine_vessels.entity.EliteHerobrineKnockedEntity;
+import com.pla.herobrine_vessels.entity.LowShadowHerobrineCloneEntity;
+import com.pla.herobrine_vessels.entity.LowHerobrineCloneEntity;
+import com.pla.herobrine_vessels.clazz.HerobrineMob;
+import com.pla.annoyinglib.compat.HerobrineVessels;
 import com.pla.annoyingvillagers.clazz.DangerousReaction;
-import com.pla.annoyingvillagers.clazz.FakePlayer;
-import com.pla.annoyingvillagers.clazz.HerobrineMob;
-import com.pla.annoyingvillagers.clazz.HerobrinePortalSupportCaster;
 import com.pla.annoyingvillagers.clazz.AVNpc;
 import com.pla.annoyingvillagers.clazz.VillagerArmyEntity;
 import com.pla.annoyingvillagers.compat.SmartNpc;
 import com.pla.annoyingvillagers.entity.*;
 import com.pla.annoyingvillagers.entity.goal.DangerousReactionGoal;
-import com.pla.annoyingvillagers.entity.goal.HerobrinePortalDangerousReactionGoal;
 import com.pla.annoyingvillagers.entity.goal.KeepPositionGoal;
-import com.pla.annoyingvillagers.entity.goal.RigAnimatedMeleeAttackGoal;
-import com.pla.annoyingvillagers.entity.goal.RigShieldGuardGoal;
+import com.pla.annoyinglib.entity.goal.RigAnimatedMeleeAttackGoal;
+import com.pla.annoyinglib.entity.goal.RigShieldGuardGoal;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.entity.monster.AbstractIllager;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.npc.Villager;
@@ -47,8 +47,7 @@ public class CommonGoals {
     }
 
     private static boolean supportsRigCombat(Mob mob) {
-        return mob instanceof AVNpc || mob instanceof HerobrineMob || mob instanceof BlueDemonEntity
-                || mob instanceof LowHerobrineCloneEntity || mob instanceof LowShadowHerobrineCloneEntity;
+        return mob instanceof AVNpc || mob instanceof BlueDemonEntity;
     }
 
     private static Goal createRandomStrollGoal(PathfinderMob mob, double speedModifier) {
@@ -73,11 +72,7 @@ public class CommonGoals {
 
     public static void registerDangerousReactionGoals(Mob mob) {
         if (!(mob instanceof DangerousReaction dangerousReaction)) return;
-        if (mob instanceof HerobrinePortalSupportCaster supportCaster) {
-            mob.goalSelector.addGoal(-7, new HerobrinePortalDangerousReactionGoal(mob, dangerousReaction, supportCaster));
-        } else {
-            mob.goalSelector.addGoal(-7, new DangerousReactionGoal(mob, dangerousReaction));
-        }
+        mob.goalSelector.addGoal(-7, new DangerousReactionGoal(mob, dangerousReaction));
         mob.goalSelector.addGoal(-6, new KeepPositionGoal(mob));
     }
 
@@ -97,35 +92,6 @@ public class CommonGoals {
         }
     }
 
-    public static void registerGoalForHostileNpc(PathfinderMob monster) {
-        monster.getNavigation().getNodeEvaluator().setCanOpenDoors(true);
-        monster.targetSelector.addGoal(1, new HurtByTargetGoal(monster));
-        monster.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(monster, Player.class, true, false));
-        if (ModList.get().isLoaded("smart_npc")) {
-            SmartNpc.targetPlayerNpc(monster, 1);
-        }
-        monster.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(monster, SteveEntity.class, true, false));
-        monster.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(monster, AngrySteveEntity.class, true, false));
-        monster.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(monster, ChrisEntity.class, true, false));
-        monster.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(monster, AlexEntity.class, true, false));
-        monster.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(monster, JevEntity.class, true, false));
-        monster.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(monster, Villager.class, true, false));
-        monster.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(monster, IronGolem.class, true, false));
-        monster.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(monster, BlueDemonEntity.class, true, false));
-        monster.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(monster, VillagerScoutEntity.class, true, false));
-        monster.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(monster, VillagerScoutCaptainEntity.class, true, false));
-        monster.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(monster, RedVillagerKnightEntity.class, true, false));
-        monster.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(monster, BlueVillagerKnightEntity.class, true, false));
-        monster.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(monster, GreenVillagerKnightEntity.class, true, false));
-        monster.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(monster, PurpleVillagerKnightEntity.class, true, false));
-        if (!(monster instanceof TransporterHerobrineCloneEntity)) {
-            addRigShieldGuardGoal(monster, 1);
-            monster.goalSelector.addGoal(2, createMeleeAttackGoal(monster, 1.2D, false));
-        }
-        monster.goalSelector.addGoal(3, createRandomStrollGoal(monster, 1.0D));
-        monster.goalSelector.addGoal(4, new RandomLookAroundGoal(monster));
-        monster.goalSelector.addGoal(5, new FloatGoal(monster));
-    }
 
     public static void registerGoalForBlueDemonNpc(Monster monster) {
         monster.getNavigation().getNodeEvaluator().setCanOpenDoors(true);
@@ -260,7 +226,7 @@ public class CommonGoals {
         if (!(mob.getTarget() instanceof PurpleVillagerKnightEntity)) {
             mob.goalSelector.addGoal(2, new AvoidEntityGoal<>(mob, PurpleVillagerKnightEntity.class, 12.0F, 1.2D, 1.4D));
         }
-        mob.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(mob, Monster.class, false, (target) -> !(target instanceof FakePlayer || target instanceof BlueDemonEntity)));
+        mob.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(mob, Monster.class, false, (target) -> !(HerobrineVessels.isFakePlayer(target) || target instanceof BlueDemonEntity)));
         mob.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(mob, AbstractIllager.class, true, false));
         addRigShieldGuardGoal(mob, 0);
         mob.goalSelector.addGoal(3, createMeleeAttackGoal(mob, 1.2D, false));

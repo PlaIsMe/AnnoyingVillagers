@@ -1,6 +1,6 @@
 package com.pla.annoyingvillagers.event;
 
-import com.pla.annoyingvillagers.task.DelayedTask;
+import com.pla.annoyinglib.task.DelayedTask;
 import com.pla.annoyingvillagers.util.VillagerUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;

@@ -2,8 +2,8 @@ package com.pla.annoyingvillagers.entity.ai;
 
 import com.pla.annoyingvillagers.clazz.AVNpc;
 import com.pla.annoyingvillagers.event.AVNpcRecoveryEvent;
-import com.pla.annoyingvillagers.rig.RigAnimationController;
-import com.pla.annoyingvillagers.rig.RigStunController;
+import com.pla.annoyinglib.rig.RigAnimationController;
+import com.pla.annoyinglib.rig.RigStunController;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -204,7 +204,7 @@ public final class RecoveryAi {
         npc.getLookControl().setLookAt(pos.getX() + .5D, pos.getY() + .5D, pos.getZ() + .5D);
         npc.setRecoveryDigging(true);
         if (breakTicks % 10 == 0 && !MinecraftForge.EVENT_BUS.post(new AVNpcRecoveryEvent(npc, AVNpcRecoveryEvent.Action.DIG))) {
-            RigAnimationController.play(npc, com.pla.annoyingvillagers.rig.RigAnimationId.DIG_MAINHAND);
+            RigAnimationController.play(npc, com.pla.annoyinglib.rig.RigAnimationId.DIG_MAINHAND);
         }
         ItemStack tool = npc.getMainHandItem();
         boolean correct = !state.requiresCorrectToolForDrops() || tool.isCorrectToolForDrops(state);
@@ -231,7 +231,7 @@ public final class RecoveryAi {
         breakStage = -1;
         if (npc.isRecoveryDigging()) {
             npc.setRecoveryDigging(false);
-            RigAnimationController.stop(npc, com.pla.annoyingvillagers.rig.RigAnimationId.DIG_MAINHAND);
+            RigAnimationController.stop(npc, com.pla.annoyinglib.rig.RigAnimationId.DIG_MAINHAND);
             MinecraftForge.EVENT_BUS.post(new AVNpcRecoveryEvent(npc, AVNpcRecoveryEvent.Action.STOP_DIG));
         }
     }
@@ -282,7 +282,7 @@ public final class RecoveryAi {
         placementTrace("placed pos=" + pos);
         npc.level().playSound(null, pos, state.getSoundType().getPlaceSound(), net.minecraft.sounds.SoundSource.BLOCKS, .8F, 1F);
         if (!MinecraftForge.EVENT_BUS.post(new AVNpcRecoveryEvent(npc, AVNpcRecoveryEvent.Action.USE))) {
-            RigAnimationController.play(npc, com.pla.annoyingvillagers.rig.RigAnimationId.USE_MAINHAND);
+            RigAnimationController.play(npc, com.pla.annoyinglib.rig.RigAnimationId.USE_MAINHAND);
         }
         return true;
     }

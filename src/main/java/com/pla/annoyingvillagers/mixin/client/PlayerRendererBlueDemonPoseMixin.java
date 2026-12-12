@@ -1,7 +1,7 @@
 package com.pla.annoyingvillagers.mixin.client;
 
 import com.pla.annoyingvillagers.item.BlueDemonTridentItem;
-import com.pla.annoyingvillagers.util.VanillaWeaponAbilityUtil;
+import com.pla.annoyinglib.util.VanillaWeaponAbilityUtil;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;

@@ -1,10 +1,10 @@
 package com.pla.annoyingvillagers.entity.goal;
 
+import com.pla.annoyinglib.compat.HerobrineVessels;
 import com.pla.annoyingvillagers.clazz.AVNpc;
-import com.pla.annoyingvillagers.rig.RigAnimationController;
-import com.pla.annoyingvillagers.rig.RigStunController;
-import com.pla.annoyingvillagers.util.EndFireUtil;
-import com.pla.annoyingvillagers.util.InventoryUtils;
+import com.pla.annoyinglib.rig.RigAnimationController;
+import com.pla.annoyinglib.rig.RigStunController;
+import com.pla.annoyinglib.util.InventoryUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -65,7 +65,7 @@ public class UseLiquidBucketGoal extends Goal {
                 || RigStunController.isStunned(this.avNpc)
                 || this.avNpc.isPassenger()
                 || this.avNpc.isHealing()
-                || EndFireUtil.isEndFireBurning(this.avNpc)
+                || HerobrineVessels.isEndFireBurning(this.avNpc)
                 || RigAnimationController.hasActiveProfileAttack(this.avNpc)
                 || !this.avNpc.onGround()
                 || this.avNpc.getWaterBucketCooldown() > 0
@@ -127,7 +127,7 @@ public class UseLiquidBucketGoal extends Goal {
     public boolean canContinueToUse() {
         return this.pickupLiquid
                 && !this.finished
-                && !EndFireUtil.isEndFireBurning(this.avNpc)
+                && !HerobrineVessels.isEndFireBurning(this.avNpc)
                 && this.placedLiquidPos != null
                 && this.pickupTicks < MAX_PICKUP_TICKS
                 && this.avNpc.isAlive()
@@ -139,7 +139,7 @@ public class UseLiquidBucketGoal extends Goal {
 
     @Override
     public void start() {
-        if (EndFireUtil.isEndFireBurning(this.avNpc)) {
+        if (HerobrineVessels.isEndFireBurning(this.avNpc)) {
             this.reset();
             return;
         }

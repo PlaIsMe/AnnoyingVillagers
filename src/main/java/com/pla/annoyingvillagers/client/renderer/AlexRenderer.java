@@ -1,8 +1,8 @@
 package com.pla.annoyingvillagers.client.renderer;
 
 import com.pla.annoyingvillagers.AnnoyingVillagers;
-import com.pla.annoyingvillagers.clazz.RigMobRenderer;
-import com.pla.annoyingvillagers.client.model.ModelRig;
+import com.pla.annoyinglib.clazz.RigMobRenderer;
+import com.pla.annoyinglib.client.model.ModelRig;
 import com.pla.annoyingvillagers.entity.AlexEntity;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
 import net.minecraft.resources.ResourceLocation;

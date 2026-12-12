@@ -6,7 +6,7 @@ import com.mojang.math.Axis;
 import com.pla.annoyingvillagers.AnnoyingVillagers;
 import com.pla.annoyingvillagers.entity.HookGunHookEntity;
 import com.pla.annoyingvillagers.item.HookGunItem;
-import com.pla.annoyingvillagers.util.HookUtil;
+import com.pla.annoyinglib.util.HookUtil;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.culling.Frustum;

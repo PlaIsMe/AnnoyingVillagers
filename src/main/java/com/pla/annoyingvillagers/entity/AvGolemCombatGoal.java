@@ -1,7 +1,7 @@
 package com.pla.annoyingvillagers.entity;
 
-import com.pla.annoyingvillagers.specialanimation.SpecialAnimationController;
-import com.pla.annoyingvillagers.specialanimation.SpecialAnimationId;
+import com.pla.annoyinglib.specialanimation.SpecialAnimationController;
+import com.pla.annoyinglib.specialanimation.SpecialAnimationId;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.Goal;
 

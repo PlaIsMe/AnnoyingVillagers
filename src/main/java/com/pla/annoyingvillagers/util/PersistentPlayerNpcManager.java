@@ -1,5 +1,7 @@
 package com.pla.annoyingvillagers.util;
 
+import com.pla.annoyinglib.util.RemoteNpcDeparture;
+import com.pla.annoyinglib.config.AnnoyingLibConfig;
 import com.mojang.authlib.GameProfile;
 import com.pla.annoyingvillagers.AnnoyingVillagers;
 import com.pla.annoyingvillagers.clazz.AVNpc;
@@ -36,7 +38,7 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 /** Owns runtime tickets and tab rows; SavedData owns only identity and restoration coordinates. */
 @Mod.EventBusSubscriber(modid = AnnoyingVillagers.MODID)
 public final class PersistentPlayerNpcManager {
-    private static final TicketType<UUID> TICKET = ForceTickEntityManager.TICKET;
+    private static final TicketType<UUID> TICKET = TicketType.create("annoyinglib:persistent_player_npc", Comparator.<UUID>naturalOrder());
     private static final Map<UUID, Session> SESSIONS = new LinkedHashMap<>();
     private static final Queue<AVNpc> PENDING_ATTACHMENTS = new ConcurrentLinkedQueue<>();
     private static volatile boolean stopping;
@@ -210,9 +212,9 @@ public final class PersistentPlayerNpcManager {
                 if (!npc.isAlive()) continue;
                 session.update(server, npc);
                 if (RemoteNpcDeparture.tick(npc, session.ticketed,
-                        AnnoyingVillagersConfig.REMOTE_NPC_DEPARTURE_ENABLED.get(),
-                        AnnoyingVillagersConfig.REMOTE_NPC_DEPARTURE_MIN_MINUTES.get(),
-                        AnnoyingVillagersConfig.REMOTE_NPC_DEPARTURE_MAX_MINUTES.get())) {
+                        AnnoyingLibConfig.REMOTE_NPC_DEPARTURE_ENABLED.get(),
+                        AnnoyingLibConfig.REMOTE_NPC_DEPARTURE_MIN_MINUTES.get(),
+                        AnnoyingLibConfig.REMOTE_NPC_DEPARTURE_MAX_MINUTES.get())) {
                     server.getPlayerList().broadcastSystemMessage(Component.translatable(
                             "multiplayer.player.left", Component.literal(session.identity))
                             .withStyle(ChatFormatting.YELLOW), false);
@@ -260,7 +262,6 @@ public final class PersistentPlayerNpcManager {
         }
         SESSIONS.clear();
         PENDING_ATTACHMENTS.clear();
-        ExternalChunkActivity.clear();
         // Entity join events during the next integrated world happen before ServerStarted.
         stopping = false;
     }

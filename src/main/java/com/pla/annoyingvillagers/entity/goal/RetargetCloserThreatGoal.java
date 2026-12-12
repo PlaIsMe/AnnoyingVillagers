@@ -1,5 +1,6 @@
 package com.pla.annoyingvillagers.entity.goal;
 
+import com.pla.annoyinglib.compat.HerobrineVessels;
 import com.pla.annoyingvillagers.event.MobTargetRedirectEvent;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -34,7 +35,7 @@ public class RetargetCloserThreatGoal extends TargetGoal {
     @Override
     public boolean canUse() {
         if (this.mob instanceof com.pla.annoyingvillagers.clazz.AVNpc npc && npc.isRecoveryActionActive()
-                || this.mob instanceof com.pla.annoyingvillagers.clazz.HerobrineMob herobrine && herobrine.isHoleEscapeActive()
+                || HerobrineVessels.isHoleEscapeActive(this.mob)
                 || this.mob instanceof com.pla.annoyingvillagers.entity.BlueDemonEntity blueDemon && blueDemon.isBbqHoleEscapeActive()) return false;
         if (this.mob.level().isClientSide
                 || this.mob.tickCount % this.scanInterval != 0

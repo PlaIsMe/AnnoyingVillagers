@@ -1,14 +1,15 @@
 package com.pla.annoyingvillagers.item;
 
+import com.pla.annoyinglib.AnnoyingLib;
 import com.pla.annoyingvillagers.AnnoyingVillagers;
-import com.pla.annoyingvillagers.network.ClientboundMuteExplosionAtPos;
+import com.pla.annoyinglib.network.ClientboundMuteExplosionAtPos;
 import com.pla.annoyingvillagers.network.ClientboundWoopieSwordWindFx;
-import com.pla.annoyingvillagers.rig.RigCombatProfileProvider;
-import com.pla.annoyingvillagers.rig.RigCombatStyle;
-import com.pla.annoyingvillagers.rig.RigDualWieldGroup;
-import com.pla.annoyingvillagers.task.DelayedTask;
-import com.pla.annoyingvillagers.util.CommonUtil;
-import com.pla.annoyingvillagers.util.VanillaWeaponAbilityUtil;
+import com.pla.annoyinglib.rig.RigCombatProfileProvider;
+import com.pla.annoyinglib.rig.RigCombatStyle;
+import com.pla.annoyinglib.rig.RigDualWieldGroup;
+import com.pla.annoyinglib.task.DelayedTask;
+import com.pla.annoyinglib.util.CommonUtil;
+import com.pla.annoyinglib.util.VanillaWeaponAbilityUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.network.chat.Component;
@@ -124,7 +125,7 @@ public class WoopieTheSwordItem extends SwordItem implements RigCombatProfilePro
 
     private static void spawnVanillaWindBurst(ServerLevel serverLevel, Player player, Vec3 windPos) {
         if (windPos == null) windPos = player.position().add(0.0D, player.getBbHeight() * 0.65D, 0.0D);
-        AnnoyingVillagers.PACKET_HANDLER.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> player), new ClientboundMuteExplosionAtPos(BlockPos.containing(windPos), 4));
+        AnnoyingLib.PACKET_HANDLER.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> player), new ClientboundMuteExplosionAtPos(BlockPos.containing(windPos), 4));
         serverLevel.explode(player, windPos.x, windPos.y, windPos.z, 2.0F, false, Level.ExplosionInteraction.NONE);
         AnnoyingVillagers.PACKET_HANDLER.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> player), new ClientboundWoopieSwordWindFx(windPos));
     }

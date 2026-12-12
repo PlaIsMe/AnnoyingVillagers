@@ -1,8 +1,13 @@
 package com.pla.annoyingvillagers.entity;
 
+import com.pla.annoyinglib.clazz.RollItemUser;
+import com.pla.annoyinglib.clazz.BurstProtectEntity;
+import com.pla.annoyinglib.compat.HerobrineVessels;
+import com.pla.annoyinglib.clazz.ForceTickEntity;
 import javax.annotation.Nullable;
 
 import com.pla.annoyingvillagers.clazz.*;
+import com.pla.annoyinglib.clazz.Difficulty;
 import com.pla.annoyingvillagers.config.AnnoyingVillagersConfig;
 import com.pla.annoyingvillagers.entity.goal.RetargetCloserThreatGoal;
 import com.pla.annoyingvillagers.entity.goal.RollItemGoal;
@@ -11,13 +16,16 @@ import com.pla.annoyingvillagers.entity.goal.BlueDemonWaterCarryGoal;
 import com.pla.annoyingvillagers.init.AnnoyingVillagersModSounds;
 import com.pla.annoyingvillagers.item.BlueDemonChestplateItem;
 import com.pla.annoyingvillagers.item.BlueDemonTridentItem;
-import com.pla.annoyingvillagers.rig.RigAnimationController;
-import com.pla.annoyingvillagers.rig.RigAnimationId;
-import com.pla.annoyingvillagers.rig.RigStunController;
-import com.pla.annoyingvillagers.rig.LockableRigAttackAnimation;
-import com.pla.annoyingvillagers.rig.RigStunEscapeEntity;
+import com.pla.annoyinglib.rig.RigAnimationController;
+import com.pla.annoyinglib.rig.RigAnimationId;
+import com.pla.annoyinglib.rig.RigStunController;
+import com.pla.annoyinglib.rig.LockableRigAttackAnimation;
+import com.pla.annoyinglib.rig.RigStunEscapeEntity;
 import com.pla.annoyingvillagers.spawnhandler.BluedemonData;
 import com.pla.annoyingvillagers.util.*;
+import com.pla.annoyinglib.util.TeamUtil;
+import com.pla.annoyinglib.util.ProgressionUtil;
+import com.pla.annoyinglib.util.CommonUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -531,35 +539,8 @@ public class BlueDemonEntity extends Monster implements ForceTickEntity, BurstPr
             return null;
         }
 
-        if (target instanceof HerobrineMob herobrineMob
-                && (herobrineMob.isSacrificing() || herobrineMob.isHealing())) {
-            if (herobrineMob.getFirstPossessedHerobrine() instanceof LivingEntity living && living.isAlive()) {
-                return living;
-            }
-            if (herobrineMob.getSecondPossessedHerobrine() instanceof LivingEntity living && living.isAlive()) {
-                return living;
-            }
-            if (herobrineMob.getThirdPossessedHerobrine() instanceof LivingEntity living && living.isAlive()) {
-                return living;
-            }
-            if (herobrineMob.getFourthPossessedHerobrine() instanceof LivingEntity living && living.isAlive()) {
-                return living;
-            }
-        }
-
-        if (target instanceof LowHerobrineCloneEntity lowHerobrineCloneEntity
-                && lowHerobrineCloneEntity.isHealing()
-                && lowHerobrineCloneEntity.getPossessedByEntity() != null
-                && lowHerobrineCloneEntity.getPossessedByEntity().isAlive()) {
-            return lowHerobrineCloneEntity.getPossessedByEntity();
-        }
-
-        if (target instanceof LowShadowHerobrineCloneEntity lowShadowHerobrineCloneEntity
-                && (lowShadowHerobrineCloneEntity.isSacrificing() || lowShadowHerobrineCloneEntity.isHealing())
-                && lowShadowHerobrineCloneEntity.getPossessedByEntity() != null
-                && lowShadowHerobrineCloneEntity.getPossessedByEntity().isAlive()) {
-            return lowShadowHerobrineCloneEntity.getPossessedByEntity();
-        }
+        LivingEntity vesselTarget = HerobrineVessels.blueDemonLiveTarget(target);
+        if (vesselTarget != null) return vesselTarget;
 
         return target;
     }
@@ -1133,37 +1114,8 @@ public class BlueDemonEntity extends Monster implements ForceTickEntity, BurstPr
             return null;
         }
 
-        if (target instanceof HerobrineMob herobrineMob
-                && (herobrineMob.isSacrificing() || herobrineMob.isHealing())) {
-            if (herobrineMob.getFirstPossessedHerobrine() instanceof LivingEntity living && living.isAlive()) {
-                return living;
-            }
-            if (herobrineMob.getSecondPossessedHerobrine() instanceof LivingEntity living && living.isAlive()) {
-                return living;
-            }
-            if (herobrineMob.getThirdPossessedHerobrine() instanceof LivingEntity living && living.isAlive()) {
-                return living;
-            }
-            if (herobrineMob.getFourthPossessedHerobrine() instanceof LivingEntity living && living.isAlive()) {
-                return living;
-            }
-        }
-
-        if (target instanceof LowHerobrineCloneEntity lowHerobrineCloneEntity
-                && lowHerobrineCloneEntity.isHealing()
-                && lowHerobrineCloneEntity.getPossessedByEntity() != null) {
-            if (!lowHerobrineCloneEntity.isAlive()) {
-                return lowHerobrineCloneEntity.getPossessedByEntity();
-            }
-        }
-
-        if (target instanceof LowShadowHerobrineCloneEntity lowShadowHerobrineCloneEntity
-                && (lowShadowHerobrineCloneEntity.isSacrificing() || lowShadowHerobrineCloneEntity.isHealing())
-                && lowShadowHerobrineCloneEntity.getPossessedByEntity() != null) {
-            if (!lowShadowHerobrineCloneEntity.isAlive()) {
-                return lowShadowHerobrineCloneEntity.getPossessedByEntity();
-            }
-        }
+        LivingEntity vesselTarget = HerobrineVessels.blueDemonDeadTarget(target);
+        if (vesselTarget != null) return vesselTarget;
 
         return target;
     }

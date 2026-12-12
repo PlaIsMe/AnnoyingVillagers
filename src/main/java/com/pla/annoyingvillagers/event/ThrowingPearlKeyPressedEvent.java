@@ -1,8 +1,5 @@
 package com.pla.annoyingvillagers.event;
 
-import com.pla.annoyingvillagers.entity.EnchantedEnderPearlEntity;
-import com.pla.annoyingvillagers.init.AnnoyingVillagersModEntities;
-import com.pla.annoyingvillagers.init.AnnoyingVillagersModItems;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -71,32 +68,6 @@ public class ThrowingPearlKeyPressedEvent {
             if (!efmConditionToExecute(entity)) {
                 return;
             }
-            if (entity instanceof Player player) {
-                boolean used = player.getInventory().items.stream()
-                        .filter(s -> !s.isEmpty() && s.is(AnnoyingVillagersModItems.ENCHANTED_ENDER_PEARL.get()))
-                        .findFirst()
-                        .map(stack -> {
-                            playThrowingPearlAnimation(entity);
-                            Level level = entity.level();
-                            var projectile = new EnchantedEnderPearlEntity(
-                                    AnnoyingVillagersModEntities.ENCHANTED_ENDER_PEARL_PROJECTILE.get(), level);
-                            projectile.setOwner(entity);
-                            Vec3 handPos = getFrontLeftPos(entity);
-
-                            projectile.setPos(handPos.x, handPos.y, handPos.z);
-                            projectile.shoot(entity.getLookAngle().x, entity.getLookAngle().y, entity.getLookAngle().z, 1.5F, 0.0F);
-                            level.addFreshEntity(projectile);
-                            entity.level().playSound(null, entity.getX(), entity.getY(), entity.getZ(), SoundEvents.ENDER_PEARL_THROW, SoundSource.NEUTRAL, 0.5F, 0.4F / (entity.level().getRandom().nextFloat() * 0.4F + 0.8F));
-                            stack.hurtAndBreak(1, player, p -> {
-                            });
-                            return true;
-                        }).orElse(false);
-
-                if (used) {
-                    return;
-                }
-            }
-
             Level level;
             Projectile projectile;
 

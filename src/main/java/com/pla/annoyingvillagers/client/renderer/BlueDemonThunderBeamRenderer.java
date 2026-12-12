@@ -3,7 +3,7 @@ package com.pla.annoyingvillagers.client.renderer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.pla.annoyingvillagers.AnnoyingVillagers;
-import com.pla.annoyingvillagers.client.engine.ThunderRender;
+import com.pla.annoyinglib.client.engine.ThunderRender;
 import com.pla.annoyingvillagers.entity.BlueDemonThunderBeamEntity;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRenderer;
@@ -19,7 +19,7 @@ import org.joml.Matrix4f;
 
 @OnlyIn(Dist.CLIENT)
 public class BlueDemonThunderBeamRenderer extends EntityRenderer<BlueDemonThunderBeamEntity> {
-    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(AnnoyingVillagers.MODID, "textures/entities/dragon_beam.png");
+    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(AnnoyingVillagers.MODID, "textures/entities/blue_demon_thunder_beam.png");
     private final ThunderRender thunderRender = new ThunderRender();
 
     public BlueDemonThunderBeamRenderer(EntityRendererProvider.Context pContext) {
@@ -32,7 +32,7 @@ public class BlueDemonThunderBeamRenderer extends EntityRenderer<BlueDemonThunde
 
     public void render(@NotNull BlueDemonThunderBeamEntity blueDemonThunderBeamEntity, float entityYaw, float partialTicks, @NotNull PoseStack poseStack, @NotNull MultiBufferSource buffer, int packedLight) {
         super.render(blueDemonThunderBeamEntity, entityYaw, partialTicks, poseStack, buffer, packedLight);
-        if (blueDemonThunderBeamEntity.isSetUseNoVfxThunder()) {
+        if (blueDemonThunderBeamEntity.tickCount >= 2) {
             poseStack.pushPose();
             Vec3 from = blueDemonThunderBeamEntity.getStartPos();
             Vec3 to = blueDemonThunderBeamEntity.getEndPos();

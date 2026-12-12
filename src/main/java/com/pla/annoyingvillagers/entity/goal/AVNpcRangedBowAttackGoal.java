@@ -1,16 +1,15 @@
 package com.pla.annoyingvillagers.entity.goal;
 
+import com.pla.annoyinglib.compat.HerobrineVessels;
 import com.pla.annoyingvillagers.clazz.AVNpc;
 import com.pla.annoyingvillagers.clazz.DangerousReaction;
-import com.pla.annoyingvillagers.clazz.HerobrineMob;
-import com.pla.annoyingvillagers.entity.HerobrineDragonEntity;
-import com.pla.annoyingvillagers.rig.RigAnimationController;
-import com.pla.annoyingvillagers.rig.RigAnimationId;
-import com.pla.annoyingvillagers.rig.RigAnimationSpec;
-import com.pla.annoyingvillagers.rig.RigAnimationSpecs;
-import com.pla.annoyingvillagers.rig.RigShieldGuardController;
-import com.pla.annoyingvillagers.task.DelayedTask;
-import com.pla.annoyingvillagers.util.InventoryUtils;
+import com.pla.annoyinglib.rig.RigAnimationController;
+import com.pla.annoyinglib.rig.RigAnimationId;
+import com.pla.annoyinglib.rig.RigAnimationSpec;
+import com.pla.annoyinglib.rig.RigAnimationSpecs;
+import com.pla.annoyinglib.rig.RigShieldGuardController;
+import com.pla.annoyinglib.task.DelayedTask;
+import com.pla.annoyinglib.util.InventoryUtils;
 import com.pla.annoyingvillagers.util.RidingUtil;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
@@ -215,18 +214,18 @@ public class AVNpcRangedBowAttackGoal extends RangedBowAttackGoal<AVNpc> {
                 && !target.isRemoved()
                 && !target.isDeadOrDying()
                 && !isMeleeSwitchRange(target)
-                && InventoryUtils.hasArrowAmmo(this.avNpc, target instanceof HerobrineMob);
+                && InventoryUtils.hasArrowAmmo(this.avNpc, HerobrineVessels.isHerobrineMob(target));
     }
 
     private boolean isMeleeSwitchRange(LivingEntity target) {
-        if (target instanceof HerobrineDragonEntity) {
+        if (HerobrineVessels.isDragon(target)) {
             return false;
         }
         return this.avNpc.distanceToSqr(target) <= MELEE_SWITCH_DISTANCE_BLOCKS * MELEE_SWITCH_DISTANCE_BLOCKS;
     }
 
     private void considerVoluntaryMeleeSwap(LivingEntity target) {
-        if (target instanceof HerobrineDragonEntity) {
+        if (HerobrineVessels.isDragon(target)) {
             return;
         }
 

@@ -1,16 +1,16 @@
 package com.pla.annoyingvillagers.item;
 
-import com.pla.annoyingvillagers.clazz.TridentMode;
+import com.pla.annoyinglib.clazz.TridentMode;
 import com.pla.annoyingvillagers.entity.BlueDemonEntity;
 import com.pla.annoyingvillagers.entity.BlueDemonThrownTridentEntity;
 import com.pla.annoyingvillagers.entity.ElectricAreaEntity;
 import com.pla.annoyingvillagers.init.AnnoyingVillagersModParticleTypes;
 import com.pla.annoyingvillagers.init.AnnoyingVillagersModSounds;
-import com.pla.annoyingvillagers.rig.RigCombatProfileProvider;
-import com.pla.annoyingvillagers.rig.RigCombatStyle;
-import com.pla.annoyingvillagers.rig.RigDualWieldGroup;
-import com.pla.annoyingvillagers.task.DelayedTask;
-import com.pla.annoyingvillagers.util.VanillaWeaponAbilityUtil;
+import com.pla.annoyinglib.rig.RigCombatProfileProvider;
+import com.pla.annoyinglib.rig.RigCombatStyle;
+import com.pla.annoyinglib.rig.RigDualWieldGroup;
+import com.pla.annoyinglib.task.DelayedTask;
+import com.pla.annoyinglib.util.VanillaWeaponAbilityUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;

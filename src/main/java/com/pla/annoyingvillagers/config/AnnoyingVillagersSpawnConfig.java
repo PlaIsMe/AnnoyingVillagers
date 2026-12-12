@@ -34,15 +34,7 @@ public final class AnnoyingVillagersSpawnConfig {
             fixedGroupEntry("steve", 1, "Steve"),
             fixedGroupEntry("alex", 1, "Alex"),
             fixedGroupEntry("chris", 1, "Chris"),
-            fixedGroupEntry("blue_demon", 1, "Blue Demon"),
-
-            fixedGroupEntry("low_shadow_herobrine_clone", 1, "Netherite Herobrine"),
-            fixedGroupEntry("herobrine_clone", 1, "Herobrine Clone"),
-            fixedGroupEntry("shadow_herobrine_clone", 1, "Shadow Herobrine Clone"),
-            fixedGroupEntry("transporter_herobrine_clone", 1, "Transporter Herobrine Clone"),
-            fixedGroupEntry("armored_herobrine", 1, "Armored Herobrine"),
-            fixedGroupEntry("herobrine_7", 1, "Herobrine 7"),
-            fixedGroupEntry("herobrine_greg", 1, "Herobrine Greg")
+            fixedGroupEntry("blue_demon", 1, "Blue Demon")
     );
 
     public static final ForgeConfigSpec SPEC;

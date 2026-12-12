@@ -1,9 +1,9 @@
 package com.pla.annoyingvillagers.item;
 
-import com.pla.annoyingvillagers.rig.RigCombatProfileProvider;
-import com.pla.annoyingvillagers.rig.RigCombatStyle;
-import com.pla.annoyingvillagers.rig.RigDualWieldGroup;
-import com.pla.annoyingvillagers.util.HookSwordVanillaAbilityUtil;
+import com.pla.annoyinglib.rig.RigCombatProfileProvider;
+import com.pla.annoyinglib.rig.RigCombatStyle;
+import com.pla.annoyinglib.rig.RigDualWieldGroup;
+import com.pla.annoyinglib.util.HookSwordAbilityUtil;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
@@ -57,7 +57,7 @@ public class FlankerHookedSwordItem extends SwordItem implements RigCombatProfil
     }
     @Override
     public @NotNull InteractionResultHolder<ItemStack> use(@NotNull Level level, @NotNull Player player, @NotNull InteractionHand hand) {
-        return HookSwordVanillaAbilityUtil.useHookSword(level, player, hand);
+        return HookSwordAbilityUtil.useHookSword(level, player, hand);
     }
 
 }

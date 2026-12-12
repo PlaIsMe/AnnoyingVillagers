@@ -2,7 +2,7 @@ package com.pla.annoyingvillagers.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import com.pla.annoyingvillagers.util.HookUtil;
+import com.pla.annoyinglib.util.HookUtil;
 import net.minecraft.client.renderer.block.model.ItemTransform;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.world.item.AxeItem;

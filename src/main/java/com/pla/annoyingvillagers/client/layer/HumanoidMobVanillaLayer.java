@@ -23,9 +23,7 @@ public class HumanoidMobVanillaLayer<T extends LivingEntity, M extends HumanoidM
             return;
         }
 
-        RenderType renderType = VanillaOverlayTexturePicker.isBloodTexture(texture)
-                ? RenderType.entityCutoutNoCull(texture)
-                : RenderType.eyes(texture);
+        RenderType renderType = RenderType.eyes(texture);
         VertexConsumer vertexConsumer = buffer.getBuffer(renderType);
         this.getParentModel().renderToBuffer(poseStack, vertexConsumer, packedLight, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);
     }

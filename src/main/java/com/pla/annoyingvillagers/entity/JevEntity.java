@@ -1,16 +1,16 @@
 package com.pla.annoyingvillagers.entity;
 
-import com.pla.annoyingvillagers.clazz.BurstProtectEntity;
+import com.pla.annoyinglib.clazz.ForceTickEntity;
+import com.pla.annoyinglib.clazz.BurstProtectEntity;
 import com.pla.annoyingvillagers.clazz.DangerousReaction;
-import com.pla.annoyingvillagers.clazz.ForceTickEntity;
 import com.pla.annoyingvillagers.init.AnnoyingVillagersModEntities;
 import com.pla.annoyingvillagers.init.AnnoyingVillagersModItems;
 import com.pla.annoyingvillagers.init.AnnoyingVillagersModSounds;
 import com.pla.annoyingvillagers.clazz.AVNpc;
 import com.pla.annoyingvillagers.util.CommonGoals;
 import com.pla.annoyingvillagers.util.HookGunCombatUtil;
-import com.pla.annoyingvillagers.util.InventoryUtils;
-import com.pla.annoyingvillagers.util.TeamUtil;
+import com.pla.annoyinglib.util.InventoryUtils;
+import com.pla.annoyinglib.util.TeamUtil;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -530,5 +530,9 @@ public class JevEntity extends AVNpc implements ForceTickEntity, BurstProtectEnt
         builder = builder.add(Attributes.FOLLOW_RANGE, 48.0D);
         builder = builder.add(Attributes.KNOCKBACK_RESISTANCE, 5.0D);
         return builder;
+    }
+    @Override
+    public boolean isIdleAnimationGoalAvailable() {
+        return false;
     }
 }

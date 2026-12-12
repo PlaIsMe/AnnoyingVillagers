@@ -2,12 +2,15 @@ package com.pla.annoyingvillagers.entity;
 
 import javax.annotation.Nullable;
 
-import com.pla.annoyingvillagers.clazz.BurstProtectEntity;
+import com.pla.annoyinglib.clazz.BurstProtectEntity;
 import com.pla.annoyingvillagers.clazz.PersistentPlayerNpc;
 import com.pla.annoyingvillagers.init.AnnoyingVillagersModEntities;
 import com.pla.annoyingvillagers.init.AnnoyingVillagersModSounds;
 import com.pla.annoyingvillagers.spawnhandler.ChrisData;
 import com.pla.annoyingvillagers.util.*;
+import com.pla.annoyinglib.util.TeamUtil;
+import com.pla.annoyinglib.util.InventoryUtils;
+import com.pla.annoyinglib.util.CommonUtil;
 import com.pla.annoyingvillagers.clazz.AVNpc;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;

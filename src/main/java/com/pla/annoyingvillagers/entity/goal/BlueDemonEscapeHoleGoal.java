@@ -1,10 +1,12 @@
 package com.pla.annoyingvillagers.entity.goal;
 
+import com.pla.annoyinglib.entity.goal.RigEscapeObstructionBreaker;
+import com.pla.annoyinglib.entity.goal.AdvancedEscapeHoleGoal;
 import com.pla.annoyingvillagers.entity.BbqEntity;
 import com.pla.annoyingvillagers.entity.BlueDemonEntity;
-import com.pla.annoyingvillagers.rig.RigAnimationController;
-import com.pla.annoyingvillagers.rig.RigAnimationId;
-import com.pla.annoyingvillagers.rig.RigAnimationSpecs;
+import com.pla.annoyinglib.rig.RigAnimationController;
+import com.pla.annoyinglib.rig.RigAnimationId;
+import com.pla.annoyinglib.rig.RigAnimationSpecs;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.phys.AABB;

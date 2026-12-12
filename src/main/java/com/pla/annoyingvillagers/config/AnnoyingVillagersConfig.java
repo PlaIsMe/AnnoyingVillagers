@@ -8,15 +8,8 @@ import java.util.List;
 public class AnnoyingVillagersConfig {
     public static final ForgeConfigSpec.Builder BUILDER = new ForgeConfigSpec.Builder();
     public static final ForgeConfigSpec SPEC;
-    public static ForgeConfigSpec.BooleanValue FORCE_TICK_MOBS;
     public static ForgeConfigSpec.BooleanValue NPC_PREFIX;
-    public static ForgeConfigSpec.BooleanValue REMOTE_NPC_DEPARTURE_ENABLED;
-    public static ForgeConfigSpec.IntValue REMOTE_NPC_DEPARTURE_MIN_MINUTES;
-    public static ForgeConfigSpec.IntValue REMOTE_NPC_DEPARTURE_MAX_MINUTES;
 
-    public static ForgeConfigSpec.ConfigValue<Double> HEROBRINE_POSSESS_RATE;
-    public static ForgeConfigSpec.ConfigValue<Integer> HEROBRINE_RECALL_MIN_TIME;
-    public static ForgeConfigSpec.ConfigValue<Integer> HEROBRINE_RECALL_MAX_TIME;
     public static ForgeConfigSpec.ConfigValue<Double> ANGRY_STEVE_CHANCE;
     public static ForgeConfigSpec.ConfigValue<Integer> ANGRY_STEVE_LEAVE_MIN_TIME;
     public static ForgeConfigSpec.ConfigValue<Integer> ANGRY_STEVE_LEAVE_MAX_TIME;
@@ -30,38 +23,10 @@ public class AnnoyingVillagersConfig {
     public static ForgeConfigSpec.ConfigValue<List<? extends String>> WEAPON_DISARMS_BLACKLIST;
 
     static {
-        FORCE_TICK_MOBS = BUILDER.comment(
-                        "Keep ForceTickEntity mobs ticking remotely (Herobrine mobs, Null weapons, Blue Demon, BBQ and Jev).",
-                        "Disabling releases their runtime chunk tickets; player-like Steve/Alex/Chris sessions have separate ownership.")
-                .define("forceTickMobs", true);
-
         NPC_PREFIX = BUILDER.comment(
                         "Show the gray [NPC] prefix for Steve, Alex and Chris in the multiplayer player list.",
                         "Disabled by default so these NPCs look like normal players in the list.")
                 .define("npcPrefix", false);
-
-        BUILDER.push("remoteNpcDeparture");
-        REMOTE_NPC_DEPARTURE_ENABLED = BUILDER.comment("Allow force-ticked NPCs to leave when no external chunk loader covers them.")
-                .define("enabled", true);
-        REMOTE_NPC_DEPARTURE_MIN_MINUTES = BUILDER.comment("Minimum unattended online simulation time in minutes. Counts only while this NPC owns a force ticket.")
-                .defineInRange("minMinutes", 10, 1, 10080);
-        REMOTE_NPC_DEPARTURE_MAX_MINUTES = BUILDER.comment("Maximum unattended time in minutes. External loading resets the timer; reversed bounds are normalized.")
-                .defineInRange("maxMinutes", 30, 1, 10080);
-        BUILDER.pop();
-
-        HEROBRINE_POSSESS_RATE = BUILDER.comment(
-                        "[ONLY WORK WHEN SmartNpc is installed] Chance for Herobrine possess another player npc into Low Herobrine Clone")
-                .defineInRange("herobrinePossessRate", 0.5, 0, 1);
-
-        HEROBRINE_RECALL_MIN_TIME = BUILDER.comment(
-                        "The minimum value (in minutes) for Herobrine's random recall time. This value should be lower than or equal the maximum. " +
-                                "After a random time between min and max, Herobrine will vanish and return to the Herobrine dimension.")
-                .defineInRange("herobrineRecallMinTime", 60, 1, 10080);
-
-        HEROBRINE_RECALL_MAX_TIME = BUILDER.comment(
-                        "The maximum value (in minutes) for Herobrine's random recall time. This value should be greater than or equal to the minimum. " +
-                                "After a random time between min and max, Herobrine will vanish and return to the Herobrine dimension.")
-                .defineInRange("herobrineRecallMaxTime", 300, 1, 10080);
 
         ANGRY_STEVE_CHANCE = BUILDER.comment(
                         "Chance for Steve to be Angry after getting killed")
@@ -112,8 +77,8 @@ public class AnnoyingVillagersConfig {
                                 "minecraft:zombie",
                                 "minecraft:skeleton",
                                 "smart_npc:player_npc",
-                                "annoyingvillagers:low_herobrine_clone",
-                                "annoyingvillagers:low_shadow_herobrine_clone",
+                                "herobrine_vessels:low_herobrine_clone",
+                                "herobrine_vessels:low_shadow_herobrine_clone",
                                 "annoyingvillagers:villager_scout",
                                 "annoyingvillagers:villager_scout_captain",
                                 "annoyingvillagers:blue_villager_knight",
@@ -140,22 +105,21 @@ public class AnnoyingVillagersConfig {
                                 "minecraft:stone_axe",
                                 "minecraft:stone_hoe",
                                 "annoyingvillagers:legendary_sword",
-                                "annoyingvillagers:demoniac_voltage_reaver",
-                                "annoyingvillagers:shadow_obsidian_weapon",
-                                "annoyingvillagers:obsidian_weapon",
-                                "annoyingvillagers:bedrock_weapon",
+                                "herobrine_vessels:demoniac_voltage_reaver",
+                                "herobrine_vessels:shadow_obsidian_weapon",
+                                "herobrine_vessels:obsidian_weapon",
+                                "herobrine_vessels:bedrock_weapon",
                                 "annoyingvillagers:crafting_table",
                                 "annoyingvillagers:wooden_door",
                                 "annoyingvillagers:ladder",
                                 "annoyingvillagers:trapdoor",
-                                "annoyingvillagers:null_weapon",
-                                "annoyingvillagers:shadow_obsidian_pillar",
-                                "annoyingvillagers:ender_glaive",
-                                "annoyingvillagers:ender_slayer_scythe",
-                                "annoyingvillagers:demoniac_voltage_reaver",
-                                "annoyingvillagers:obsidian_sledgehammer",
-                                "annoyingvillagers:shadow_obsidian_sword",
-                                "annoyingvillagers:warden_axe",
+                                "herobrine_vessels:null_weapon",
+                                "herobrine_vessels:shadow_obsidian_pillar",
+                                "herobrine_vessels:ender_glaive",
+                                "herobrine_vessels:ender_slayer_scythe",
+                                "herobrine_vessels:obsidian_sledgehammer",
+                                "herobrine_vessels:shadow_obsidian_sword",
+                                "herobrine_vessels:warden_axe",
                                 "annoyingvillagers:blue_demon_trident",
                                 "annoyingvillagers:darkness_sword",
                                 "annoyingvillagers:red_steel_axe",

@@ -1,7 +1,7 @@
 package com.pla.annoyingvillagers.client.renderer;
 
 import com.pla.annoyingvillagers.AnnoyingVillagers;
-import com.pla.annoyingvillagers.clazz.RigVillagerRenderer;
+import com.pla.annoyinglib.clazz.RigVillagerRenderer;
 import com.pla.annoyingvillagers.entity.JevEntity;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
 import net.minecraft.resources.ResourceLocation;

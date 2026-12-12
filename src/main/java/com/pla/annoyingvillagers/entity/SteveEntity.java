@@ -1,14 +1,23 @@
 package com.pla.annoyingvillagers.entity;
 
+import com.pla.annoyinglib.clazz.RollItemUser;
+import com.pla.annoyinglib.clazz.FishingRodUser;
+import com.pla.annoyinglib.clazz.BurstProtectEntity;
+import com.pla.annoyinglib.init.AnnoyingLibModItems;
 import javax.annotation.Nullable;
 
 import com.pla.annoyingvillagers.clazz.*;
+import com.pla.annoyinglib.clazz.Difficulty;
 import com.pla.annoyingvillagers.config.AnnoyingVillagersConfig;
 import com.pla.annoyingvillagers.init.AnnoyingVillagersModEntities;
 import com.pla.annoyingvillagers.init.AnnoyingVillagersModItems;
 import com.pla.annoyingvillagers.init.AnnoyingVillagersModSounds;
 import com.pla.annoyingvillagers.spawnhandler.SteveData;
 import com.pla.annoyingvillagers.util.*;
+import com.pla.annoyinglib.util.TeamUtil;
+import com.pla.annoyinglib.util.ProgressionUtil;
+import com.pla.annoyinglib.util.InventoryUtils;
+import com.pla.annoyinglib.util.CommonUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
@@ -28,7 +37,6 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.ShieldItem;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
@@ -193,7 +201,7 @@ public class SteveEntity extends AVNpc implements PersistentPlayerNpc, BurstProt
 
                 angrySteveEntity.moveTo(this.blockPosition(), this.getYRot(), this.getXRot());
                 InventoryUtils.transferInventory(this.getInventory(), angrySteveEntity.getInventory());
-                com.pla.annoyingvillagers.util.RemoteNpcDeparture.copy(this, angrySteveEntity);
+                com.pla.annoyinglib.util.RemoteNpcDeparture.copy(this, angrySteveEntity);
                 this.discard();
                 SteveData steveData = SteveData.get(serverLevel);
                 steveData.forceClaim(serverLevel, angrySteveEntity.getUUID());
@@ -334,7 +342,7 @@ public class SteveEntity extends AVNpc implements PersistentPlayerNpc, BurstProt
 
         double rareWeaponRoll = new Random().nextDouble(0.0D, 1.0D);
         if (rareWeaponRoll < 0.3D) {
-            ItemStack diamondGreatsword = new ItemStack(AnnoyingVillagersModItems.DIAMOND_GREATSWORD.get());
+            ItemStack diamondGreatsword = new ItemStack(AnnoyingLibModItems.DIAMOND_GREATSWORD.get());
             diamondGreatsword.enchant(Enchantments.SHARPNESS, 5);
             diamondGreatsword.enchant(Enchantments.SMITE, 5);
             diamondGreatsword.enchant(Enchantments.SWEEPING_EDGE, 5);
@@ -352,7 +360,7 @@ public class SteveEntity extends AVNpc implements PersistentPlayerNpc, BurstProt
             woopieTheSword.enchant(Enchantments.SWEEPING_EDGE, 5);
             damagedStacks.add(woopieTheSword);
         }
-        damagedStacks.add(new ItemStack(AnnoyingVillagersModItems.JESSICA_THE_DARK_SHIELD.get()));
+        damagedStacks.add(new ItemStack(AnnoyingLibModItems.JESSICA_THE_DARK_SHIELD.get()));
         damagedStacks.add(new ItemStack(AnnoyingVillagersModItems.TONY_THE_FISHING_ROD.get()));
 
         for (ItemStack stack : damagedStacks) {
@@ -390,11 +398,11 @@ public class SteveEntity extends AVNpc implements PersistentPlayerNpc, BurstProt
                     woopieTheSword.enchant(Enchantments.SWEEPING_EDGE, 5);
                     this.setItemInHand(InteractionHand.MAIN_HAND, woopieTheSword);
 
-                    this.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(AnnoyingVillagersModItems.JESSICA_THE_DARK_SHIELD.get()));
+                    this.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(AnnoyingLibModItems.JESSICA_THE_DARK_SHIELD.get()));
                     this.setOffWeaponItem(this.getOffWeaponItem().copy());
                     setWeapon = true;
                 } else if (chance < 0.4) {
-                    ItemStack diamondGreatsword = new ItemStack(AnnoyingVillagersModItems.DIAMOND_GREATSWORD.get());
+                    ItemStack diamondGreatsword = new ItemStack(AnnoyingLibModItems.DIAMOND_GREATSWORD.get());
                     diamondGreatsword.enchant(Enchantments.SHARPNESS, 5);
                     diamondGreatsword.enchant(Enchantments.KNOCKBACK, 5);
                     this.setItemInHand(InteractionHand.MAIN_HAND, diamondGreatsword);
@@ -408,7 +416,7 @@ public class SteveEntity extends AVNpc implements PersistentPlayerNpc, BurstProt
                     killerAxe.enchant(Enchantments.FIRE_ASPECT, 2);
                     this.setItemInHand(InteractionHand.MAIN_HAND, killerAxe);
 
-                    this.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(AnnoyingVillagersModItems.JESSICA_THE_DARK_SHIELD.get()));
+                    this.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(AnnoyingLibModItems.JESSICA_THE_DARK_SHIELD.get()));
                     this.setOffWeaponItem(this.getOffWeaponItem().copy());
                     setWeapon = true;
                 } else {
@@ -427,7 +435,7 @@ public class SteveEntity extends AVNpc implements PersistentPlayerNpc, BurstProt
                     woopieTheSword.enchant(Enchantments.SWEEPING_EDGE, 5);
                     this.setItemInHand(InteractionHand.MAIN_HAND, woopieTheSword);
 
-                    this.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(AnnoyingVillagersModItems.JESSICA_THE_DARK_SHIELD.get()));
+                    this.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(AnnoyingLibModItems.JESSICA_THE_DARK_SHIELD.get()));
                     this.setOffWeaponItem(this.getOffWeaponItem().copy());
                     setWeapon = true;
                 } else if (this.level() instanceof ServerLevel) {

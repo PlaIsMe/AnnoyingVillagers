@@ -1,8 +1,8 @@
 package com.pla.annoyingvillagers.entity;
 
 import com.pla.annoyingvillagers.item.DestructionEyeItem;
-import com.pla.annoyingvillagers.specialanimation.SpecialAnimationController;
-import com.pla.annoyingvillagers.specialanimation.SpecialAnimationId;
+import com.pla.annoyinglib.specialanimation.SpecialAnimationController;
+import com.pla.annoyinglib.specialanimation.SpecialAnimationId;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;

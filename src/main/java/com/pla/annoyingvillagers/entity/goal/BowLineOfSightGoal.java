@@ -1,11 +1,10 @@
 package com.pla.annoyingvillagers.entity.goal;
 
+import com.pla.annoyinglib.compat.HerobrineVessels;
 import com.pla.annoyingvillagers.clazz.AVNpc;
 import com.pla.annoyingvillagers.clazz.DangerousReaction;
-import com.pla.annoyingvillagers.clazz.HerobrineMob;
-import com.pla.annoyingvillagers.entity.HerobrineDragonEntity;
-import com.pla.annoyingvillagers.util.BowFunction;
-import com.pla.annoyingvillagers.util.InventoryUtils;
+import com.pla.annoyinglib.util.BowFunction;
+import com.pla.annoyinglib.util.InventoryUtils;
 import com.pla.annoyingvillagers.util.RidingUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.LivingEntity;
@@ -92,7 +91,7 @@ public class BowLineOfSightGoal extends Goal {
                 && target != null
                 && target.isAlive()
                 && (!(this.mob instanceof AVNpc)
-                || InventoryUtils.hasArrowAmmo(this.mob, target instanceof HerobrineMob))
+                || InventoryUtils.hasArrowAmmo(this.mob, HerobrineVessels.isHerobrineMob(target)))
                 && needsBetterBowPosition(target);
     }
 
@@ -195,7 +194,7 @@ public class BowLineOfSightGoal extends Goal {
     }
 
     private double getMaxShootDistance(LivingEntity target) {
-        return target instanceof HerobrineDragonEntity ? 80.0D : this.maxShootDistance;
+        return HerobrineVessels.isDragon(target) ? 80.0D : this.maxShootDistance;
     }
 
     private static double clamp(double value, double min, double max) {
