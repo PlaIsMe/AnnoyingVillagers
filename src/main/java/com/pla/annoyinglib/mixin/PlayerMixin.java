@@ -1,8 +1,5 @@
 package com.pla.annoyinglib.mixin;
-import com.pla.annoyinglib.compat.PlayerNpcFactions;
-import com.pla.annoyinglib.compat.CreatureEvolution;
-import net.minecraftforge.fml.ModList;
-import com.pla.annoyinglib.compat.HerobrineVessels;
+import com.pla.annoyinglib.compat.ContentMixinHooks;
 import com.pla.annoyinglib.init.AnnoyingLibModDamageTypes;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.tags.TagKey;
@@ -20,7 +17,7 @@ public abstract class PlayerMixin {
     @Inject(method = "getAttackStrengthScale", at = @At("HEAD"), cancellable = true)
     private void av$fullStrengthHackerCombo(float partialTicks,
             org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Float> cir) {
-        if ((ModList.get().isLoaded("player_npc_factions") ? PlayerNpcFactions.hackerSwordItem_isComboAttack((Player)(Object)this) : false)) {
+        if (ContentMixinHooks.isHackerSwordCombo((Player)(Object)this)) {
             cir.setReturnValue(1.0F);
         }
     }
@@ -39,7 +36,7 @@ public abstract class PlayerMixin {
         if (DamageTypeTags.BYPASSES_INVULNERABILITY.equals(tag)
                 && self.getAbilities().invulnerable
                 && source.is(AnnoyingLibModDamageTypes.IMPACT_EXPLOSION)
-                && (ModList.get().isLoaded("creature_evolution") && CreatureEvolution.isTridentLightningBolt(source.getDirectEntity()))) {
+                && ContentMixinHooks.isTridentLightningBolt(source.getDirectEntity())) {
             return false;
         }
 
@@ -48,7 +45,7 @@ public abstract class PlayerMixin {
 
     @Inject(method = "disableShield", at = @At("HEAD"), cancellable = true)
     private void annoyingLib$keepEnderAegisUsable(boolean guaranteedDisable, CallbackInfo ci) {
-        if (ModList.get().isLoaded("herobrine_vessels") && HerobrineVessels.keepAegisUsable((Player)(Object)this)) ci.cancel();
+        if (ContentMixinHooks.keepAegisUsable((Player)(Object)this)) ci.cancel();
     }
 
 }

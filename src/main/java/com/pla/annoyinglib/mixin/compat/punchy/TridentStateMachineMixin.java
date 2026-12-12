@@ -1,6 +1,5 @@
 package com.pla.annoyinglib.mixin.compat.punchy;
-import net.minecraftforge.fml.ModList;
-import com.pla.annoyinglib.compat.CreatureEvolution;
+import com.pla.annoyinglib.compat.ContentMixinHooks;
 import net.minecraft.client.Minecraft;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -13,6 +12,6 @@ public abstract class TridentStateMachineMixin {
     @ModifyVariable(method = "tick", at = @At("STORE"), ordinal = 0, require = 1, allow = 1)
     private boolean av$recognizeBlueDemonTrident(boolean isTrident, Minecraft client) {
         return isTrident || (client.player != null
-                && (ModList.get().isLoaded("creature_evolution") ? CreatureEvolution.blueDemonTridentItem_isBlueDemonTrident(client.player.getUseItem()) : false));
+                && ContentMixinHooks.isBlueDemonTrident(client.player.getUseItem()));
     }
 }

@@ -1,7 +1,5 @@
 package com.pla.annoyinglib.mixin;
-import com.pla.annoyinglib.compat.CreatureEvolution;
-import net.minecraftforge.fml.ModList;
-import com.pla.annoyinglib.compat.HerobrineVessels;
+import com.pla.annoyinglib.compat.ContentMixinHooks;
 import com.pla.annoyinglib.util.ExplosionFxMute;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
@@ -79,7 +77,7 @@ public abstract class ExplosionMixin {
         LivingEntity owner = this.getIndirectSourceEntity();
         if (owner != null && owner.isAlive()) {
             ItemStack stack = owner.getMainHandItem();
-            if (ModList.get().isLoaded("herobrine_vessels")) return HerobrineVessels.explosionFire(stack, originalState);
+            return ContentMixinHooks.explosionFire(stack, originalState);
         }
         return originalState;
     }
@@ -92,7 +90,7 @@ public abstract class ExplosionMixin {
             )
     )
     private Object noPlayerExplosionVector(Map<?, ?> map, Object key, Object value) {
-        if ((ModList.get().isLoaded("creature_evolution") && CreatureEvolution.isTridentLightningBolt(this.source))) {
+        if (ContentMixinHooks.isTridentLightningBolt(this.source)) {
             return null;
         }
         return ((Map<Object, Object>) map).put(key, value);

@@ -74,11 +74,10 @@ mixin {
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
 
-    implementation fg.deobf("local:TheCreators-1.20.1:1.0.0")
-    implementation fg.deobf("local:PlayerNpcFactions-1.20.1:1.0.0")
-    implementation fg.deobf("local:CreatureEvolution-1.20.1:1.0.0")
-    implementation fg.deobf("local:VillagerKingdom-1.20.1:1.0.0")
-    implementation fg.deobf("local:HerobrineVessels-1.20.1:1.0.0")
+    compileOnly fg.deobf("local:PlayerNpcFactions-1.20.1:1.0.0")
+    compileOnly fg.deobf("local:CreatureEvolution-1.20.1:1.0.0")
+    compileOnly fg.deobf("local:VillagerKingdom-1.20.1:1.0.0")
+    compileOnly fg.deobf("local:HerobrineVessels-1.20.1:1.0.0")
 
     compileOnly fg.deobf("curse.maven:smart-npc-1709932:9424489")
 
