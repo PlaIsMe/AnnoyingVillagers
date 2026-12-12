@@ -12,7 +12,6 @@
     "MobMixin",
     "SkeletonMixin",
     "ExplosionMixin",
-    "RenderBuffersMixin",
     "VindicatorMixin",
     "IllagerMixin",
     "ItemCooldownsMixin",
@@ -30,6 +29,7 @@
     "StructureStartMixin"
   ],
   "client": [
+    "RenderBuffersMixin",
     "client.CinematicCameraMixin",
     "compat.punchy.CinematicPunchyCameraMixin",
     "client.PlayerInfoMixin",

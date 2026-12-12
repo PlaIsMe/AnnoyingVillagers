@@ -27,13 +27,8 @@ dependencies {
     implementation 'curse.maven:playeranimator-658587:7389814'
     implementation 'curse.maven:better-combat-by-daedelus-639842:8430183'
     implementation 'curse.maven:punchy-1374153:10142462'
-    implementation 'local:HerobrineVessels-1.21.1:1.0.0'
+    compileOnly 'local:HerobrineVessels-1.21.1:1.0.0'
 
-    // These sibling mods remain on Forge 1.20.1.
-    // implementation 'local:TheCreators-1.20.1:1.0.0'
-    // implementation 'local:PlayerNpcFactions-1.20.1:1.0.0'
-    // implementation 'local:CreatureEvolution-1.20.1:1.0.0'
-    // implementation 'local:VillagerKingdom-1.20.1:1.0.0'
 }
 
 sourceSets.main.resources.srcDir 'src/generated/resources'

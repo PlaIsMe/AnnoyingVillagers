@@ -1,6 +1,5 @@
 package com.pla.annoyinglib.mixin;
-import com.pla.annoyinglib.compat.CreatureEvolution;
-import net.neoforged.fml.ModList;
+import com.pla.annoyinglib.compat.ContentMixinHooks;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.MobSpawnType;
@@ -26,7 +25,7 @@ public class VindicatorMixin {
             Random random = new Random();
             if (random.nextBoolean()) {
                 if (random.nextBoolean()) {
-                    self.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack((ModList.get().isLoaded("creature_evolution") ? CreatureEvolution.getItems_SPEAR_AXE() : Items.AIR)));
+                    self.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ContentMixinHooks.spearAxeOrAir()));
                 } else {
                     self.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(Items.IRON_AXE));
                 }
